@@ -52,6 +52,7 @@ _BUILT_IN_TAPS = {
 	(1, "doubletap"): "doubletap",
 	(3, "doubletap"): "threeFingerDoubleTap",
 	(3, "tripletap"): "threeFingerTripleTap",
+	(4, "tap"): "fourFingerTap",
 }
 _NATIVE_FLAGS_BY_TAP = {
 	"doubletap": rawInput.NATIVE_TAP_FLAGS,
@@ -527,7 +528,7 @@ def _feedStroke(receiver, device, frame, active, buttonDown, now, direction):
 		inWindow = device.foreground == winUser.getForegroundWindow()
 		if isinstance(pattern, dict) and pattern["gesture"] == "tap":
 			if inWindow and (
-				strokeHandler or pattern["fingers"] == 3
+				strokeHandler or pattern["fingers"] in (3, 4)
 				or (sample.tapRegion and receiver.tapActivation)
 			):
 				TouchpadInput._queueTap(receiver, device, pattern["fingers"], started, now, sample.tapRegion)
@@ -537,6 +538,8 @@ def _feedStroke(receiver, device, frame, active, buttonDown, now, direction):
 		device.customTaps = None
 		if isinstance(pattern, dict) and pattern["fingers"] == 3:
 			direction = APP_SWITCH_GESTURES.get(pattern["gesture"], direction)
+		elif pattern == {"fingers": 4, "gesture": "swipedown"}:
+			direction = "fourFingerSwipeDown"
 		if strokeHandler and inWindow:
 			direction = strokeHandler(pattern, direction, sample.drawing) or direction
 	elif active and not device.recognizer.inContact:
@@ -551,7 +554,8 @@ def _feedStroke(receiver, device, frame, active, buttonDown, now, direction):
 class TouchpadInput(CustomWindow):
 	className = "TouchWizAccessInput"
 
-	def __init__(self, handleGesture):
+	def __init__(self, handleGesture, activeTask=None):
+		self._activeTask = activeTask
 		self._devices: dict[int, _TouchpadDevice | None] = {}
 		self._generation = 0
 		self._handleGesture = handleGesture
@@ -819,7 +823,9 @@ class TouchpadInput(CustomWindow):
 			repetitions = previous[2] + 1
 			if previous[4] != region:
 				region = None
-		pending = (scope, fingers, repetitions, now, region)
+		activeTask = getattr(self, "_activeTask", None)
+		task = activeTask() if activeTask and fingers == 4 and repetitions == 1 and not self.recording else None
+		pending = (scope, fingers, repetitions, now, region, task)
 		device.customTaps = pending
 		callback = getattr(self, "_finishTaps", None) or (
 			lambda dev, item: TouchpadInput._finishTaps(self, dev, item)
@@ -829,12 +835,11 @@ class TouchpadInput(CustomWindow):
 	def _finishTaps(self, device, pending):
 		if not self.handle or getattr(device, "customTaps", None) is not pending:
 			return
-		(foreground, document, generation), fingers, repetitions, lastTapAt, region = pending
+		(foreground, document, generation), fingers, repetitions, lastTapAt, region, task = pending
 		if (
 			generation != self._generation
-			or foreground != winUser.getForegroundWindow()
-			or document is not getDocument()
-			or (self.strokeHandler is None and fingers not in (2, 3))
+			or (task is None and (foreground != winUser.getForegroundWindow() or document is not getDocument()))
+			or (self.strokeHandler is None and fingers not in (2, 3, 4))
 		):
 			device.customTaps = None
 			return
@@ -848,6 +853,15 @@ class TouchpadInput(CustomWindow):
 				device.customTaps = None
 			return
 		device.customTaps = None
+		# A window switch during the tap timeout must not hide a stop request.
+		if task is not None:
+			if (not self.recording and not isRunningOnSecureDesktop() and not isLockScreenModeActive()
+					and not any(winUser.getAsyncKeyState(key) & 0x8000 for key in _MODIFIERS)
+					and self._activeTask() is task):
+				self._handleGesture("fourFingerTap")
+			return
+		if fingers == 4 and repetitions == 1 and getattr(self, "_activeTask", None) and self._activeTask():
+			return
 		gesture = ("tap", "doubletap", "tripletap")[repetitions - 1]
 		builtIn = _BUILT_IN_TAPS.get((fingers, gesture))
 		if fingers == 2 and repetitions == 2 and self.tapActivation:
@@ -905,7 +919,7 @@ class TouchpadInput(CustomWindow):
 					if (
 						direction.startswith("swipe")
 						or tapFlag or direction in _BUILT_IN_TAPS.values()
-						or direction in APP_SWITCH_GESTURES.values()
+						or direction in APP_SWITCH_GESTURES.values() or direction == "fourFingerSwipeDown"
 					):
 						self._rotorQuietUntil = 0.0
 					self._handleGesture(direction)

@@ -12,6 +12,7 @@ from tempfile import NamedTemporaryFile
 
 from .localization import LANGUAGES
 
+MAX_INSTRUCTIONS = 2000
 DEFAULT_KEY = "nvda+alt+shift+t"
 APP_SWITCH_GESTURES = {"swiperight": "threeFingerSwipeRight", "swipeleft": "threeFingerSwipeLeft"}
 DOCUMENT_EDGE_TAPS = {"top": "twoFingerTopDoubleTap", "bottom": "twoFingerBottomDoubleTap"}
@@ -29,14 +30,21 @@ GESTURES = {
 	"threeFingerSwipeLeft": "Three-finger swipe left",
 	"threeFingerDoubleTap": "Three-finger double tap",
 	"threeFingerTripleTap": "Three-finger triple tap",
+	"fourFingerTap": "Four-finger single tap",
+	"fourFingerSwipeDown": "Four-finger swipe down",
 }
 ACTION_KINDS = ("nvda", "shortcut", "windows", "app", "disabled")
 SAMPLE_COUNT = 16
 PATTERN_GESTURES = {"tap", "doubletap", "tripletap", "swipeleft", "swiperight", "swipeup", "swipedown"}
 
 
+def reservedShortcut(key):
+	parts = {part.strip().lower() for part in key.split("+")}
+	return parts in ({"nvda", "alt", "shift", "c"}, {"nvda", "alt", "shift", "x"})
+
+
 def defaultSettings():
-	return {"version": 1, "language": "auto", "toggleKey": DEFAULT_KEY, "profiles": {"": {}}, "gestures": {}}
+	return {"version": 1, "fourFingerRunMoved": True, "language": "auto", "toggleKey": DEFAULT_KEY, "profiles": {"": {}}, "gestures": {}}
 
 
 def appKey(name):
@@ -51,6 +59,11 @@ def effectiveBindings(settings, application):
 def validateSettings(settings):
 	if not isinstance(settings, dict) or settings.get("version") != 1:
 		raise ValueError("Unsupported settings format")
+	if type(settings.get("aiReview", False)) is not bool:
+		raise ValueError("Invalid AI mode")
+	instructions = settings.get("aiInstructions", "")
+	if not isinstance(instructions, str) or len(instructions) > MAX_INSTRUCTIONS or "\x00" in instructions:
+		raise ValueError("Invalid AI instructions")
 	if settings.get("language") not in LANGUAGES:
 		raise ValueError("Invalid language")
 	if not isinstance(settings.get("toggleKey"), str) or not settings["toggleKey"].strip():
@@ -117,7 +130,25 @@ def validateSettings(settings):
 
 def readSettings(path):
 	with Path(path).open(encoding="utf-8-sig") as source:
-		return validateSettings(json.load(source))
+		data = validateSettings(json.load(source))
+	if reservedShortcut(data["toggleKey"]):
+		data["toggleKey"] = DEFAULT_KEY
+	# Drop only old Run bindings. The new swipe provides Run by default, and
+	# deliberate remappings saved with this release must survive the next load.
+	if not data.get("fourFingerRunMoved"):
+		taps = {"fourFingerTap"} | {
+			key for key, gesture in data["gestures"].items()
+			if gesture["shape"] == {"fingers": 4, "gesture": "tap"}
+		}
+		for profile in data["profiles"].values():
+			for key in taps.intersection(profile):
+				action = profile[key]
+				if action["kind"] in ("windows", "shortcut") and action["value"].strip().casefold() in (
+					"windows+r", "r+windows", "win+r", "r+win"
+				):
+					del profile[key]
+		data["fourFingerRunMoved"] = True
+	return data
 
 
 def writeSettings(path, settings):

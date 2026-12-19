@@ -654,3 +654,279 @@ msgstr "İçerik kopyalandı"
 
 msgid "Content pasted"
 msgstr "İçerik yapıştırıldı"
+
+msgid "Describe with Windows AI"
+msgstr "Windows AI ile betimle"
+
+msgid "Double-tap with one finger to describe a screenshot of the focused area."
+msgstr "Odaktaki alanı betimlemek için tek parmakla çift dokunun."
+
+msgid "You can assign a shortcut for this command in NVDA Input Gestures."
+msgstr "Bu komuta NVDA Girdi Hareketleri penceresinden kısayol atayabilirsiniz."
+
+msgid "Describe a screenshot of the focused area with Windows AI"
+msgstr "Odaktaki alanın ekran görüntüsünü Windows AI ile betimle"
+
+msgid "Prepare Windows AI image description"
+msgstr "Windows AI görsel betimlemesini hazırla"
+
+msgid "Windows may download the image description model. Prepare it now?"
+msgstr "Windows görsel betimleme modelini indirebilir. Şimdi hazırlansın mı?"
+
+msgid "Describing the focused area."
+msgstr "Odaktaki alan betimleniyor."
+
+msgid "Preparing the Windows AI model."
+msgstr "Windows AI modeli hazırlanıyor."
+
+msgid "A Windows AI request is already in progress."
+msgstr "Bir Windows AI isteği zaten işleniyor."
+
+msgid "Install the TouchWiz Windows AI helper to use image description."
+msgstr "Görsel betimleme için TouchWiz Windows AI yardımcı paketini kurun."
+
+msgid "Windows AI is ready to describe images."
+msgstr "Windows AI görselleri betimlemeye hazır."
+
+msgid "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures."
+msgstr "Windows AI modeli hazır değil. NVDA Girdi Hareketleri bölümünde Windows AI görsel betimlemesini hazırla komutuna kısayol atayıp çalıştırın."
+
+msgid "Windows AI image description is not available on this PC."
+msgstr "Windows AI görsel betimlemesi bu bilgisayarda kullanılamıyor."
+
+msgid "This PC does not support Windows AI image description."
+msgstr "Bu bilgisayar Windows AI görsel betimlemesini desteklemiyor."
+
+msgid "Update Windows to use AI image description."
+msgstr "Görsel betimlemeyi kullanmak için Windows’u güncelleyin."
+
+msgid "The Windows AI helper does not have permission to use the system model."
+msgstr "Windows AI yardımcı paketi sistem modelini kullanma iznine sahip değil."
+
+msgid "Windows AI image description is disabled in Windows."
+msgstr "Windows AI görsel betimlemesi sistemde devre dışı."
+
+msgid "Windows AI image description is temporarily unavailable."
+msgstr "Windows AI görsel betimlemesi geçici olarak kullanılamıyor."
+
+msgid "Windows AI could not read the captured image."
+msgstr "Windows AI yakalanan görseli okuyamadı."
+
+msgid "The Windows AI request timed out."
+msgstr "Windows AI isteği zaman aşımına uğradı."
+
+msgid "Windows AI could not complete the request."
+msgstr "Windows AI isteği tamamlayamadı."
+
+msgid "Image description is unavailable on this screen."
+msgstr "Bu ekranda görsel betimleme kullanılamıyor."
+
+msgid "Image description is unavailable in protected fields."
+msgstr "Korunan alanlarda görsel betimleme kullanılamıyor."
+
+msgid "The focused area could not be captured. Bring it into view and try again."
+msgstr "Odaktaki alan yakalanamadı. Alanı görünür hâle getirip yeniden deneyin."
+
+msgid "AI features"
+msgstr "Yapay zekâ özellikleri"
+
+msgid "Open TouchWiz AI prompt"
+msgstr "TouchWiz yapay zekâ istemini aç"
+
+msgid "Four-finger single tap"
+msgstr "Dört parmakla tek dokunma"
+
+msgid "What would you like to do?"
+msgstr "Ne yapmak istiyorsunuz?"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Progress and response"
+msgstr "İlerleme ve yanıt"
+
+msgid "Task timed out."
+msgstr "Görev zaman aşımına uğradı."
+
+msgid "Enter your OpenAI API key in TouchWiz Access, AI features."
+msgstr "TouchWiz Access ayarlarında Yapay zekâ özellikleri sekmesine OpenAI API anahtarınızı girin."
+
+msgid "OpenAI API limit reached. Check credits and rate limits."
+msgstr "OpenAI API sınırına ulaşıldı. Kredinizi ve istek sınırlarını kontrol edin."
+
+msgid "OpenAI API key (leave blank to keep the saved key)"
+msgstr "OpenAI API anahtarı (kayıtlı anahtarı korumak için boş bırakın)"
+
+msgid "Delete the saved API key when I press OK"
+msgstr "Tamam’a bastığımda kayıtlı API anahtarını sil"
+
+msgid "API key status"
+msgstr "API anahtarının durumu"
+
+msgid "Saved in Windows Credential Manager."
+msgstr "Windows Kimlik Bilgisi Yöneticisi’nde kayıtlı."
+
+msgid "No API key saved."
+msgstr "Kayıtlı API anahtarı yok."
+
+msgid "Cannot access Windows Credential Manager."
+msgstr "Windows Kimlik Bilgisi Yöneticisi’ne erişilemedi."
+
+msgid "Open OpenAI API keys"
+msgstr "OpenAI API anahtarları sayfasını aç"
+
+msgid "Cannot save or delete the API key. Check Windows Credential Manager."
+msgstr "API anahtarı kaydedilemedi veya silinemedi. Windows Kimlik Bilgisi Yöneticisi’ni kontrol edin."
+
+msgid "Check your OpenAI API key and access to GPT Live 1.2 and GPT-6.3 Astra."
+msgstr "OpenAI API anahtarınızı, GPT Live 1.2 ve GPT-6.3 Astra erişiminizi kontrol edin."
+
+msgid "The GPT Live session was interrupted. Check your connection and API access."
+msgstr "GPT Live oturumu kesildi. Bağlantınızı ve API erişiminizi kontrol edin."
+
+msgid "Microsoft Edge is required for live sharing."
+msgstr "Canlı paylaşım için Microsoft Edge gerekir."
+
+msgid "The task ended without a verified result. Check the screen before retrying."
+msgstr "Görev sonucu doğrulanamadı. Yeniden denemeden önce ekranı kontrol edin."
+
+msgid "Sharing all screens with GPT Live. Tap with four fingers to stop."
+msgstr "Tüm ekranlar GPT Live ile paylaşılıyor. Durdurmak için dört parmakla dokunun."
+
+msgid "Screen sharing stopped."
+msgstr "Ekran paylaşımı durdu."
+
+msgid "Both models are available. No screenshot was sent."
+msgstr "Her iki modele de erişilebiliyor. Ekran görüntüsü gönderilmedi."
+
+msgid "All monitors will be shared live with OpenAI. Hide private information. GPT Live and GPT-6.3 Astra can operate your computer. No audio is captured. API charges apply. Tap again with four fingers to stop."
+msgstr "Tüm monitörler OpenAI ile canlı paylaşılacak. Özel bilgileri gizleyin. GPT Live ve GPT-6.3 Astra bilgisayarınızı kullanabilir. Ses kaydedilmez. API kullanımı ücretlidir. Durdurmak için dört parmakla tekrar dokunun."
+
+msgid "Share screen and send command"
+msgstr "Ekranı paylaş ve komutu gönder"
+
+msgid "Stop screen sharing"
+msgstr "Ekran paylaşımını durdur"
+
+msgid "Connecting to GPT Live…"
+msgstr "GPT Live bağlantısı kuruluyor…"
+
+msgid "Sharing stopped on a protected screen."
+msgstr "Korumalı ekran nedeniyle paylaşım durduruldu."
+
+msgid "GPT Live 1.2 shares all monitors. GPT-6.3 Astra selects desktop actions. OpenAI API charges apply. Tap with four fingers or press NVDA+Alt+Shift+C to start. NVDA+Alt+Shift+X stops the task."
+msgstr "GPT Live 1.2 tüm monitörleri görür. GPT-6.3 Astra masaüstü işlemlerini seçer. OpenAI API kullanımı ücretlidir. Başlatmak için dört parmakla dokunun veya NVDA+Alt+Shift+C tuşlarına basın. NVDA+Alt+Shift+X görevi durdurur."
+
+msgid "Check GPT Live and Astra access"
+msgstr "GPT Live ve Astra erişimini kontrol et"
+
+msgid "Action skipped. Checking other options."
+msgstr "Bu adım atlandı. Diğer seçenekler kontrol ediliyor."
+
+msgid "Enter a request."
+msgstr "Bir istek girin."
+
+msgid "Close requested."
+msgstr "Kapatma isteği gönderildi."
+
+msgid "Computer Use cancelled."
+msgstr "Computer Use iptal edildi."
+
+msgid "Close window"
+msgstr "Pencereyi kapat"
+
+msgid "Detected control"
+msgstr "Algılanan denetim"
+
+msgid "Application launch requested."
+msgstr "Uygulama açma isteği Windows’a iletildi."
+
+msgid "Searching installed applications…"
+msgstr "Yüklü uygulamalar aranıyor…"
+
+msgid "Read status bar"
+msgstr "Durum çubuğunu oku"
+
+msgid "Text typed."
+msgstr "Metin yazıldı."
+
+msgid "The action could not be verified. Computer Use stopped."
+msgstr "Eylem doğrulanamadı. Computer Use durduruldu."
+
+msgid "Click"
+msgstr "Tıkla"
+
+msgid "Open application"
+msgstr "Uygulamayı aç"
+
+msgid "Press key"
+msgstr "Tuşa bas"
+
+msgid "Type into"
+msgstr "Metni şu alana yaz"
+
+msgid "Reading open windows…"
+msgstr "Açık pencereler inceleniyor…"
+
+msgid "Unnamed control"
+msgstr "Adsız denetim"
+
+msgid "Window selected."
+msgstr "Pencere seçildi."
+
+msgid "Window closed."
+msgstr "Pencere kapatıldı."
+
+msgid "Report focus"
+msgstr "Odağı bildir"
+
+msgid "Focus changed. Checking the screen again."
+msgstr "Odak değişti. Ekran yeniden kontrol ediliyor."
+
+msgid "Maximizing the window…"
+msgstr "Pencere büyütülüyor…"
+
+msgid "Checking the window…"
+msgstr "Pencere inceleniyor…"
+
+msgid "Click sent."
+msgstr "Tıklama gönderildi."
+
+msgid "Typing…"
+msgstr "Metin yazılıyor…"
+
+msgid "Windows could not open this application."
+msgstr "Windows bu uygulamayı açamadı."
+
+msgid "Switching to"
+msgstr "Geçiş yapılan pencere"
+
+msgid "Image unavailable. Using NVDA focus and keyboard."
+msgstr "Görüntü alınamadı. NVDA odağı ve klavye ile devam ediliyor."
+
+msgid "Read window title"
+msgstr "Pencere başlığını oku"
+
+msgid "Four-finger swipe down"
+msgstr "Dört parmakla aşağı kaydırma"
+
+msgid "Standing instructions for every AI task (optional)"
+msgstr "Her yapay zekâ görevi için kalıcı talimat (isteğe bağlı)"
+
+msgid "Saved locally and sent to OpenAI with each task. Do not enter secrets."
+msgstr "Cihazda saklanır ve her görevle OpenAI’a gönderilir. Gizli bilgi yazmayın."
+
+msgid "Tab"
+msgstr "Sekme"
+
+msgid "Enter"
+msgstr "Giriş"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"

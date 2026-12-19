@@ -25,6 +25,7 @@
 				<li><a href="#start">Installation and startup</a></li>
 				<li><a href="#gestures">Basic gestures</a></li>
 				<li><a href="#rotor">Rotor and element types</a></li>
+				<li><a href="#windows-ai">Describe with Windows AI</a></li>
 				<li><a href="#settings">Settings and profiles</a></li>
 				<li><a href="#wizard">Gesture wizard</a></li>
 				<li><a href="#help">Troubleshooting</a></li>
@@ -45,6 +46,8 @@
 			<section id="gestures">
 				<h2>Basic gestures</h2>
 				<dl class="gestures">
+<dt>Single tap with four fingers</dt><dd>Open the AI request dialog or stop an active task.</dd>
+<dt>Swipe down with four fingers</dt><dd>Open Windows Run (Windows+R).</dd>
 					<dt>Swipe right or left with one finger</dt>
 					<dd>Go to the next or previous item of the selected type. In Default navigation, swiping right sends Down Arrow and swiping left sends Up Arrow.</dd>
 					<dt>Swipe down or up with one finger</dt>
@@ -83,11 +86,21 @@
 				<p>You can also select text fields, buttons, links, form fields, checkboxes, combo boxes, lists, list items, tree views, tree items, tables, table rows, table cells and toolbars. Keyboard focus moves among matching controls in the active window. When a container cannot take focus, its first eligible child is used. Matches depend on the app’s accessibility support.</p>
 				<p>To return to the general gestures, use the rotor to select <strong>Default navigation</strong>.</p>
 			</section>
+			<section id="windows-ai">
+				<h2>Describe with Windows AI</h2>
+				<p>This optional rotor mode requires a separate TouchWiz Windows AI MSIX. The store package does not include it. GPT Live works independently.</p>
+				<ol>
+					<li>Move focus or the NVDA browse cursor to the content in the active window.</li>
+					<li>Turn the rotor to <strong>Describe with Windows AI</strong> and double-tap with one finger. You can also assign <strong>Describe a screenshot of the focused area with Windows AI</strong> under <strong>TouchWiz Access</strong> in NVDA’s <strong>Input Gestures</strong> dialog.</li>
+					<li>TouchWiz crops the visible area and passes the image to the Windows AI helper on this PC. NVDA announces the resulting description and shows it on the braille display.</li>
+				</ol>
+				<p>Requires a compatible Windows 11 Copilot+ PC, the TouchWiz Windows AI helper MSIX package, and the Windows image description model. If NVDA says the model is not ready, assign a shortcut to <strong>Prepare Windows AI image description</strong> in <strong>Input Gestures</strong> and confirm the model preparation. Windows may download model files during that step.</p>
+			</section>
 			<section id="settings">
 				<h2>Settings and profiles</h2>
 				<p>Open <strong>Preferences → TouchWiz Access</strong> from the NVDA menu. Use <kbd>Ctrl+Tab</kbd> to change tabs and <kbd>Tab</kbd> to move among controls.</p>
 				<ul>
-					<li><strong>General.</strong> Choose the activation shortcut and the language for the interface and guide. <strong>Follow NVDA</strong> uses the NVDA language. Turkish and English are included. English is used for other languages.</li>
+					<li><strong>General.</strong> Choose the activation shortcut and the language for the interface and guide. <strong>Follow NVDA</strong> uses the NVDA language. Twelve languages are included. English is used for other languages.</li>
 					<li><strong>Open user guide</strong> in the General tab opens the offline guide in your browser using the selected language. To change the interface language, save with <strong>OK</strong> and reopen settings.</li>
 					<li><strong>Gesture customization.</strong> Choose Global defaults or add a profile for an app such as <code>notepad.exe</code>. Select a gesture and choose <strong>Assign action</strong>. An application’s own assignments take priority while it is active. You can also reassign or disable the three-finger swipes.</li>
 					<li><strong>Settings and layouts.</strong> Use the General tab to export or import settings, custom gestures and application profiles as a JSON file. Save imported settings with <strong>OK</strong>.</li>
@@ -123,7 +136,17 @@
 					<li><a href="https://github.com/sarperarikan">Sarper Arıkan on GitHub (sarperarikan)</a></li>
 				</ul>
 			</section>
-		</main>
+		<section><h2>GPT Live 1.2 screen sharing</h2>
+<p>In NVDA → Preferences → TouchWiz Access → AI features, enter your OpenAI API key. Check GPT Live and Astra access checks model availability without sharing the screen. Press OK to store your key in Windows Credential Manager. Use the deletion checkbox and OK to remove it. Settings exports exclude your key. Microsoft Edge and API access to both models are required. Both services can incur charges.</p>
+<p>Under AI features, enter up to 2000 characters of standing instructions, such as “Describe each step briefly”, and press OK. Instructions are saved locally as plain text, excluded from exported layouts and sent to OpenAI with each task. Do not include secrets. Clear the field and press OK to remove them.</p>
+<ol><li>Hide private windows and notifications on every monitor. Tap once with four fingers or press NVDA+Alt+Shift+C.</li>
+<li>Type a request, for example “Open Chrome, find the official NVDA website and read the page title.” Choose Share screen and send command. The command is sent once video is flowing. No microphone or system audio is captured.</li>
+<li>GPT Live receives video from all monitors. GPT-6.3 Astra selects actions from current screen images, application names, window titles and NVDA focus information. TouchWiz can switch and maximize windows, launch and close applications, type, click and navigate. The focused window receives input. Routine actions run without confirmation. Actions classified as sensitive or uncertain are skipped. Classification can be wrong. NVDA announces progress.</li>
+<li>Try “Open a blank Word document and write a two-paragraph invitation.” Each writing step accepts up to 4000 characters in a writable Word document. Review the draft before saving it.</li>
+<li>Windows+I opens Settings and Windows+U opens Accessibility. NVDA+Ctrl+V opens speech settings and NVDA+Ctrl+K opens keyboard settings. Request reversible display, sound or accessibility changes, for example “Turn on Night light and verify the switch.”</li>
+<li>For product searches, specify the store and product. If the store’s search field is unavailable, the assistant can use the browser to search that site. Finding a product does not authorize adding items to a cart or making purchases.</li>
+<li>Tap with four fingers again or press NVDA+Alt+Shift+X to stop immediately. The session also ends on completion or interruption. Check the result before retrying. The task is limited to 35 tool calls and five minutes after connection.</li></ol></section>
+</main>
 	</div>
 </body>
 </html>

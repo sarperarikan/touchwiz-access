@@ -41,7 +41,8 @@ QUICK_NAV_KEYS = {
 	"textParagraph": "p",
 	"error": "w",
 }
-MODES = ("default", *QUICK_NAV_KEYS)
+WINDOWS_AI_MODE = "windowsAIAnalysis"
+MODES = ("default", *QUICK_NAV_KEYS, WINDOWS_AI_MODE)
 WINDOW_KEYS = {
 	"keyboardFocus": {"swiperight": "tab", "swipeleft": "shift+tab"},
 	"arrowKeys": {"swiperight": "rightArrow", "swipeleft": "leftArrow"},
@@ -52,8 +53,8 @@ WINDOW_VERTICAL_KEYS = {"swipeup": "upArrow", "swipedown": "downArrow"}
 
 def windowModes(hwnd):
 	if hwnd and winUser.getClassName(hwnd) in ("CabinetWClass", "ExploreWClass"):
-		return ("default", *FOCUS_ROLES, *WINDOW_KEYS)
-	return ("default", *FOCUS_ROLES, "keyboardFocus", "arrowKeys")
+		return ("default", *FOCUS_ROLES, *WINDOW_KEYS, WINDOWS_AI_MODE)
+	return ("default", *FOCUS_ROLES, "keyboardFocus", "arrowKeys", WINDOWS_AI_MODE)
 
 
 def getDocument():
@@ -116,7 +117,7 @@ class Rotor:
 		return self._windowMode if nativeModes and self._windowMode in nativeModes else "default"
 
 	def advance(self, document, forward, nativeModes=None):
-		modes = MODES if document else nativeModes or MODES[:1]
+		modes = MODES if document else nativeModes or ("default", WINDOWS_AI_MODE)
 		index = modes.index(self.mode(document, nativeModes))
 		mode = modes[(index + (1 if forward else -1)) % len(modes)]
 		if document:

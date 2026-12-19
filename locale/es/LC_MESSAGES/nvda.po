@@ -1,0 +1,932 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Toggles touchpad navigation"
+msgstr "Activa o desactiva la navegación con el panel táctil"
+
+msgid "Touchpad navigation off."
+msgstr "Navegación con el panel táctil desactivada."
+
+msgid "Could not start touchpad navigation."
+msgstr "No se pudo iniciar la navegación con el panel táctil."
+
+msgid "No compatible Windows Precision Touchpad found."
+msgstr "No se encontró ningún panel táctil de precisión de Windows compatible."
+
+msgid "Touchpad navigation on. Swipe with one finger to use the arrow and tab keys."
+msgstr "Navegación con el panel táctil activada. Desliza un dedo para usar las flechas y el tabulador."
+
+msgid "Default navigation"
+msgstr "Navegación predeterminada"
+
+msgid "Keyboard focus"
+msgstr "Foco del teclado"
+
+msgid "Arrow keys"
+msgstr "Teclas de flecha"
+
+msgid "File Explorer tabs"
+msgstr "Pestañas del Explorador de archivos"
+
+msgid "No next control of this type in the active window."
+msgstr "No hay ningún control posterior de este tipo en la ventana activa."
+
+msgid "No previous control of this type in the active window."
+msgstr "No hay ningún control anterior de este tipo en la ventana activa."
+
+msgid "Buttons"
+msgstr "Botones"
+
+msgid "Links"
+msgstr "Enlaces"
+
+msgid "Form fields"
+msgstr "Campos de formulario"
+
+msgid "Landmarks"
+msgstr "Puntos de referencia"
+
+msgid "Headings"
+msgstr "Encabezados"
+
+msgid "Text fields"
+msgstr "Campos de texto"
+
+msgid "Checkboxes"
+msgstr "Casillas de verificación"
+
+msgid "Radio buttons"
+msgstr "Botones de opción"
+
+msgid "Combo boxes"
+msgstr "Cuadros combinados"
+
+msgid "Lists"
+msgstr "Listas"
+
+msgid "List items"
+msgstr "Elementos de lista"
+
+msgid "Tree views"
+msgstr "Vistas en árbol"
+
+msgid "Tree items"
+msgstr "Elementos de árbol"
+
+msgid "Table rows"
+msgstr "Filas de tabla"
+
+msgid "Table cells"
+msgstr "Celdas de tabla"
+
+msgid "Toolbars"
+msgstr "Barras de herramientas"
+
+msgid "Tables"
+msgstr "Tablas"
+
+msgid "Images"
+msgstr "Imágenes"
+
+msgid "Visited links"
+msgstr "Enlaces visitados"
+
+msgid "Unvisited links"
+msgstr "Enlaces no visitados"
+
+msgid "Text outside links"
+msgstr "Texto fuera de enlaces"
+
+msgid "Block quotes"
+msgstr "Citas en bloque"
+
+msgid "Separators"
+msgstr "Separadores"
+
+msgid "Frames"
+msgstr "Marcos"
+
+msgid "Embedded objects"
+msgstr "Objetos incrustados"
+
+msgid "Annotations"
+msgstr "Anotaciones"
+
+msgid "Text paragraphs"
+msgstr "Párrafos de texto"
+
+msgid "Spelling errors"
+msgstr "Errores de ortografía"
+
+msgid "Level {level} headings"
+msgstr "Encabezados de nivel {level}"
+
+msgid "Double-tap activation is unavailable on this Windows version."
+msgstr "Esta versión de Windows no permite activar elementos con un doble toque."
+
+msgid "Windows tap and scroll gestures could not be suspended."
+msgstr "No se pudieron suspender los gestos de toque y desplazamiento de Windows."
+
+msgid "Windows three- and four-finger gestures could not be suspended."
+msgstr "No se pudieron suspender los gestos de Windows con tres y cuatro dedos."
+
+msgid "General"
+msgstr "General"
+
+msgid "OK"
+msgstr "Aceptar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Gesture customization"
+msgstr "Personalización de gestos"
+
+msgid "Create a gesture"
+msgstr "Crear un gesto"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Interface language"
+msgstr "Idioma de la interfaz"
+
+msgid "Follow NVDA"
+msgstr "Usar el idioma de NVDA"
+
+msgid "Touchpad navigation shortcut"
+msgstr "Atajo de navegación con el panel táctil"
+
+msgid "Restore default shortcut"
+msgstr "Restaurar el atajo predeterminado"
+
+msgid "Import settings and layouts…"
+msgstr "Importar ajustes y distribuciones…"
+
+msgid "Export settings and layouts…"
+msgstr "Exportar ajustes y distribuciones…"
+
+msgid "Application profile"
+msgstr "Perfil de aplicación"
+
+msgid "Add application profile…"
+msgstr "Añadir perfil de aplicación…"
+
+msgid "Remove application profile…"
+msgstr "Eliminar perfil de aplicación…"
+
+msgid "Gestures and assigned actions"
+msgstr "Gestos y acciones asignadas"
+
+msgid "Assign action…"
+msgstr "Asignar acción…"
+
+msgid "Restore inherited assignment"
+msgstr "Restaurar la asignación heredada"
+
+msgid "Delete custom gesture…"
+msgstr "Eliminar gesto personalizado…"
+
+msgid "Draw one continuous gesture with one finger, then lift it. Repeat the same shape and direction."
+msgstr "Dibuja un gesto continuo con un dedo y levántalo. Repite la misma forma en la misma dirección."
+
+msgid "Gesture name"
+msgstr "Nombre del gesto"
+
+msgid "Save in profile"
+msgstr "Guardar en el perfil"
+
+msgid "Record first sample"
+msgstr "Grabar la primera muestra"
+
+msgid "Record confirmation sample"
+msgstr "Grabar la muestra de confirmación"
+
+msgid "Save gesture and assign action…"
+msgstr "Guardar gesto y asignar acción…"
+
+msgid "Cancel recording"
+msgstr "Cancelar grabación"
+
+msgid "TouchWiz Access was developed by Sarper Arıkan using agentic engineering."
+msgstr "Sarper Arıkan desarrolló TouchWiz Access con ayuda de agentes de IA."
+
+msgid "Email Sarper Arıkan (sarperarikan@gmail.com)"
+msgstr "Enviar correo a Sarper Arıkan (sarperarikan@gmail.com)"
+
+msgid "Personal website (sarperarikan.net)"
+msgstr "Sitio web personal (sarperarikan.net)"
+
+msgid "Sarper Arıkan on GitHub (sarperarikan)"
+msgstr "Sarper Arıkan en GitHub (sarperarikan)"
+
+msgid "Global defaults"
+msgstr "Valores globales predeterminados"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "(inherited)"
+msgstr "(heredado)"
+
+msgid "Unassigned"
+msgstr "Sin asignar"
+
+msgid "Built-in behavior"
+msgstr "Comportamiento integrado"
+
+msgid "Executable name, for example notepad.exe"
+msgstr "Nombre del ejecutable, por ejemplo notepad.exe"
+
+msgid "Enter an executable name ending in .exe."
+msgstr "Introduce un nombre de ejecutable que termine en .exe."
+
+msgid "Delete this application profile and its assignments?"
+msgstr "¿Eliminar este perfil de aplicación y sus asignaciones?"
+
+msgid "NVDA action"
+msgstr "Acción de NVDA"
+
+msgid "Keyboard shortcut"
+msgstr "Atajo de teclado"
+
+msgid "Windows shortcut"
+msgstr "Atajo de Windows"
+
+msgid "Launch an application"
+msgstr "Iniciar una aplicación"
+
+msgid "Choose an action type"
+msgstr "Elegir un tipo de acción"
+
+msgid "Choose an NVDA action"
+msgstr "Elegir una acción de NVDA"
+
+msgid "Choose an application"
+msgstr "Elegir una aplicación"
+
+msgid "Windows applications"
+msgstr "Aplicaciones de Windows"
+
+msgid "Enter a shortcut, for example control+f or windows+e."
+msgstr "Introduce un atajo, por ejemplo control+f o windows+e."
+
+msgid "Invalid shortcut."
+msgstr "Atajo no válido."
+
+msgid "Delete this custom gesture from all profiles?"
+msgstr "¿Eliminar este gesto personalizado de todos los perfiles?"
+
+msgid "The touchpad could not be opened for recording."
+msgstr "No se pudo acceder al panel táctil para grabar."
+
+msgid "Perform the confirmation sample now."
+msgstr "Repite el gesto para confirmarlo."
+
+msgid "Perform the first sample now."
+msgstr "Realiza el gesto por primera vez."
+
+msgid "First sample recorded. Start the confirmation sample."
+msgstr "Primera muestra grabada. Inicia la grabación de confirmación."
+
+msgid "Samples match. The gesture can be saved."
+msgstr "Las muestras coinciden. Puedes guardar el gesto."
+
+msgid "The two samples did not match. Record both again."
+msgstr "Las dos muestras no coinciden. Vuelve a grabar ambas."
+
+msgid "Enter a gesture name."
+msgstr "Introduce un nombre para el gesto."
+
+msgid "This gesture matches a saved gesture. Assign the saved gesture to the profile."
+msgstr "Este gesto coincide con uno guardado. Asigna el gesto guardado al perfil."
+
+msgid "Gesture added. Press OK to save changes."
+msgstr "Gesto añadido. Pulsa Aceptar para guardar los cambios."
+
+msgid "Settings could not be saved."
+msgstr "No se pudieron guardar los ajustes."
+
+msgid "The settings and layouts file could not be imported."
+msgstr "No se pudo importar el archivo de ajustes y distribuciones."
+
+msgid "Settings and layouts imported. Press OK to save changes."
+msgstr "Ajustes y distribuciones importados. Pulsa Aceptar para guardar los cambios."
+
+msgid "The settings and layouts file could not be exported."
+msgstr "No se pudo exportar el archivo de ajustes y distribuciones."
+
+msgid "Settings and layouts exported."
+msgstr "Ajustes y distribuciones exportados."
+
+msgid "Swipe right"
+msgstr "Deslizar a la derecha"
+
+msgid "Swipe left"
+msgstr "Deslizar a la izquierda"
+
+msgid "Swipe up"
+msgstr "Deslizar hacia arriba"
+
+msgid "Swipe down"
+msgstr "Deslizar hacia abajo"
+
+msgid "Turn rotor clockwise"
+msgstr "Girar el rotor en sentido horario"
+
+msgid "Turn rotor counterclockwise"
+msgstr "Girar el rotor en sentido antihorario"
+
+msgid "Single-finger double tap"
+msgstr "Doble toque con un dedo"
+
+msgid "Three-finger swipe right"
+msgstr "Deslizamiento a la derecha con tres dedos"
+
+msgid "Three-finger swipe left"
+msgstr "Deslizamiento a la izquierda con tres dedos"
+
+msgid "Switch to the next open window"
+msgstr "Cambiar a la siguiente ventana abierta"
+
+msgid "Switch to the previous open window"
+msgstr "Cambiar a la ventana abierta anterior"
+
+msgid "Interface and guide language"
+msgstr "Idioma de la interfaz y de la guía"
+
+msgid "Open user guide…"
+msgstr "Abrir la guía del usuario…"
+
+msgid "The user guide could not be opened."
+msgstr "No se pudo abrir la guía del usuario."
+
+msgid "This NVDA action is unavailable in the current application."
+msgstr "Esta acción de NVDA no está disponible en la aplicación actual."
+
+msgid "The assigned action could not be run."
+msgstr "No se pudo ejecutar la acción asignada."
+
+msgid "Start gesture wizard…"
+msgstr "Iniciar el asistente de gestos…"
+
+msgid "Record the first sample"
+msgstr "Grabar la primera muestra"
+
+msgid "Confirm the gesture"
+msgstr "Confirmar el gesto"
+
+msgid "Name the gesture and assign an action"
+msgstr "Dar nombre al gesto y asignar una acción"
+
+msgid "Test the gesture"
+msgstr "Probar el gesto"
+
+msgid "Draw one continuous gesture with one finger, then lift it."
+msgstr "Dibuja un gesto continuo con un dedo y levántalo."
+
+msgid "Waiting for a touchpad gesture."
+msgstr "Esperando un gesto en el panel táctil."
+
+msgid "Record again"
+msgstr "Volver a grabar"
+
+msgid "Test again"
+msgstr "Volver a probar"
+
+msgid "Test the assigned action in the target application after saving settings"
+msgstr "Probar la acción asignada en la aplicación de destino tras guardar los ajustes"
+
+msgid "Choose action…"
+msgstr "Elegir acción…"
+
+msgid "No action selected."
+msgstr "Ninguna acción seleccionada."
+
+msgid "Record the first sample before continuing."
+msgstr "Graba la primera muestra antes de continuar."
+
+msgid "Record a matching confirmation sample before continuing."
+msgstr "Antes de continuar, graba una muestra de confirmación que coincida con la primera."
+
+msgid "Use this gesture in the selected profile?"
+msgstr "¿Usar este gesto en el perfil seleccionado?"
+
+msgid "Enter a gesture name and choose an action before continuing."
+msgstr "Introduce un nombre para el gesto y elige una acción antes de continuar."
+
+msgid "This gesture overlaps a built-in gesture: {gestures}."
+msgstr "Este gesto coincide con un gesto integrado ({gestures})."
+
+msgid "Draw the gesture again to test recognition. The action runs in the application after saving."
+msgstr "Vuelve a dibujar el gesto para probar el reconocimiento. La acción se ejecutará en la aplicación después de guardar."
+
+msgid "First sample recorded. Select Next to confirm."
+msgstr "Primera muestra grabada. Selecciona Siguiente para confirmar."
+
+msgid "Samples did not match. Record the confirmation again or go back."
+msgstr "Las muestras no coinciden. Vuelve a grabar la confirmación o retrocede."
+
+msgid "This gesture matches the saved gesture {name}. Go back to record a different gesture."
+msgstr "Este gesto coincide con el gesto guardado «{name}». Retrocede para grabar otro gesto."
+
+msgid "Samples match. Select Next to assign an action."
+msgstr "Las muestras coinciden. Selecciona Siguiente para asignar una acción."
+
+msgid "Test passed. The gesture was recognized."
+msgstr "Prueba superada. Se reconoció el gesto."
+
+msgid "Gesture not recognized. Select Test again to retry."
+msgstr "Gesto no reconocido. Selecciona Volver a probar para intentarlo de nuevo."
+
+msgid "Switch to the target application and draw the gesture within 30 seconds."
+msgstr "Cambia a la aplicación de destino y dibuja el gesto en un plazo de 30 segundos."
+
+msgid "The action test timed out."
+msgstr "Se agotó el tiempo de la prueba de la acción."
+
+msgid "Test gesture recognized. The assigned action was sent."
+msgstr "Gesto de prueba reconocido. Se envió la acción asignada."
+
+msgid "Tap or swipe with one to five fingers, or draw with one finger. Lift all fingers when finished."
+msgstr "Toca o desliza con entre uno y cinco dedos, o dibuja con un dedo. Levanta todos los dedos al terminar."
+
+msgid "Windows could not suspend every built-in touchpad gesture on this device."
+msgstr "Windows no pudo suspender todos los gestos integrados del panel táctil en este dispositivo."
+
+msgid "No gesture was recognized. Lift all fingers and try again."
+msgstr "No se reconoció ningún gesto. Levanta todos los dedos e inténtalo de nuevo."
+
+msgid "One-finger drawing."
+msgstr "Dibujo con un dedo."
+
+msgid "Single tap"
+msgstr "Toque sencillo"
+
+msgid "Double tap"
+msgstr "Doble toque"
+
+msgid "Triple tap"
+msgstr "Triple toque"
+
+msgid "Fingers: {count}. {gesture}."
+msgstr "Dedos: {count}. {gesture}."
+
+msgid "Open File Explorer"
+msgstr "Abrir el Explorador de archivos"
+
+msgid "Open Windows Settings"
+msgstr "Abrir la configuración de Windows"
+
+msgid "Open Accessibility settings"
+msgstr "Abrir los ajustes de accesibilidad"
+
+msgid "Open Quick Settings"
+msgstr "Abrir la configuración rápida"
+
+msgid "Open Windows Search"
+msgstr "Abrir la búsqueda de Windows"
+
+msgid "Open Run"
+msgstr "Abrir Ejecutar"
+
+msgid "Show or hide the desktop"
+msgstr "Mostrar u ocultar el escritorio"
+
+msgid "Open Task View"
+msgstr "Abrir la vista de tareas"
+
+msgid "Switch to the next open application"
+msgstr "Cambiar a la siguiente aplicación abierta"
+
+msgid "Switch to the previous open application"
+msgstr "Cambiar a la aplicación abierta anterior"
+
+msgid "Open Task Manager"
+msgstr "Abrir el Administrador de tareas"
+
+msgid "Open clipboard history"
+msgstr "Abrir el historial del portapapeles"
+
+msgid "Open the emoji panel"
+msgstr "Abrir el panel de emojis"
+
+msgid "Create a virtual desktop"
+msgstr "Crear un escritorio virtual"
+
+msgid "Switch to the next virtual desktop"
+msgstr "Cambiar al siguiente escritorio virtual"
+
+msgid "Switch to the previous virtual desktop"
+msgstr "Cambiar al escritorio virtual anterior"
+
+msgid "Snap the window to the left"
+msgstr "Acoplar la ventana a la izquierda"
+
+msgid "Snap the window to the right"
+msgstr "Acoplar la ventana a la derecha"
+
+msgid "Maximize the active window"
+msgstr "Maximizar la ventana activa"
+
+msgid "Restore or minimize the active window"
+msgstr "Restaurar o minimizar la ventana activa"
+
+msgid "Close the active window"
+msgstr "Cerrar la ventana activa"
+
+msgid "Move to the next tab"
+msgstr "Ir a la pestaña siguiente"
+
+msgid "Move to the previous tab"
+msgstr "Ir a la pestaña anterior"
+
+msgid "Focus the address bar in File Explorer"
+msgstr "Llevar el foco a la barra de direcciones del Explorador de archivos"
+
+msgid "Open the parent folder in File Explorer"
+msgstr "Abrir la carpeta superior en el Explorador de archivos"
+
+msgid "Space"
+msgstr "Espacio"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Backspace"
+msgstr "Retroceso"
+
+msgid "Delete"
+msgstr "Suprimir"
+
+msgid "Insert"
+msgstr "Insertar"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "End"
+msgstr "Fin"
+
+msgid "Page Up"
+msgstr "Retroceder página"
+
+msgid "Page Down"
+msgstr "Avanzar página"
+
+msgid "Left Arrow"
+msgstr "Flecha izquierda"
+
+msgid "Right Arrow"
+msgstr "Flecha derecha"
+
+msgid "Up Arrow"
+msgstr "Flecha arriba"
+
+msgid "Down Arrow"
+msgstr "Flecha abajo"
+
+msgid "Select modifiers if needed."
+msgstr "Selecciona las teclas modificadoras si es necesario."
+
+msgid "Main key. Choose a key or type one letter or digit."
+msgstr "Tecla principal. Elige una tecla o escribe una letra o un dígito."
+
+msgid "Choose one main key or type one letter or digit."
+msgstr "Elige una tecla principal o escribe una letra o un dígito."
+
+msgid "Choose a Windows shortcut"
+msgstr "Elegir un atajo de Windows"
+
+msgid "Available actions"
+msgstr "Acciones disponibles"
+
+msgid "Set keyboard shortcut…"
+msgstr "Definir atajo de teclado…"
+
+msgid "Choose application…"
+msgstr "Elegir aplicación…"
+
+msgid "Test and save the gesture"
+msgstr "Probar y guardar el gesto"
+
+msgid "Assigned action: {action}"
+msgstr "Acción asignada: {action}"
+
+msgid "Save gesture"
+msgstr "Guardar gesto"
+
+msgid "Three-finger double tap"
+msgstr "Doble toque con tres dedos"
+
+msgid "Two-finger double tap at the top"
+msgstr "Doble toque con dos dedos en la parte superior"
+
+msgid "Two-finger double tap at the bottom"
+msgstr "Doble toque con dos dedos en la parte inferior"
+
+msgid "Go to the beginning (Ctrl+Home)"
+msgstr "Ir al principio (Ctrl+Inicio)"
+
+msgid "Go to the end (Ctrl+End)"
+msgstr "Ir al final (Ctrl+Fin)"
+
+msgid "Focused at the beginning"
+msgstr "Foco al principio"
+
+msgid "Focused at the end"
+msgstr "Foco al final"
+
+msgid "Three-finger triple tap"
+msgstr "Triple toque con tres dedos"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Paste"
+msgstr "Pegar"
+
+msgid "Content copied"
+msgstr "Contenido copiado"
+
+msgid "Content pasted"
+msgstr "Contenido pegado"
+
+msgid "Describe with Windows AI"
+msgstr "Describir con Windows AI"
+
+msgid "Double-tap with one finger to describe a screenshot of the focused area."
+msgstr "Toca dos veces con un dedo para describir una captura del área enfocada."
+
+msgid "You can assign a shortcut for this command in NVDA Input Gestures."
+msgstr "Puedes asignar un atajo a esta orden en Gestos de entrada de NVDA."
+
+msgid "Describe a screenshot of the focused area with Windows AI"
+msgstr "Describir una captura del área enfocada con Windows AI"
+
+msgid "Prepare Windows AI image description"
+msgstr "Preparar la descripción de imágenes con Windows AI"
+
+msgid "Windows may download the image description model. Prepare it now?"
+msgstr "Es posible que Windows descargue el modelo de descripción de imágenes. ¿Prepararlo ahora?"
+
+msgid "Describing the focused area."
+msgstr "Describiendo el área enfocada."
+
+msgid "Preparing the Windows AI model."
+msgstr "Preparando el modelo de Windows AI."
+
+msgid "A Windows AI request is already in progress."
+msgstr "Ya hay una solicitud de Windows AI en curso."
+
+msgid "Install the TouchWiz Windows AI helper to use image description."
+msgstr "Instala el asistente de TouchWiz Windows AI para usar la descripción de imágenes."
+
+msgid "Windows AI is ready to describe images."
+msgstr "Windows AI ya puede describir imágenes."
+
+msgid "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures."
+msgstr "El modelo de Windows AI no está listo. Ejecuta «Preparar la descripción de imágenes con Windows AI» en Gestos de entrada de NVDA."
+
+msgid "Windows AI image description is not available on this PC."
+msgstr "La descripción de imágenes con Windows AI no está disponible en este equipo."
+
+msgid "This PC does not support Windows AI image description."
+msgstr "Este equipo no admite la descripción de imágenes con Windows AI."
+
+msgid "Update Windows to use AI image description."
+msgstr "Actualiza Windows para usar la descripción de imágenes con IA."
+
+msgid "The Windows AI helper does not have permission to use the system model."
+msgstr "El asistente de Windows AI no tiene permiso para usar el modelo del sistema."
+
+msgid "Windows AI image description is disabled in Windows."
+msgstr "La descripción de imágenes con Windows AI está desactivada en Windows."
+
+msgid "Windows AI image description is temporarily unavailable."
+msgstr "La descripción de imágenes con Windows AI no está disponible temporalmente."
+
+msgid "Windows AI could not read the captured image."
+msgstr "Windows AI no pudo leer la imagen capturada."
+
+msgid "The Windows AI request timed out."
+msgstr "Se agotó el tiempo de la solicitud a Windows AI."
+
+msgid "Windows AI could not complete the request."
+msgstr "Windows AI no pudo completar la solicitud."
+
+msgid "Image description is unavailable on this screen."
+msgstr "La descripción de imágenes no está disponible en esta pantalla."
+
+msgid "Image description is unavailable in protected fields."
+msgstr "La descripción de imágenes no está disponible en campos protegidos."
+
+msgid "The focused area could not be captured. Bring it into view and try again."
+msgstr "No se pudo capturar el área enfocada. Haz que quede visible e inténtalo de nuevo."
+
+msgid "AI features"
+msgstr "Funciones de IA"
+
+msgid "Open TouchWiz AI prompt"
+msgstr "Abrir el cuadro de instrucciones de IA de TouchWiz"
+
+msgid "Four-finger single tap"
+msgstr "Toque sencillo con cuatro dedos"
+
+msgid "What would you like to do?"
+msgstr "¿Qué quieres hacer?"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Progress and response"
+msgstr "Progreso y respuesta"
+
+msgid "Task timed out."
+msgstr "Se agotó el tiempo de la tarea."
+
+msgid "Enter your OpenAI API key in TouchWiz Access, AI features."
+msgstr "Introduce tu clave de API de OpenAI en la pestaña Funciones de IA de TouchWiz Access."
+
+msgid "OpenAI API limit reached. Check credits and rate limits."
+msgstr "Se alcanzó el límite de la API de OpenAI. Comprueba tus créditos y los límites de solicitudes."
+
+msgid "OpenAI API key (leave blank to keep the saved key)"
+msgstr "Clave de API de OpenAI (deja el campo vacío para conservar la clave guardada)"
+
+msgid "Delete the saved API key when I press OK"
+msgstr "Eliminar la clave de API guardada al pulsar Aceptar"
+
+msgid "API key status"
+msgstr "Estado de la clave de API"
+
+msgid "Saved in Windows Credential Manager."
+msgstr "Guardada en el Administrador de credenciales de Windows."
+
+msgid "No API key saved."
+msgstr "No hay ninguna clave de API guardada."
+
+msgid "Cannot access Windows Credential Manager."
+msgstr "No se puede acceder al Administrador de credenciales de Windows."
+
+msgid "Open OpenAI API keys"
+msgstr "Abrir la página de claves de API de OpenAI"
+
+msgid "Cannot save or delete the API key. Check Windows Credential Manager."
+msgstr "No se puede guardar ni eliminar la clave de API. Comprueba el Administrador de credenciales de Windows."
+
+msgid "Check your OpenAI API key and access to GPT Live 1.2 and GPT-6.3 Astra."
+msgstr "Comprueba tu clave de API de OpenAI y el acceso a GPT Live 1.2 y GPT-6.3 Astra."
+
+msgid "The GPT Live session was interrupted. Check your connection and API access."
+msgstr "La sesión de GPT Live se interrumpió. Comprueba tu conexión y el acceso a la API."
+
+msgid "Microsoft Edge is required for live sharing."
+msgstr "Se necesita Microsoft Edge para compartir la pantalla en directo."
+
+msgid "The task ended without a verified result. Check the screen before retrying."
+msgstr "La tarea terminó sin un resultado verificado. Comprueba la pantalla antes de volver a intentarlo."
+
+msgid "Sharing all screens with GPT Live. Tap with four fingers to stop."
+msgstr "Se están compartiendo todas las pantallas con GPT Live. Toca con cuatro dedos para detener el uso compartido."
+
+msgid "Screen sharing stopped."
+msgstr "Se dejó de compartir la pantalla."
+
+msgid "Both models are available. No screenshot was sent."
+msgstr "Ambos modelos están disponibles. No se envió ninguna captura de pantalla."
+
+msgid "All monitors will be shared live with OpenAI. Hide private information. GPT Live and GPT-6.3 Astra can operate your computer. No audio is captured. API charges apply. Tap again with four fingers to stop."
+msgstr "Todas las pantallas se compartirán en directo con OpenAI. Oculta la información privada. GPT Live y GPT-6.3 Astra pueden controlar tu equipo. No se captura audio. El uso de la API tiene un coste. Vuelve a tocar con cuatro dedos para detener la tarea."
+
+msgid "Share screen and send command"
+msgstr "Compartir pantalla y enviar la orden"
+
+msgid "Stop screen sharing"
+msgstr "Dejar de compartir pantalla"
+
+msgid "Connecting to GPT Live…"
+msgstr "Conectando con GPT Live…"
+
+msgid "Sharing stopped on a protected screen."
+msgstr "Se dejó de compartir al aparecer una pantalla protegida."
+
+msgid "GPT Live 1.2 shares all monitors. GPT-6.3 Astra selects desktop actions. OpenAI API charges apply. Tap with four fingers or press NVDA+Alt+Shift+C to start. NVDA+Alt+Shift+X stops the task."
+msgstr "GPT Live 1.2 comparte todas las pantallas. GPT-6.3 Astra elige las acciones en el escritorio. El uso de la API de OpenAI tiene un coste. Toca con cuatro dedos o pulsa NVDA+Alt+Mayús+C para empezar. NVDA+Alt+Mayús+X detiene la tarea."
+
+msgid "Check GPT Live and Astra access"
+msgstr "Comprobar el acceso a GPT Live y Astra"
+
+msgid "Action skipped. Checking other options."
+msgstr "Acción omitida. Comprobando otras opciones."
+
+msgid "Enter a request."
+msgstr "Escribe una solicitud."
+
+msgid "Close requested."
+msgstr "Cierre solicitado."
+
+msgid "Computer Use cancelled."
+msgstr "Control del equipo cancelado."
+
+msgid "Close window"
+msgstr "Cerrar ventana"
+
+msgid "Detected control"
+msgstr "Control detectado"
+
+msgid "Application launch requested."
+msgstr "Se solicitó iniciar la aplicación."
+
+msgid "Searching installed applications…"
+msgstr "Buscando aplicaciones instaladas…"
+
+msgid "Read status bar"
+msgstr "Leer la barra de estado"
+
+msgid "Text typed."
+msgstr "Texto escrito."
+
+msgid "The action could not be verified. Computer Use stopped."
+msgstr "No se pudo verificar la acción. Se detuvo el control del equipo."
+
+msgid "Click"
+msgstr "Hacer clic"
+
+msgid "Open application"
+msgstr "Abrir aplicación"
+
+msgid "Press key"
+msgstr "Pulsar tecla"
+
+msgid "Type into"
+msgstr "Escribir en"
+
+msgid "Reading open windows…"
+msgstr "Leyendo las ventanas abiertas…"
+
+msgid "Unnamed control"
+msgstr "Control sin nombre"
+
+msgid "Window selected."
+msgstr "Ventana seleccionada."
+
+msgid "Window closed."
+msgstr "Ventana cerrada."
+
+msgid "Report focus"
+msgstr "Anunciar el foco"
+
+msgid "Focus changed. Checking the screen again."
+msgstr "El foco cambió. Comprobando la pantalla de nuevo."
+
+msgid "Maximizing the window…"
+msgstr "Maximizando la ventana…"
+
+msgid "Checking the window…"
+msgstr "Comprobando la ventana…"
+
+msgid "Click sent."
+msgstr "Clic enviado."
+
+msgid "Typing…"
+msgstr "Escribiendo…"
+
+msgid "Windows could not open this application."
+msgstr "Windows no pudo abrir esta aplicación."
+
+msgid "Switching to"
+msgstr "Cambiando a"
+
+msgid "Image unavailable. Using NVDA focus and keyboard."
+msgstr "Imagen no disponible. Se usará el foco de NVDA y el teclado."
+
+msgid "Read window title"
+msgstr "Leer el título de la ventana"
+
+msgid "Four-finger swipe down"
+msgstr "Deslizar cuatro dedos hacia abajo"
+
+msgid "Standing instructions for every AI task (optional)"
+msgstr "Instrucciones permanentes para cada tarea de IA (opcional)"
+
+msgid "Saved locally and sent to OpenAI with each task. Do not enter secrets."
+msgstr "Se guardan en el equipo y se envían a OpenAI con cada tarea. No incluyas datos confidenciales."
+
+msgid "Tab"
+msgstr "Tabulador"
+
+msgid "Enter"
+msgstr "Intro"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Shift"
+msgstr "Mayús"
+
+msgid "Alt"
+msgstr "Alt"

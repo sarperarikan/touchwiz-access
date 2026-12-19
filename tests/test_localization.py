@@ -1,0 +1,86 @@
+"""Exercise saved AI preferences and locale resolution without NVDA or a network."""
+import importlib
+import sys
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import ModuleType, SimpleNamespace
+from unittest.mock import Mock, patch
+
+root = Path(__file__).resolve().parents[1]
+package = ModuleType("localeTest")
+package.__path__ = [str(root / "globalPlugins/touchwizAccess")]
+with patch.dict(sys.modules, {"localeTest": package, "languageHandler": SimpleNamespace(getLanguage=lambda: "pt-BR")}):
+	loc = importlib.import_module("localeTest.localization")
+	prefs = importlib.import_module("localeTest.preferences")
+
+
+with patch.dict(sys.modules, {
+	"localeTest": package, "localeTest.localization": loc, "localeTest.preferences": prefs,
+	"localeTest.actions": Mock(), "localeTest.gestureWizard": Mock(), "localeTest.shortcutChoices": Mock(),
+	"wx": SimpleNamespace(Dialog=object, adv=Mock(), ID_OK=1), "wx.adv": Mock(), "ui": Mock(),
+	"gui.guiHelper": Mock(), "keyboardHandler": Mock(), "localeTest.apiKeyStore": Mock(),
+}):
+	dialog = importlib.import_module("localeTest.settingsDialog").TouchWizSettingsDialog
+	package.apiKeyStore = Mock()
+
+
+class LanguageTests(unittest.TestCase):
+	def testLayoutCannotExportOrReplaceInstructions(self):
+		with TemporaryDirectory() as tmp:
+			path = Path(tmp) / "layout.json"
+			obj = dialog.__new__(dialog)
+			obj.data = dict(prefs.defaultSettings(), aiInstructions="private")
+			obj._layoutPath = Mock(return_value=path)
+			obj._notice = obj._refreshProfiles = Mock()
+			obj.language = Mock()
+			obj.language.GetSelection.return_value = 1
+			obj.shortcut = Mock()
+			obj.shortcut.GetValue.return_value = prefs.DEFAULT_KEY
+			obj.instructions = Mock()
+			obj.instructions.GetValue.return_value = "local"
+			obj._export(None)
+			self.assertNotIn("aiInstructions", prefs.readSettings(path))
+			prefs.writeSettings(path, dict(obj.data, aiInstructions="external"))
+			obj._import(None)
+			obj.instructions.ChangeValue.assert_called_once_with("local")
+			self.assertEqual(obj.data["aiInstructions"], "local")
+
+	def testReservedKeys(self):
+		with TemporaryDirectory() as tmp:
+			path = Path(tmp) / "layout.json"
+			for key in ("shift+NVDA+Alt+x", "nvda+alt+shift+c", "NVDA+Shift+ALT+T"):
+				prefs.writeSettings(path, dict(prefs.defaultSettings(), toggleKey=key))
+				expected = key if key.endswith("T") else prefs.DEFAULT_KEY
+				self.assertEqual(prefs.readSettings(path)["toggleKey"], expected)
+
+	def testEveryGuideAndSetting(self):
+		self.assertEqual(len(loc.LANGUAGES), 13)
+		for code in loc.LANGUAGE_NAMES:
+			prefs.validateSettings(dict(prefs.defaultSettings(), language=code))
+			self.assertEqual(loc.guidePath(code), root / "doc" / code / "readme.html")
+
+	def testRegions(self):
+		for code, expected in (("auto", "pt"), ("zh-Hans-CN", "zh_CN"), ("zh-SG", "zh_CN"),
+				("de-AT", "de"), ("es_MX", "es"), ("ja", "en")):
+			self.assertEqual(loc.guidePath(code).parent.name, expected)
+
+	def testPersistentInstructions(self):
+		with TemporaryDirectory() as tmp:
+			path = Path(tmp) / "settings.json"
+			settings = prefs.Settings(path)
+			settings.save(dict(settings.data, language="tr", aiInstructions="Özetle.\n简体中文"))
+			saved = prefs.Settings(path).data
+			for task in ("Word", "Chrome"):
+				message = loc.taskPrompt(task, saved)
+				self.assertEqual(message.count("Özetle.\n简体中文"), 1)
+				self.assertTrue(message.endswith(task))
+				self.assertIn("tr", message)
+			settings.save(dict(saved, aiInstructions=""))
+			self.assertNotIn("Özetle", loc.taskPrompt("Word", prefs.Settings(path).data))
+
+	def testLegacyAndInvalid(self):
+		self.assertNotIn("Standing", loc.taskPrompt("Word", prefs.defaultSettings()))
+		for invalid in (True, {}, "x"*2001, "\x00"):
+			with self.assertRaises(ValueError):
+				prefs.validateSettings(dict(prefs.defaultSettings(), aiInstructions=invalid))

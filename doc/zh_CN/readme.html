@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TouchWiz Access — 用户指南</title><link rel="stylesheet" href="../style.css"></head>
+<body><header class="hero"><div class="wrap"><h1>TouchWiz Access — 用户指南</h1></div></header>
+<main class="wrap">
+<section><h2>常规</h2>
+<p>在 NVDA 的首选项中打开 TouchWiz Access。按 Ctrl+Tab 切换选项卡。选择语言后按“确定”，再重新打开设置。</p><p>界面和指南语言 — 跟随 NVDA</p>
+<p>切换触摸板导航 <kbd dir="ltr">NVDA+Alt+Shift+T</kbd></p>
+<p>触摸板导航已开启。单指滑动可使用方向键和 Tab 键。</p></section>
+<section><h2>手势及其对应操作</h2>
+<dl class="gestures"><dt>四指轻点一次</dt><dd>打开 TouchWiz AI 提示词输入框</dd>
+<dt>四指向下滑动</dt><dd>打开“运行”</dd>
+<dt>向右滑动</dt><dd>下方向键</dd>
+<dt>向左滑动</dt><dd>上方向键</dd>
+<dt>向下滑动</dt><dd><kbd dir="ltr">Tab</kbd></dd>
+<dt>向上滑动</dt><dd><kbd dir="ltr">Shift+Tab</kbd></dd>
+<dt>单指双击</dt><dd><kbd dir="ltr">Enter</kbd></dd>
+<dt>在顶部双指双击</dt><dd>转到开头 (Ctrl+Home)</dd>
+<dt>在底部双指双击</dt><dd>转到末尾 (Ctrl+End)</dd>
+<dt>三指双击</dt><dd>复制</dd>
+<dt>三指三击</dt><dd>粘贴</dd>
+<dt>三指向右滑动</dt><dd>切换到下一个打开的窗口</dd>
+<dt>三指向左滑动</dt><dd>切换到上一个打开的窗口</dd></dl>
+<p>Windows 11 24H2+ — 单指双击, 在顶部双指双击, 在底部双指双击</p>
+<p>打开“运行” <kbd dir="ltr">Windows+R</kbd></p></section>
+<section><h2>顺时针转动转子 / 逆时针转动转子</h2><p>用拇指和食指像拧瓶盖一样转动，然后抬起两指。单指向右或向左滑动可移至下一个或上一个元素。</p>
+<p>键盘焦点 — <kbd dir="ltr">Tab / Shift+Tab</kbd> · 文件资源管理器选项卡 — <kbd dir="ltr">Ctrl+Tab / Ctrl+Shift+Tab</kbd></p>
+<ul><li>文本框 <kbd dir="ltr">E</kbd></li>
+<li>按钮 <kbd dir="ltr">B</kbd></li>
+<li>链接 <kbd dir="ltr">K</kbd></li>
+<li>表单字段 <kbd dir="ltr">F</kbd></li>
+<li>地标 <kbd dir="ltr">D</kbd></li>
+<li>标题 <kbd dir="ltr">H</kbd></li>
+<li>列表 <kbd dir="ltr">L</kbd></li>
+<li>列表项 <kbd dir="ltr">I</kbd></li>
+<li>表格 <kbd dir="ltr">T</kbd></li>
+<li>复选框 <kbd dir="ltr">X</kbd></li>
+<li>单选按钮 <kbd dir="ltr">R</kbd></li>
+<li>组合框 <kbd dir="ltr">C</kbd></li>
+<li>已访问的链接 <kbd dir="ltr">V</kbd></li>
+<li>未访问的链接 <kbd dir="ltr">U</kbd></li>
+<li>链接外的文本 <kbd dir="ltr">N</kbd></li>
+<li>块引用 <kbd dir="ltr">Q</kbd></li>
+<li>分隔符 <kbd dir="ltr">S</kbd></li>
+<li>框架 <kbd dir="ltr">M</kbd></li>
+<li>图像 <kbd dir="ltr">G</kbd></li>
+<li>嵌入对象 <kbd dir="ltr">O</kbd></li>
+<li>批注 <kbd dir="ltr">A</kbd></li>
+<li>文本段落 <kbd dir="ltr">P</kbd></li>
+<li>拼写错误 <kbd dir="ltr">W</kbd></li></ul></section>
+<section><h2>自定义手势</h2><p>可设置全局操作或为特定应用单独设置。重复手势两次，选择操作并测试识别效果。</p><p>全局默认设置 · 应用程序配置 · 导入设置和布局… · 导出设置和布局…</p>
+<h3>启动手势向导…</h3><p>用一到五根手指轻点或滑动，或用单指绘制。完成后抬起所有手指。</p><ol><li>录制第一个样本</li><li>确认手势</li><li>命名手势并分配操作</li><li>测试手势</li><li>保存手势</li></ol>
+<p>请切换到目标应用程序并在 30 秒内画出手势。</p></section>
+<section><h2>使用 Windows AI 描述</h2><p>Windows 11 Copilot+ PC · 此功能需要单独安装 Windows AI MSIX，商店版本不包含此组件。</p>
+<p>准备 Windows AI 图像描述 — 可在 NVDA 的“输入手势”中为此命令分配快捷键。</p><p>单指双击可描述焦点区域的屏幕截图。 受保护的字段中无法使用图像描述功能。</p></section>
+<section><h2>AI 功能</h2>
+<p>NVDA → TouchWiz Access → AI 功能 → OpenAI API 密钥（留空可保留已保存的密钥）</p><p>输入 API 密钥并按“确定”。需要 Microsoft Edge 和两个模型的访问权限。常驻指令最多 2000 个字符，以明文保存在本机，不随设置导出。清空此字段即可删除指令。</p>
+<p>检查 GPT Live 和 Astra 访问权限 · 按“确定”时删除已保存的 API 密钥</p>
+<h3>每项 AI 任务的常驻指令（可选）</h3><p>指令保存在本机，每次执行任务时都会发送至 OpenAI。请勿输入机密信息。</p>
+<h3>GPT Live 1.2</h3><p>所有显示器的画面都将实时共享给 OpenAI。请隐藏隐私信息。GPT Live 和 GPT-6.3 Astra 可以操作您的电脑。不会采集音频。使用 API 会产生费用。再次四指轻点可停止。</p><ol>
+<li>四指轻点一次 — <kbd dir="ltr">NVDA+Alt+Shift+C</kbd></li><li>输入任务，例如“在 Word 里写一封邀请函”。NVDA 会朗读进度。常规操作将直接执行。请核对结果。任务最长五分钟，最多调用工具 35 次。</li>
+<li>共享屏幕并发送命令</li><li>停止屏幕共享 — 四指轻点一次 / <kbd dir="ltr">NVDA+Alt+Shift+X</kbd></li></ol>
+<p>打开 Windows 设置 <kbd dir="ltr">Windows+I</kbd> · 打开辅助功能设置 <kbd dir="ltr">Windows+U</kbd></p></section>
+<section><h2>关于</h2><p>TouchWiz Access 由 Sarper Arıkan 采用智能体工程技术开发。</p><a href="https://sarperarikan.net">个人网站 (sarperarikan.net)</a></section>
+</main></body></html>

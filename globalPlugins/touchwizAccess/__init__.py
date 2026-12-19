@@ -26,18 +26,24 @@ from speech.priorities import Spri
 from utils.security import isLockScreenModeActive, isRunningOnSecureDesktop, post_sessionLockStateChanged
 
 from .actions import runAction
+from .analysisImage import getFocusedAnalysisImage
 from .localization import ADDON_ROOT, documentEdgeAnnouncement, localeCodes
 from .preferences import DEFAULT_KEY, GESTURES, Settings, appKey, effectiveBindings
-from .rotor import Rotor, getDocument, windowModes
+from .rotor import WINDOWS_AI_MODE, Rotor, getDocument, windowModes
 from .shellGestures import ShellGestureOverride
 from .strokes import MATCH_LIMIT, distance
 from .touchpad import TouchpadInput
+from .windowsAI import WindowsAIAnalysis
 from .windowFocus import FOCUS_ROLES, moveFocus
 
 addonHandler.initTranslation()
 
 _SWIPE_KEYS = {"swiperight": "downArrow", "swipeleft": "upArrow", "swipeup": "shift+tab", "swipedown": "tab"}
-_APP_SWITCH_KEYS = {"threeFingerSwipeRight": "alt+escape", "threeFingerSwipeLeft": "alt+shift+escape"}
+_WINDOW_KEYS = {
+	"threeFingerSwipeRight": "alt+escape",
+	"threeFingerSwipeLeft": "alt+shift+escape",
+	"fourFingerSwipeDown": "windows+r",
+}
 _DOCUMENT_EDGE_KEYS = {"twoFingerTopDoubleTap": "control+home", "twoFingerBottomDoubleTap": "control+end"}
 _TAP_KEYS = {
 	"doubletap": "enter",
@@ -52,6 +58,7 @@ _TAP_MESSAGES = {
 _ROTOR_ANNOUNCEMENT_DELAY_MS = 35
 _MODE_LABELS = {
 	"default": "Default navigation",
+	WINDOWS_AI_MODE: "Describe with Windows AI",
 	"keyboardFocus": "Keyboard focus",
 	"arrowKeys": "Arrow keys",
 	"explorerTabs": "File Explorer tabs",
@@ -116,6 +123,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		super().__init__()
 		self._touchpad: TouchpadInput | None = None
 		self._rotor = Rotor()
+		self._windowsAI = WindowsAIAnalysis(self._windowsAIStatus, wx.CallAfter)
 		self._browseState = None
 		self._announcement: wx.CallLater | None = None
 		self._speakingRotor = False
@@ -125,6 +133,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		self._testGesture = None
 		self._testTimer = None
 		self._testOnly = False
+		self._aiTask = None
+		self._aiDialog = None
 		self._settingsDialog = None
 		self._menuItem = None
 		configPath = getattr(globalVars.appArgs, "configPath", None)
@@ -144,6 +154,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		speech.filter_speechSequence.register(self._filterRotorSpeech)
 
 	def terminate(self):
+		self._cancelAI()
+		self._windowsAI.close()
 		if self._settingsDialog:
 			self._settingsDialog.EndModal(wx.ID_CANCEL)
 		self._stopNavigation()
@@ -178,10 +190,68 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				KeyboardInputGesture.fromName(key)
 		except ValueError:
 			key = DEFAULT_KEY
+		self.bindGesture("kb:NVDA+alt+shift+c", "openAiPrompt")
+		self.bindGesture("kb:NVDA+alt+shift+x", "stopComputerUse")
 		self.bindGesture(f"kb:{key}", "toggleTouchpadNavigation")
 		self._updateStrokeHandler()
 
+
+	@script(description=_("Open TouchWiz AI prompt"), speakOnDemand=True)
+	def script_openAiPrompt(self, gesture):
+		self._openAiPrompt()
+
+	@script(description=_("Stop screen sharing"), speakOnDemand=True)
+	def script_stopComputerUse(self, gesture):
+		if self._aiTask:
+			self._cancelAI()
+			self._speakRotorMessage(self._t("Screen sharing stopped."))
+
+	def _cancelAI(self):
+		if self._aiTask:
+			self._aiTask.stop()
+			self._aiTask = None
+		if self._aiDialog and self._aiDialog.IsModal():
+			self._aiDialog.EndModal(wx.ID_CANCEL)
+
+	def _openAiPrompt(self):
+		from .aiPrompt import Prompt, Task, blocked
+		from .analysisImage import _captureBlocked, _protectedBranch
+
+		if blocked() or self._settingsDialog:
+			return
+		if self._aiTask:
+			self.script_stopComputerUse(None)
+			return
+		if self._aiDialog:
+			self._aiDialog.Raise()
+			return
+		hwnd = winUser.getForegroundWindow()
+		focus = api.getFocusObject()
+		if not focus or _captureBlocked() or _protectedBranch(focus, hwnd):
+			self._speakRotorMessage(self._t("Image description is unavailable on this screen."))
+			return
+		self._cancelAnnouncement()
+		gui.mainFrame.prePopup()
+		try:
+			with Prompt(self, self._application()) as dialog:
+				self._aiDialog = dialog
+				if dialog.ShowModal() != wx.ID_OK or blocked():
+					return
+				prompt = dialog.prompt.GetValue().strip()
+				if not prompt:
+					return
+				task = Task(self, hwnd, prompt)
+		finally:
+			self._aiDialog = None
+			gui.mainFrame.postPopup()
+		self._aiTask = task
+		wx.CallLater(450, task.start)
+
 	def _openSettings(self, event):
+		if self._aiTask:
+			return self.script_stopComputerUse(None)
+		if self._aiDialog is not None or self._aiTask is not None:
+			return
 		from .settingsDialog import TouchWizSettingsDialog
 
 		if self._settingsDialog:
@@ -250,6 +320,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 					self._recordingCallback = None
 				wx.CallAfter(callback, shape, direction)
 			return None
+		if direction == "fourFingerTap" and self._aiTask:
+			return direction
 		definitions = self.settings.data["gestures"]
 		matches = (
 			(
@@ -294,6 +366,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
 	def _onSessionLock(self, isNowLocked):
 		if isNowLocked:
+			self._cancelAI()
+			self._windowsAI.close()
 			self.endRecording()
 		self._finishGestureTest()
 		self._cancelAnnouncement()
@@ -394,6 +468,11 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			label = self._t("Level {level} headings").format(level=mode.removeprefix("heading"))
 		else:
 			label = self._t(_MODE_LABELS[mode])
+		if mode == WINDOWS_AI_MODE:
+			if self._touchpad is not None and self._touchpad.tapActivation and "doubletap" not in self._bindings():
+				label += ". " + self._t("Double-tap with one finger to describe a screenshot of the focused area.")
+			else:
+				label += ". " + self._t("You can assign a shortcut for this command in NVDA Input Gestures.")
 		self._speakRotorMessage(label)
 
 	def _speakRotorMessage(self, text):
@@ -429,6 +508,66 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		message, language = documentEdgeAnnouncement(self.settings.data["language"], atEnd, self._t)
 		speech.speak([LangChangeCommand(language), message], priority=Spri.NORMAL)
 
+	def _windowsAIStatus(self, status, description=None):
+		if isRunningOnSecureDesktop() or isLockScreenModeActive():
+			return
+		if status == "ok" and description:
+			self._speakRotorMessage(description)
+			return
+		messages = {
+			"describing": "Describing the focused area.",
+			"preparing": "Preparing the Windows AI model.",
+			"busy": "A Windows AI request is already in progress.",
+			"missing": "Install the TouchWiz Windows AI helper to use image description.",
+			"ready": "Windows AI is ready to describe images.",
+			"notReady": "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures.",
+			"unsupported": "Windows AI image description is not available on this PC.",
+			"hardwareUnsupported": "This PC does not support Windows AI image description.",
+			"osUpdateNeeded": "Update Windows to use AI image description.",
+			"capabilityMissing": "The Windows AI helper does not have permission to use the system model.",
+			"disabled": "Windows AI image description is disabled in Windows.",
+			"unavailable": "Windows AI image description is temporarily unavailable.",
+			"invalidImage": "Windows AI could not read the captured image.",
+			"timeout": "The Windows AI request timed out.",
+			"error": "Windows AI could not complete the request.",
+		}
+		self._speakRotorMessage(self._t(messages.get(status, messages["error"])))
+
+	@script(description=_("Describe a screenshot of the focused area with Windows AI"), speakOnDemand=True)
+	def script_describeWithWindowsAI(self, gesture):
+		if self._settingsDialog or isRunningOnSecureDesktop() or isLockScreenModeActive():
+			return
+		self._cancelAnnouncement()
+		originHwnd = winUser.getForegroundWindow()
+		image, reason = getFocusedAnalysisImage()
+		if not reason and (not image or not originHwnd or winUser.getForegroundWindow() != originHwnd):
+			reason = "imageUnavailable"
+		if reason:
+			messages = {
+				"blocked": "Image description is unavailable on this screen.",
+				"protected": "Image description is unavailable in protected fields.",
+				"imageUnavailable": "The focused area could not be captured. Bring it into view and try again.",
+			}
+			self._speakRotorMessage(self._t(messages.get(reason, messages["imageUnavailable"])))
+		elif not isRunningOnSecureDesktop() and not isLockScreenModeActive():
+			self._windowsAIStatus(self._windowsAI.start("describe", image))
+
+	# Keep previously assigned NVDA input gestures working after the command is renamed.
+	def script_analyzeWithCopilot(self, gesture):
+		self.script_describeWithWindowsAI(gesture)
+
+	@script(description=_("Prepare Windows AI image description"), speakOnDemand=True)
+	def script_prepareWindowsAI(self, gesture):
+		if self._settingsDialog or isRunningOnSecureDesktop() or isLockScreenModeActive():
+			return
+		result = gui.messageBox(
+			self._t("Windows may download the image description model. Prepare it now?"),
+			self._t("Prepare Windows AI image description"),
+			wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
+		)
+		if result == wx.YES and not isRunningOnSecureDesktop() and not isLockScreenModeActive():
+			self._windowsAIStatus(self._windowsAI.start("prepare"))
+
 	def _emulateTap(self, gesture):
 		self._cancelAnnouncement()
 		speech.cancelSpeech()
@@ -461,6 +600,9 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			if self._isRotorSpeechBlocked():
 				speech.cancelSpeech()
 			return
+		if gesture == "fourFingerTap" and self._aiTask:
+			self.script_stopComputerUse(None)
+			return
 		if eventHandler.isPendingEvents("gainFocus"):
 			return
 		early = gesture.endswith("Early")
@@ -487,24 +629,37 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				if test:
 					self._finishGestureTest()
 			return
-		if gesture in _APP_SWITCH_KEYS:
+		if gesture == "fourFingerTap":
 			self._cancelAnnouncement()
-			KeyboardInputGesture.fromName(_APP_SWITCH_KEYS[gesture]).send()
+			self._openAiPrompt()
 			return
+		if gesture in _WINDOW_KEYS:
+			self._cancelAnnouncement()
+			KeyboardInputGesture.fromName(_WINDOW_KEYS[gesture]).send()
+			return
+		if gesture == "doubletap":
+			document = getDocument()
+			if self._rotor.mode(document, windowModes(winUser.getForegroundWindow())) == WINDOWS_AI_MODE:
+				if not early:
+					self.script_describeWithWindowsAI(None)
+				return
 		if gesture in _TAP_KEYS:
 			self._emulateTap(gesture)
 			return
 		document = getDocument()
-		self._useBrowseMode(document)
 		hwnd = winUser.getForegroundWindow()
 		nativeModes = None if document else windowModes(hwnd)
 		mode = self._rotor.mode(document, nativeModes)
 		if gesture in ("clockwise", "counterclockwise"):
 			self._cancelAnnouncement()
 			mode = self._rotor.advance(document, forward=gesture == "clockwise", nativeModes=nativeModes)
+			if mode != WINDOWS_AI_MODE:
+				self._useBrowseMode(document)
 			# Coalesce closely spaced steps so speech follows the latest selection.
 			self._announcement = wx.CallLater(_ROTOR_ANNOUNCEMENT_DELAY_MS, self._announceRotorMode, mode)
-		elif mode == "default":
+		elif mode in ("default", WINDOWS_AI_MODE):
+			if mode == "default":
+				self._useBrowseMode(document)
 			if not early:
 				inputCore.manager.emulateGesture(KeyboardInputGesture.fromName(_SWIPE_KEYS[gesture]))
 		elif document is None:
@@ -522,9 +677,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			else:
 				self._rotor.moveInWindow(hwnd, mode, gesture)
 		elif gesture in ("swiperight", "swipeleft"):
+			self._useBrowseMode(document)
 			self._rotor.move(document, forward=gesture == "swiperight")
 		if self._touchpad is not None:
-			self._touchpad.fastHorizontal = mode != "default"
+			self._touchpad.fastHorizontal = mode not in ("default", WINDOWS_AI_MODE)
 
 	@script(
 		description=_("Toggles touchpad navigation"),
@@ -543,7 +699,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if isRunningOnSecureDesktop() or isLockScreenModeActive():
 			return False
 		try:
-			touchpad = TouchpadInput(self._handleGesture)
+			touchpad = TouchpadInput(self._handleGesture, lambda: self._aiTask)
 		except (OSError, RuntimeError):
 			log.debugWarning("Could not start TouchWiz Access raw input", exc_info=True)
 			ui.message(self._t("Could not start touchpad navigation."))

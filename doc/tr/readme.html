@@ -25,6 +25,7 @@
 				<li><a href="#start">Kurulum ve başlatma</a></li>
 				<li><a href="#gestures">Temel hareketler</a></li>
 				<li><a href="#rotor">Rotor ve öğe türleri</a></li>
+				<li><a href="#windows-ai">Windows AI ile betimle</a></li>
 				<li><a href="#settings">Ayarlar ve profiller</a></li>
 				<li><a href="#wizard">Hareket sihirbazı</a></li>
 				<li><a href="#help">Sorun giderme</a></li>
@@ -45,6 +46,8 @@
 			<section id="gestures">
 				<h2>Temel hareketler</h2>
 				<dl class="gestures">
+<dt>Dört parmakla tek dokunuş</dt><dd>Yapay zekâ istek ekranını açar. Görev sürüyorsa paylaşımı durdurur.</dd>
+<dt>Dört parmakla aşağı kaydırma</dt><dd>Windows Çalıştır penceresini açar (Windows+R).</dd>
 					<dt>Bir parmakla sağa veya sola kaydırma</dt>
 					<dd>Seçili türde sırasıyla sonraki veya önceki öğeye gider. Varsayılan dolaşımda sağa kaydırma Aşağı Ok, sola kaydırma Yukarı Ok işlevi görür.</dd>
 					<dt>Bir parmakla aşağı veya yukarı kaydırma</dt>
@@ -83,11 +86,21 @@
 				<p>Metin alanları, düğmeler, bağlantılar, form alanları, onay kutuları, açılır kutular, listeler, liste öğeleri, ağaç görünümleri, ağaç öğeleri, tablolar, tablo satırları, tablo hücreleri ve araç çubukları arasından seçim yapabilirsiniz. Klavye odağı etkin penceredeki uygun denetimlere gider. Kapsayıcı odak alamıyorsa ilk uygun alt öğesi kullanılır. Eşleşmeler uygulamanın erişilebilirlik desteğine bağlıdır.</p>
 				<p>Genel hareketlere dönmek için rotorla <strong>Varsayılan dolaşım</strong> seçeneğini bulun.</p>
 			</section>
+			<section id="windows-ai">
+				<h2>Windows AI ile betimle</h2>
+				<p>Bu isteğe bağlı rotor modu için ayrı TouchWiz Windows AI MSIX paketi gerekir. Mağaza paketi bu bileşeni içermez. GPT Live bağımsız çalışır.</p>
+				<ol>
+					<li>Odağı veya NVDA tarama imlecini etkin penceredeki içeriğe taşıyın.</li>
+					<li>Rotoru <strong>Windows AI ile betimle</strong> seçeneğine döndürüp tek parmakla çift dokunun. NVDA’nın <strong>Girdi Hareketleri</strong> penceresinde <strong>TouchWiz Access</strong> altındaki <strong>Odaktaki alanın ekran görüntüsünü Windows AI ile betimle</strong> komutuna da kısayol atayabilirsiniz.</li>
+					<li>TouchWiz görünür alanı kırpar ve görseli bu bilgisayardaki Windows AI yardımcısına aktarır. NVDA yerelde üretilen betimlemeyi seslendirir ve braille ekranında gösterir.</li>
+				</ol>
+				<p>Uyumlu bir Windows 11 Copilot+ PC, TouchWiz Windows AI yardımcı MSIX paketi ve Windows görsel betimleme modeli gerekir. NVDA modelin hazır olmadığını söylüyorsa <strong>Girdi Hareketleri</strong> penceresinde <strong>Windows AI görsel betimlemesini hazırla</strong> komutuna kısayol atayıp model hazırlama işlemini onaylayın. Windows bu adımda model dosyalarını indirebilir.</p>
+			</section>
 			<section id="settings">
 				<h2>Ayarlar ve profiller</h2>
 				<p>NVDA menüsünde <strong>Tercihler → TouchWiz Access</strong> öğesini açın. Sekmeler arasında <kbd>Ctrl+Tab</kbd>, denetimler arasında <kbd>Tab</kbd> ile ilerleyebilirsiniz.</p>
 				<ul>
-					<li><strong>Genel.</strong> Açma kısayolunu ve arayüz ile kılavuzun dilini seçin. <strong>NVDA’nın dilini kullan</strong> seçiliyken TouchWiz NVDA’nın dilini kullanır. Türkçe ve İngilizce pakete dahildir. Diğer diller için İngilizce açılır.</li>
+					<li><strong>Genel.</strong> Açma kısayolunu ve arayüz ile kılavuzun dilini seçin. <strong>NVDA’nın dilini kullan</strong> seçiliyken TouchWiz NVDA’nın dilini kullanır. Paket 12 dili destekler. Diğer diller için İngilizce açılır.</li>
 					<li><strong>Kullanım kılavuzunu aç</strong> düğmesi Genel sekmesinde seçili dildeki çevrimdışı kılavuzu tarayıcıda açar. Arayüz dilini değiştirmek için <strong>Tamam</strong> ile kaydedip ayarları yeniden açın.</li>
 					<li><strong>Hareket özelleştirmeleri.</strong> Genel varsayılanları seçin veya örneğin <code>notepad.exe</code> için bir profil ekleyin. Bir hareketi seçip <strong>Eylem ata</strong> düğmesini kullanın. Uygulama profili varsa o uygulamada kendi atamaları önceliklidir. Üç parmak hareketlerini de yeniden atayabilir veya devre dışı bırakabilirsiniz.</li>
 					<li><strong>Ayarlar ve düzenler.</strong> Genel sekmesinden ayarları, özel hareketleri ve uygulama profillerini bir JSON dosyasına aktarabilir veya bu dosyayı içe alabilirsiniz. İçe aktarılan ayarları <strong>Tamam</strong> ile kaydedin.</li>
@@ -123,7 +136,17 @@
 					<li><a href="https://github.com/sarperarikan">Sarper Arıkan’ın GitHub profili (sarperarikan)</a></li>
 				</ul>
 			</section>
-		</main>
+		<section><h2>GPT Live 1.2 ile ekran paylaşımı</h2>
+<p>NVDA → Tercihler → TouchWiz Access → Yapay zekâ özellikleri sekmesinde OpenAI API anahtarınızı girin. GPT Live ve Astra erişimini kontrol et düğmesi ekranı paylaşmadan iki modele erişimi sorgular. Tamam ile anahtarı Windows Kimlik Bilgisi Yöneticisi’ne kaydedin. Silmek için ilgili kutuyu işaretleyip Tamam’a basın. Dışa aktarılan ayarlara anahtar eklenmez. Microsoft Edge ve her iki model için API erişimi gerekir. İki hizmet de ücretli olabilir.</p>
+<p>Yapay zekâ özelliklerinde kalıcı talimat alanına örneğin “Her adımı kısa cümlelerle açıkla” yazıp Tamam’a basın. En fazla 2000 karakter yazabilirsiniz. Talimat cihazda düz metin olarak saklanır, dışa aktarılan dosyaya eklenmez ve her görevle OpenAI’a gönderilir. Gizli bilgi yazmayın. Kaldırmak için alanı boşaltıp Tamam’a basın.</p>
+<ol><li>Tüm monitörlerde özel pencereleri ve bildirimleri gizleyin. Dört parmakla bir kez dokunun veya NVDA+Alt+Shift+C tuşlarına basın.</li>
+<li>Örneğin “Chrome’u aç, NVDA’nın resmî sitesini bul ve sayfa başlığını oku” yazın. Ekranı paylaş ve komutu gönder düğmesini seçin. Görüntü aktarımı başlayınca komut gönderilir. Mikrofon ve sistem sesi kaydedilmez.</li>
+<li>GPT Live tüm monitörlerin canlı görüntüsünü alır. GPT-6.3 Astra güncel ekran görüntüleri, uygulama adları, pencere başlıkları ve NVDA odak bilgisinden yararlanarak işlemleri seçer. TouchWiz uygulamaları açıp kapatabilir, pencereleri büyütebilir, pencere değiştirebilir, yazı yazabilir ve tıklayabilir. Girdiler ön plandaki pencereye gönderilir. Olağan işlemler onay istemeden ilerler. Hassas veya belirsiz olarak sınıflandırılan işlemler atlanır. Bu sınıflandırma yanılabilir. NVDA ilerlemeyi seslendirir.</li>
+<li>Word için “Yeni bir Word belgesi aç ve iki paragraflık bir toplantı daveti yaz” gibi bir komut verin. Düzenlenebilir belge gövdesine tek adımda en fazla 4000 karakter yazılır. Metni kaydetmeden önce gözden geçirin.</li>
+<li>Windows ayarları için Windows+I, erişilebilirlik için Windows+U, NVDA konuşma ayarları için NVDA+Ctrl+V ve klavye ayarları için NVDA+Ctrl+K desteklenir. Örneğin “Windows ayarlarından gece ışığını aç ve açık olduğunu kontrol et” diyebilirsiniz. Ses, görünüm ve erişilebilirlikle ilgili geri alınabilir değişiklikler isteyin.</li>
+<li>Ürün ararken siteyi ve ürünü belirtin. Örneğin “Chrome’da mağazanın sitesinde kablosuz kulaklık bul, fiyatını ve ürün adını oku.” Site içindeki arama alanı kullanılamıyorsa asistan tarayıcıdan o siteyle sınırlı arama yapabilir. Ürün bulma isteği sepete ekleme veya satın alma izni vermez.</li>
+<li>Durdurmak için dört parmakla tekrar dokunun veya NVDA+Alt+Shift+X tuşlarına basın. Görev bittiğinde veya bağlantı kesildiğinde paylaşım sona erer. Tekrar denemeden önce sonucu kontrol edin. Bağlantı kurulduktan sonra görev en fazla beş dakika ve 35 araç çağrısı sürer.</li></ol></section>
+</main>
 	</div>
 </body>
 </html>

@@ -1,0 +1,932 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Toggles touchpad navigation"
+msgstr "Включает или отключает навигацию с помощью сенсорной панели"
+
+msgid "Touchpad navigation off."
+msgstr "Навигация с помощью сенсорной панели отключена."
+
+msgid "Could not start touchpad navigation."
+msgstr "Не удалось включить навигацию с помощью сенсорной панели."
+
+msgid "No compatible Windows Precision Touchpad found."
+msgstr "Совместимая высокоточная сенсорная панель Windows не найдена."
+
+msgid "Touchpad navigation on. Swipe with one finger to use the arrow and tab keys."
+msgstr "Навигация с помощью сенсорной панели включена. Проводите одним пальцем для имитации клавиш со стрелками и Tab."
+
+msgid "Default navigation"
+msgstr "Навигация по умолчанию"
+
+msgid "Keyboard focus"
+msgstr "Фокус клавиатуры"
+
+msgid "Arrow keys"
+msgstr "Клавиши со стрелками"
+
+msgid "File Explorer tabs"
+msgstr "Вкладки Проводника"
+
+msgid "No next control of this type in the active window."
+msgstr "В активном окне нет следующего элемента управления этого типа."
+
+msgid "No previous control of this type in the active window."
+msgstr "В активном окне нет предыдущего элемента управления этого типа."
+
+msgid "Buttons"
+msgstr "Кнопки"
+
+msgid "Links"
+msgstr "Ссылки"
+
+msgid "Form fields"
+msgstr "Поля форм"
+
+msgid "Landmarks"
+msgstr "Ориентиры"
+
+msgid "Headings"
+msgstr "Заголовки"
+
+msgid "Text fields"
+msgstr "Текстовые поля"
+
+msgid "Checkboxes"
+msgstr "Флажки"
+
+msgid "Radio buttons"
+msgstr "Переключатели"
+
+msgid "Combo boxes"
+msgstr "Комбинированные списки"
+
+msgid "Lists"
+msgstr "Списки"
+
+msgid "List items"
+msgstr "Элементы списков"
+
+msgid "Tree views"
+msgstr "Деревья"
+
+msgid "Tree items"
+msgstr "Элементы дерева"
+
+msgid "Table rows"
+msgstr "Строки таблиц"
+
+msgid "Table cells"
+msgstr "Ячейки таблиц"
+
+msgid "Toolbars"
+msgstr "Панели инструментов"
+
+msgid "Tables"
+msgstr "Таблицы"
+
+msgid "Images"
+msgstr "Изображения"
+
+msgid "Visited links"
+msgstr "Посещённые ссылки"
+
+msgid "Unvisited links"
+msgstr "Непосещённые ссылки"
+
+msgid "Text outside links"
+msgstr "Текст вне ссылок"
+
+msgid "Block quotes"
+msgstr "Блоки цитат"
+
+msgid "Separators"
+msgstr "Разделители"
+
+msgid "Frames"
+msgstr "Фреймы"
+
+msgid "Embedded objects"
+msgstr "Встроенные объекты"
+
+msgid "Annotations"
+msgstr "Аннотации"
+
+msgid "Text paragraphs"
+msgstr "Абзацы текста"
+
+msgid "Spelling errors"
+msgstr "Орфографические ошибки"
+
+msgid "Level {level} headings"
+msgstr "Заголовки уровня {level}"
+
+msgid "Double-tap activation is unavailable on this Windows version."
+msgstr "В этой версии Windows активация двойным касанием недоступна."
+
+msgid "Windows tap and scroll gestures could not be suspended."
+msgstr "Не удалось приостановить обработку касаний и жестов прокрутки в Windows."
+
+msgid "Windows three- and four-finger gestures could not be suspended."
+msgstr "Не удалось приостановить обработку жестов тремя и четырьмя пальцами в Windows."
+
+msgid "General"
+msgstr "Общие"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Gesture customization"
+msgstr "Настройка жестов"
+
+msgid "Create a gesture"
+msgstr "Создание жеста"
+
+msgid "About"
+msgstr "О дополнении"
+
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
+msgid "Follow NVDA"
+msgstr "Как в NVDA"
+
+msgid "Touchpad navigation shortcut"
+msgstr "Сочетание клавиш для навигации с помощью сенсорной панели"
+
+msgid "Restore default shortcut"
+msgstr "Восстановить сочетание клавиш по умолчанию"
+
+msgid "Import settings and layouts…"
+msgstr "Импортировать настройки и раскладки…"
+
+msgid "Export settings and layouts…"
+msgstr "Экспортировать настройки и раскладки…"
+
+msgid "Application profile"
+msgstr "Профиль приложения"
+
+msgid "Add application profile…"
+msgstr "Добавить профиль приложения…"
+
+msgid "Remove application profile…"
+msgstr "Удалить профиль приложения…"
+
+msgid "Gestures and assigned actions"
+msgstr "Жесты и назначенные действия"
+
+msgid "Assign action…"
+msgstr "Назначить действие…"
+
+msgid "Restore inherited assignment"
+msgstr "Восстановить унаследованное назначение"
+
+msgid "Delete custom gesture…"
+msgstr "Удалить пользовательский жест…"
+
+msgid "Draw one continuous gesture with one finger, then lift it. Repeat the same shape and direction."
+msgstr "Нарисуйте жест одним непрерывным движением пальца и поднимите палец. Повторите жест, сохранив форму и направление."
+
+msgid "Gesture name"
+msgstr "Название жеста"
+
+msgid "Save in profile"
+msgstr "Сохранить в профиле"
+
+msgid "Record first sample"
+msgstr "Записать первый образец"
+
+msgid "Record confirmation sample"
+msgstr "Записать контрольный образец"
+
+msgid "Save gesture and assign action…"
+msgstr "Сохранить жест и назначить действие…"
+
+msgid "Cancel recording"
+msgstr "Отменить запись"
+
+msgid "TouchWiz Access was developed by Sarper Arıkan using agentic engineering."
+msgstr "Сарпер Арыкан (Sarper Arıkan) разработал TouchWiz Access с помощью ИИ-агентов."
+
+msgid "Email Sarper Arıkan (sarperarikan@gmail.com)"
+msgstr "Написать автору Sarper Arıkan (sarperarikan@gmail.com)"
+
+msgid "Personal website (sarperarikan.net)"
+msgstr "Личный сайт (sarperarikan.net)"
+
+msgid "Sarper Arıkan on GitHub (sarperarikan)"
+msgstr "Sarper Arıkan на GitHub (sarperarikan)"
+
+msgid "Global defaults"
+msgstr "Общие настройки по умолчанию"
+
+msgid "Disabled"
+msgstr "Отключено"
+
+msgid "(inherited)"
+msgstr "(унаследовано)"
+
+msgid "Unassigned"
+msgstr "Не назначено"
+
+msgid "Built-in behavior"
+msgstr "Встроенное действие"
+
+msgid "Executable name, for example notepad.exe"
+msgstr "Имя исполняемого файла, например notepad.exe"
+
+msgid "Enter an executable name ending in .exe."
+msgstr "Введите имя исполняемого файла с расширением .exe."
+
+msgid "Delete this application profile and its assignments?"
+msgstr "Удалить этот профиль приложения и все его назначения?"
+
+msgid "NVDA action"
+msgstr "Действие NVDA"
+
+msgid "Keyboard shortcut"
+msgstr "Сочетание клавиш"
+
+msgid "Windows shortcut"
+msgstr "Сочетание клавиш Windows"
+
+msgid "Launch an application"
+msgstr "Запустить приложение"
+
+msgid "Choose an action type"
+msgstr "Выберите тип действия"
+
+msgid "Choose an NVDA action"
+msgstr "Выберите действие NVDA"
+
+msgid "Choose an application"
+msgstr "Выберите приложение"
+
+msgid "Windows applications"
+msgstr "Приложения Windows"
+
+msgid "Enter a shortcut, for example control+f or windows+e."
+msgstr "Введите сочетание клавиш, например control+f или windows+e."
+
+msgid "Invalid shortcut."
+msgstr "Недопустимое сочетание клавиш."
+
+msgid "Delete this custom gesture from all profiles?"
+msgstr "Удалить этот пользовательский жест из всех профилей?"
+
+msgid "The touchpad could not be opened for recording."
+msgstr "Не удалось подключиться к сенсорной панели для записи."
+
+msgid "Perform the confirmation sample now."
+msgstr "Повторите жест для подтверждения."
+
+msgid "Perform the first sample now."
+msgstr "Выполните жест в первый раз."
+
+msgid "First sample recorded. Start the confirmation sample."
+msgstr "Первый образец записан. Начните запись контрольного образца."
+
+msgid "Samples match. The gesture can be saved."
+msgstr "Образцы совпадают. Жест можно сохранить."
+
+msgid "The two samples did not match. Record both again."
+msgstr "Образцы не совпадают. Запишите оба ещё раз."
+
+msgid "Enter a gesture name."
+msgstr "Введите название жеста."
+
+msgid "This gesture matches a saved gesture. Assign the saved gesture to the profile."
+msgstr "Этот жест совпадает с сохранённым. Назначьте сохранённый жест профилю."
+
+msgid "Gesture added. Press OK to save changes."
+msgstr "Жест добавлен. Нажмите ОК, чтобы сохранить изменения."
+
+msgid "Settings could not be saved."
+msgstr "Не удалось сохранить настройки."
+
+msgid "The settings and layouts file could not be imported."
+msgstr "Не удалось импортировать файл настроек и раскладок."
+
+msgid "Settings and layouts imported. Press OK to save changes."
+msgstr "Настройки и раскладки импортированы. Нажмите ОК, чтобы сохранить изменения."
+
+msgid "The settings and layouts file could not be exported."
+msgstr "Не удалось экспортировать файл настроек и раскладок."
+
+msgid "Settings and layouts exported."
+msgstr "Настройки и раскладки экспортированы."
+
+msgid "Swipe right"
+msgstr "Смахивание вправо"
+
+msgid "Swipe left"
+msgstr "Смахивание влево"
+
+msgid "Swipe up"
+msgstr "Смахивание вверх"
+
+msgid "Swipe down"
+msgstr "Смахивание вниз"
+
+msgid "Turn rotor clockwise"
+msgstr "Поворот ротора по часовой стрелке"
+
+msgid "Turn rotor counterclockwise"
+msgstr "Поворот ротора против часовой стрелки"
+
+msgid "Single-finger double tap"
+msgstr "Двойное касание одним пальцем"
+
+msgid "Three-finger swipe right"
+msgstr "Смахивание тремя пальцами вправо"
+
+msgid "Three-finger swipe left"
+msgstr "Смахивание тремя пальцами влево"
+
+msgid "Switch to the next open window"
+msgstr "Перейти к следующему открытому окну"
+
+msgid "Switch to the previous open window"
+msgstr "Перейти к предыдущему открытому окну"
+
+msgid "Interface and guide language"
+msgstr "Язык интерфейса и руководства"
+
+msgid "Open user guide…"
+msgstr "Открыть руководство пользователя…"
+
+msgid "The user guide could not be opened."
+msgstr "Не удалось открыть руководство пользователя."
+
+msgid "This NVDA action is unavailable in the current application."
+msgstr "Это действие NVDA недоступно в текущем приложении."
+
+msgid "The assigned action could not be run."
+msgstr "Не удалось выполнить назначенное действие."
+
+msgid "Start gesture wizard…"
+msgstr "Запустить мастер жестов…"
+
+msgid "Record the first sample"
+msgstr "Запишите первый образец"
+
+msgid "Confirm the gesture"
+msgstr "Подтвердите жест"
+
+msgid "Name the gesture and assign an action"
+msgstr "Назовите жест и назначьте действие"
+
+msgid "Test the gesture"
+msgstr "Проверьте жест"
+
+msgid "Draw one continuous gesture with one finger, then lift it."
+msgstr "Нарисуйте жест одним непрерывным движением пальца и поднимите палец."
+
+msgid "Waiting for a touchpad gesture."
+msgstr "Ожидание жеста на сенсорной панели."
+
+msgid "Record again"
+msgstr "Записать заново"
+
+msgid "Test again"
+msgstr "Проверить ещё раз"
+
+msgid "Test the assigned action in the target application after saving settings"
+msgstr "Проверить назначенное действие в целевом приложении после сохранения настроек"
+
+msgid "Choose action…"
+msgstr "Выбрать действие…"
+
+msgid "No action selected."
+msgstr "Действие не выбрано."
+
+msgid "Record the first sample before continuing."
+msgstr "Чтобы продолжить, запишите первый образец."
+
+msgid "Record a matching confirmation sample before continuing."
+msgstr "Чтобы продолжить, запишите контрольный образец, совпадающий с первым."
+
+msgid "Use this gesture in the selected profile?"
+msgstr "Использовать этот жест в выбранном профиле?"
+
+msgid "Enter a gesture name and choose an action before continuing."
+msgstr "Чтобы продолжить, введите название жеста и выберите действие."
+
+msgid "This gesture overlaps a built-in gesture: {gestures}."
+msgstr "Этот жест конфликтует со встроенным жестом: {gestures}."
+
+msgid "Draw the gesture again to test recognition. The action runs in the application after saving."
+msgstr "Нарисуйте жест ещё раз для проверки распознавания. После сохранения действие будет выполнено в приложении."
+
+msgid "First sample recorded. Select Next to confirm."
+msgstr "Первый образец записан. Выберите «Далее» для подтверждения."
+
+msgid "Samples did not match. Record the confirmation again or go back."
+msgstr "Образцы не совпадают. Повторите запись контрольного образца или вернитесь назад."
+
+msgid "This gesture matches the saved gesture {name}. Go back to record a different gesture."
+msgstr "Этот жест совпадает с сохранённым жестом {name}. Вернитесь назад и запишите другой жест."
+
+msgid "Samples match. Select Next to assign an action."
+msgstr "Образцы совпадают. Выберите «Далее», чтобы назначить действие."
+
+msgid "Test passed. The gesture was recognized."
+msgstr "Проверка прошла успешно. Жест распознан."
+
+msgid "Gesture not recognized. Select Test again to retry."
+msgstr "Жест не распознан. Выберите «Проверить ещё раз», чтобы повторить попытку."
+
+msgid "Switch to the target application and draw the gesture within 30 seconds."
+msgstr "Переключитесь в целевое приложение и нарисуйте жест в течение 30 секунд."
+
+msgid "The action test timed out."
+msgstr "Время проверки действия истекло."
+
+msgid "Test gesture recognized. The assigned action was sent."
+msgstr "Тестовый жест распознан. Назначенная команда отправлена."
+
+msgid "Tap or swipe with one to five fingers, or draw with one finger. Lift all fingers when finished."
+msgstr "Коснитесь панели или проведите по ней одним или несколькими пальцами (до пяти) либо нарисуйте жест одним пальцем. Затем поднимите все пальцы."
+
+msgid "Windows could not suspend every built-in touchpad gesture on this device."
+msgstr "Windows не удалось приостановить обработку всех встроенных жестов сенсорной панели на этом устройстве."
+
+msgid "No gesture was recognized. Lift all fingers and try again."
+msgstr "Жест не распознан. Поднимите все пальцы и повторите попытку."
+
+msgid "One-finger drawing."
+msgstr "Рисование одним пальцем."
+
+msgid "Single tap"
+msgstr "Одиночное касание"
+
+msgid "Double tap"
+msgstr "Двойное касание"
+
+msgid "Triple tap"
+msgstr "Тройное касание"
+
+msgid "Fingers: {count}. {gesture}."
+msgstr "Количество пальцев: {count}. {gesture}."
+
+msgid "Open File Explorer"
+msgstr "Открыть Проводник"
+
+msgid "Open Windows Settings"
+msgstr "Открыть параметры Windows"
+
+msgid "Open Accessibility settings"
+msgstr "Открыть параметры специальных возможностей"
+
+msgid "Open Quick Settings"
+msgstr "Открыть быстрые настройки"
+
+msgid "Open Windows Search"
+msgstr "Открыть поиск Windows"
+
+msgid "Open Run"
+msgstr "Открыть окно «Выполнить»"
+
+msgid "Show or hide the desktop"
+msgstr "Показать или скрыть рабочий стол"
+
+msgid "Open Task View"
+msgstr "Открыть представление задач"
+
+msgid "Switch to the next open application"
+msgstr "Переключиться на следующее открытое приложение"
+
+msgid "Switch to the previous open application"
+msgstr "Переключиться на предыдущее открытое приложение"
+
+msgid "Open Task Manager"
+msgstr "Открыть диспетчер задач"
+
+msgid "Open clipboard history"
+msgstr "Открыть журнал буфера обмена"
+
+msgid "Open the emoji panel"
+msgstr "Открыть панель эмодзи"
+
+msgid "Create a virtual desktop"
+msgstr "Создать виртуальный рабочий стол"
+
+msgid "Switch to the next virtual desktop"
+msgstr "Перейти на следующий виртуальный рабочий стол"
+
+msgid "Switch to the previous virtual desktop"
+msgstr "Перейти на предыдущий виртуальный рабочий стол"
+
+msgid "Snap the window to the left"
+msgstr "Прикрепить окно слева"
+
+msgid "Snap the window to the right"
+msgstr "Прикрепить окно справа"
+
+msgid "Maximize the active window"
+msgstr "Развернуть активное окно"
+
+msgid "Restore or minimize the active window"
+msgstr "Восстановить или свернуть активное окно"
+
+msgid "Close the active window"
+msgstr "Закрыть активное окно"
+
+msgid "Move to the next tab"
+msgstr "Перейти на следующую вкладку"
+
+msgid "Move to the previous tab"
+msgstr "Перейти на предыдущую вкладку"
+
+msgid "Focus the address bar in File Explorer"
+msgstr "Перевести фокус в адресную строку Проводника"
+
+msgid "Open the parent folder in File Explorer"
+msgstr "Открыть родительскую папку в Проводнике"
+
+msgid "Space"
+msgstr "Пробел"
+
+msgid "Escape"
+msgstr "Escape"
+
+msgid "Backspace"
+msgstr "Backspace"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Insert"
+msgstr "Insert"
+
+msgid "Home"
+msgstr "Home"
+
+msgid "End"
+msgstr "End"
+
+msgid "Page Up"
+msgstr "Page Up"
+
+msgid "Page Down"
+msgstr "Page Down"
+
+msgid "Left Arrow"
+msgstr "Стрелка влево"
+
+msgid "Right Arrow"
+msgstr "Стрелка вправо"
+
+msgid "Up Arrow"
+msgstr "Стрелка вверх"
+
+msgid "Down Arrow"
+msgstr "Стрелка вниз"
+
+msgid "Select modifiers if needed."
+msgstr "При необходимости выберите клавиши-модификаторы."
+
+msgid "Main key. Choose a key or type one letter or digit."
+msgstr "Основная клавиша. Выберите клавишу или введите одну букву или цифру."
+
+msgid "Choose one main key or type one letter or digit."
+msgstr "Выберите одну основную клавишу или введите одну букву или цифру."
+
+msgid "Choose a Windows shortcut"
+msgstr "Выберите сочетание клавиш Windows"
+
+msgid "Available actions"
+msgstr "Доступные действия"
+
+msgid "Set keyboard shortcut…"
+msgstr "Задать сочетание клавиш…"
+
+msgid "Choose application…"
+msgstr "Выбрать приложение…"
+
+msgid "Test and save the gesture"
+msgstr "Проверить и сохранить жест"
+
+msgid "Assigned action: {action}"
+msgstr "Назначенное действие: {action}"
+
+msgid "Save gesture"
+msgstr "Сохранить жест"
+
+msgid "Three-finger double tap"
+msgstr "Двойное касание тремя пальцами"
+
+msgid "Two-finger double tap at the top"
+msgstr "Двойное касание двумя пальцами вверху"
+
+msgid "Two-finger double tap at the bottom"
+msgstr "Двойное касание двумя пальцами внизу"
+
+msgid "Go to the beginning (Ctrl+Home)"
+msgstr "Перейти в начало (Ctrl+Home)"
+
+msgid "Go to the end (Ctrl+End)"
+msgstr "Перейти в конец (Ctrl+End)"
+
+msgid "Focused at the beginning"
+msgstr "Фокус в начале"
+
+msgid "Focused at the end"
+msgstr "Фокус в конце"
+
+msgid "Three-finger triple tap"
+msgstr "Тройное касание тремя пальцами"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "Content copied"
+msgstr "Содержимое скопировано"
+
+msgid "Content pasted"
+msgstr "Содержимое вставлено"
+
+msgid "Describe with Windows AI"
+msgstr "Описать с помощью Windows AI"
+
+msgid "Double-tap with one finger to describe a screenshot of the focused area."
+msgstr "Дважды коснитесь панели одним пальцем, чтобы получить описание снимка области в фокусе."
+
+msgid "You can assign a shortcut for this command in NVDA Input Gestures."
+msgstr "Для этой команды можно назначить сочетание клавиш в диалоге NVDA «Жесты ввода»."
+
+msgid "Describe a screenshot of the focused area with Windows AI"
+msgstr "Описать снимок области в фокусе с помощью Windows AI"
+
+msgid "Prepare Windows AI image description"
+msgstr "Подготовить описание изображений с помощью Windows AI"
+
+msgid "Windows may download the image description model. Prepare it now?"
+msgstr "Windows может загрузить модель описания изображений. Подготовить её сейчас?"
+
+msgid "Describing the focused area."
+msgstr "Описание области в фокусе."
+
+msgid "Preparing the Windows AI model."
+msgstr "Подготовка модели Windows AI."
+
+msgid "A Windows AI request is already in progress."
+msgstr "Запрос Windows AI уже обрабатывается."
+
+msgid "Install the TouchWiz Windows AI helper to use image description."
+msgstr "Для описания изображений установите вспомогательный модуль TouchWiz Windows AI."
+
+msgid "Windows AI is ready to describe images."
+msgstr "Windows AI готов к описанию изображений."
+
+msgid "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures."
+msgstr "Модель Windows AI не готова. В диалоге NVDA «Жесты ввода» выберите команду «Подготовить описание изображений с помощью Windows AI»."
+
+msgid "Windows AI image description is not available on this PC."
+msgstr "Описание изображений с помощью Windows AI недоступно на этом компьютере."
+
+msgid "This PC does not support Windows AI image description."
+msgstr "Этот компьютер не поддерживает описание изображений с помощью Windows AI."
+
+msgid "Update Windows to use AI image description."
+msgstr "Для описания изображений с помощью ИИ обновите Windows."
+
+msgid "The Windows AI helper does not have permission to use the system model."
+msgstr "У вспомогательного модуля Windows AI нет разрешения на использование системной модели."
+
+msgid "Windows AI image description is disabled in Windows."
+msgstr "Описание изображений с помощью Windows AI отключено в Windows."
+
+msgid "Windows AI image description is temporarily unavailable."
+msgstr "Описание изображений с помощью Windows AI временно недоступно."
+
+msgid "Windows AI could not read the captured image."
+msgstr "Windows AI не удалось прочитать снимок."
+
+msgid "The Windows AI request timed out."
+msgstr "Время ожидания ответа Windows AI истекло."
+
+msgid "Windows AI could not complete the request."
+msgstr "Windows AI не удалось выполнить запрос."
+
+msgid "Image description is unavailable on this screen."
+msgstr "На этом экране описание изображений недоступно."
+
+msgid "Image description is unavailable in protected fields."
+msgstr "В защищённых полях описание изображений недоступно."
+
+msgid "The focused area could not be captured. Bring it into view and try again."
+msgstr "Не удалось сделать снимок области в фокусе. Убедитесь, что она видна, и повторите попытку."
+
+msgid "AI features"
+msgstr "Функции ИИ"
+
+msgid "Open TouchWiz AI prompt"
+msgstr "Открыть окно запроса TouchWiz AI"
+
+msgid "Four-finger single tap"
+msgstr "Одиночное касание четырьмя пальцами"
+
+msgid "What would you like to do?"
+msgstr "Что вы хотите сделать?"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Progress and response"
+msgstr "Ход выполнения и ответ"
+
+msgid "Task timed out."
+msgstr "Время выполнения задачи истекло."
+
+msgid "Enter your OpenAI API key in TouchWiz Access, AI features."
+msgstr "Введите ключ API OpenAI на вкладке «Функции ИИ» в TouchWiz Access."
+
+msgid "OpenAI API limit reached. Check credits and rate limits."
+msgstr "Достигнут лимит API OpenAI. Проверьте баланс и ограничения частоты запросов."
+
+msgid "OpenAI API key (leave blank to keep the saved key)"
+msgstr "Ключ API OpenAI (оставьте поле пустым, чтобы сохранить текущий ключ)"
+
+msgid "Delete the saved API key when I press OK"
+msgstr "Удалить сохранённый ключ API при нажатии ОК"
+
+msgid "API key status"
+msgstr "Состояние ключа API"
+
+msgid "Saved in Windows Credential Manager."
+msgstr "Сохранён в диспетчере учётных данных Windows."
+
+msgid "No API key saved."
+msgstr "Нет сохранённого ключа API."
+
+msgid "Cannot access Windows Credential Manager."
+msgstr "Не удалось получить доступ к диспетчеру учётных данных Windows."
+
+msgid "Open OpenAI API keys"
+msgstr "Открыть страницу ключей API OpenAI"
+
+msgid "Cannot save or delete the API key. Check Windows Credential Manager."
+msgstr "Не удалось сохранить или удалить ключ API. Проверьте диспетчер учётных данных Windows."
+
+msgid "Check your OpenAI API key and access to GPT Live 1.2 and GPT-6.3 Astra."
+msgstr "Проверьте ключ API OpenAI и доступ к GPT Live 1.2 и GPT-6.3 Astra."
+
+msgid "The GPT Live session was interrupted. Check your connection and API access."
+msgstr "Сеанс GPT Live прерван. Проверьте подключение и доступ к API."
+
+msgid "Microsoft Edge is required for live sharing."
+msgstr "Для трансляции требуется Microsoft Edge."
+
+msgid "The task ended without a verified result. Check the screen before retrying."
+msgstr "Задача завершена без подтверждения результата. Перед повторной попыткой проверьте экран."
+
+msgid "Sharing all screens with GPT Live. Tap with four fingers to stop."
+msgstr "Все экраны транслируются в GPT Live. Коснитесь панели четырьмя пальцами, чтобы остановить трансляцию."
+
+msgid "Screen sharing stopped."
+msgstr "Трансляция экрана остановлена."
+
+msgid "Both models are available. No screenshot was sent."
+msgstr "Обе модели доступны. Снимок экрана не отправлялся."
+
+msgid "All monitors will be shared live with OpenAI. Hide private information. GPT Live and GPT-6.3 Astra can operate your computer. No audio is captured. API charges apply. Tap again with four fingers to stop."
+msgstr "Изображение со всех мониторов будет передаваться в OpenAI в реальном времени. Скройте личные данные. GPT Live и GPT-6.3 Astra смогут управлять компьютером. Звук не записывается. Использование API платное. Для остановки снова коснитесь панели четырьмя пальцами."
+
+msgid "Share screen and send command"
+msgstr "Начать трансляцию экрана и отправить команду"
+
+msgid "Stop screen sharing"
+msgstr "Остановить трансляцию экрана"
+
+msgid "Connecting to GPT Live…"
+msgstr "Подключение к GPT Live…"
+
+msgid "Sharing stopped on a protected screen."
+msgstr "Трансляция остановлена на защищённом экране."
+
+msgid "GPT Live 1.2 shares all monitors. GPT-6.3 Astra selects desktop actions. OpenAI API charges apply. Tap with four fingers or press NVDA+Alt+Shift+C to start. NVDA+Alt+Shift+X stops the task."
+msgstr "GPT Live 1.2 транслирует изображение со всех мониторов. GPT-6.3 Astra выбирает действия на рабочем столе. Использование API OpenAI платное. Для запуска коснитесь панели четырьмя пальцами или нажмите NVDA+Alt+Shift+C. Для остановки задачи нажмите NVDA+Alt+Shift+X."
+
+msgid "Check GPT Live and Astra access"
+msgstr "Проверить доступ к GPT Live и Astra"
+
+msgid "Action skipped. Checking other options."
+msgstr "Действие пропущено. Проверка других вариантов."
+
+msgid "Enter a request."
+msgstr "Введите запрос."
+
+msgid "Close requested."
+msgstr "Отправлен запрос на закрытие."
+
+msgid "Computer Use cancelled."
+msgstr "Управление компьютером отменено."
+
+msgid "Close window"
+msgstr "Закрыть окно"
+
+msgid "Detected control"
+msgstr "Обнаруженный элемент управления"
+
+msgid "Application launch requested."
+msgstr "Отправлен запрос на запуск приложения."
+
+msgid "Searching installed applications…"
+msgstr "Поиск установленных приложений…"
+
+msgid "Read status bar"
+msgstr "Прочитать строку состояния"
+
+msgid "Text typed."
+msgstr "Текст введён."
+
+msgid "The action could not be verified. Computer Use stopped."
+msgstr "Не удалось подтвердить действие. Управление компьютером остановлено."
+
+msgid "Click"
+msgstr "Щёлкнуть"
+
+msgid "Open application"
+msgstr "Открыть приложение"
+
+msgid "Press key"
+msgstr "Нажать клавишу"
+
+msgid "Type into"
+msgstr "Ввести текст в поле"
+
+msgid "Reading open windows…"
+msgstr "Чтение списка открытых окон…"
+
+msgid "Unnamed control"
+msgstr "Элемент управления без имени"
+
+msgid "Window selected."
+msgstr "Окно выбрано."
+
+msgid "Window closed."
+msgstr "Окно закрыто."
+
+msgid "Report focus"
+msgstr "Сообщить о фокусе"
+
+msgid "Focus changed. Checking the screen again."
+msgstr "Фокус изменился. Повторная проверка экрана."
+
+msgid "Maximizing the window…"
+msgstr "Разворачивание окна…"
+
+msgid "Checking the window…"
+msgstr "Проверка окна…"
+
+msgid "Click sent."
+msgstr "Команда щелчка отправлена."
+
+msgid "Typing…"
+msgstr "Ввод текста…"
+
+msgid "Windows could not open this application."
+msgstr "Windows не удалось открыть это приложение."
+
+msgid "Switching to"
+msgstr "Переключение на"
+
+msgid "Image unavailable. Using NVDA focus and keyboard."
+msgstr "Изображение недоступно. Используются фокус NVDA и клавиатура."
+
+msgid "Read window title"
+msgstr "Прочитать заголовок окна"
+
+msgid "Four-finger swipe down"
+msgstr "Смахивание четырьмя пальцами вниз"
+
+msgid "Standing instructions for every AI task (optional)"
+msgstr "Постоянные инструкции для каждой задачи ИИ (необязательно)"
+
+msgid "Saved locally and sent to OpenAI with each task. Do not enter secrets."
+msgstr "Хранятся на устройстве и отправляются в OpenAI с каждой задачей. Не вводите конфиденциальные данные."
+
+msgid "Tab"
+msgstr "Табуляция"
+
+msgid "Enter"
+msgstr "Ввод"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"

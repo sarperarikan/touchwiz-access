@@ -1,0 +1,932 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Toggles touchpad navigation"
+msgstr "切换触摸板导航"
+
+msgid "Touchpad navigation off."
+msgstr "触摸板导航已关闭。"
+
+msgid "Could not start touchpad navigation."
+msgstr "无法启动触摸板导航。"
+
+msgid "No compatible Windows Precision Touchpad found."
+msgstr "未找到兼容的 Windows 精确式触摸板。"
+
+msgid "Touchpad navigation on. Swipe with one finger to use the arrow and tab keys."
+msgstr "触摸板导航已开启。单指滑动可使用方向键和 Tab 键。"
+
+msgid "Default navigation"
+msgstr "默认导航"
+
+msgid "Keyboard focus"
+msgstr "键盘焦点"
+
+msgid "Arrow keys"
+msgstr "方向键"
+
+msgid "File Explorer tabs"
+msgstr "文件资源管理器选项卡"
+
+msgid "No next control of this type in the active window."
+msgstr "当前窗口中没有下一个此类控件。"
+
+msgid "No previous control of this type in the active window."
+msgstr "当前窗口中没有上一个此类控件。"
+
+msgid "Buttons"
+msgstr "按钮"
+
+msgid "Links"
+msgstr "链接"
+
+msgid "Form fields"
+msgstr "表单字段"
+
+msgid "Landmarks"
+msgstr "地标"
+
+msgid "Headings"
+msgstr "标题"
+
+msgid "Text fields"
+msgstr "文本框"
+
+msgid "Checkboxes"
+msgstr "复选框"
+
+msgid "Radio buttons"
+msgstr "单选按钮"
+
+msgid "Combo boxes"
+msgstr "组合框"
+
+msgid "Lists"
+msgstr "列表"
+
+msgid "List items"
+msgstr "列表项"
+
+msgid "Tree views"
+msgstr "树视图"
+
+msgid "Tree items"
+msgstr "树视图项"
+
+msgid "Table rows"
+msgstr "表格行"
+
+msgid "Table cells"
+msgstr "表格单元格"
+
+msgid "Toolbars"
+msgstr "工具栏"
+
+msgid "Tables"
+msgstr "表格"
+
+msgid "Images"
+msgstr "图像"
+
+msgid "Visited links"
+msgstr "已访问的链接"
+
+msgid "Unvisited links"
+msgstr "未访问的链接"
+
+msgid "Text outside links"
+msgstr "链接外的文本"
+
+msgid "Block quotes"
+msgstr "块引用"
+
+msgid "Separators"
+msgstr "分隔符"
+
+msgid "Frames"
+msgstr "框架"
+
+msgid "Embedded objects"
+msgstr "嵌入对象"
+
+msgid "Annotations"
+msgstr "批注"
+
+msgid "Text paragraphs"
+msgstr "文本段落"
+
+msgid "Spelling errors"
+msgstr "拼写错误"
+
+msgid "Level {level} headings"
+msgstr "{level} 级标题"
+
+msgid "Double-tap activation is unavailable on this Windows version."
+msgstr "此 Windows 版本不支持双击激活。"
+
+msgid "Windows tap and scroll gestures could not be suspended."
+msgstr "无法暂停 Windows 的轻点和滚动手势。"
+
+msgid "Windows three- and four-finger gestures could not be suspended."
+msgstr "无法暂停 Windows 的三指和四指手势。"
+
+msgid "General"
+msgstr "常规"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Gesture customization"
+msgstr "自定义手势"
+
+msgid "Create a gesture"
+msgstr "创建手势"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Interface language"
+msgstr "界面语言"
+
+msgid "Follow NVDA"
+msgstr "跟随 NVDA"
+
+msgid "Touchpad navigation shortcut"
+msgstr "触摸板导航快捷键"
+
+msgid "Restore default shortcut"
+msgstr "恢复默认快捷键"
+
+msgid "Import settings and layouts…"
+msgstr "导入设置和布局…"
+
+msgid "Export settings and layouts…"
+msgstr "导出设置和布局…"
+
+msgid "Application profile"
+msgstr "应用程序配置"
+
+msgid "Add application profile…"
+msgstr "添加应用程序配置…"
+
+msgid "Remove application profile…"
+msgstr "移除应用程序配置…"
+
+msgid "Gestures and assigned actions"
+msgstr "手势及其对应操作"
+
+msgid "Assign action…"
+msgstr "分配操作…"
+
+msgid "Restore inherited assignment"
+msgstr "恢复继承的操作"
+
+msgid "Delete custom gesture…"
+msgstr "删除自定义手势…"
+
+msgid "Draw one continuous gesture with one finger, then lift it. Repeat the same shape and direction."
+msgstr "用一根手指连续画出手势，然后抬起手指。按相同形状和方向再画一次。"
+
+msgid "Gesture name"
+msgstr "手势名称"
+
+msgid "Save in profile"
+msgstr "保存到配置"
+
+msgid "Record first sample"
+msgstr "录制第一个样本"
+
+msgid "Record confirmation sample"
+msgstr "录制确认样本"
+
+msgid "Save gesture and assign action…"
+msgstr "保存手势并分配操作…"
+
+msgid "Cancel recording"
+msgstr "取消录制"
+
+msgid "TouchWiz Access was developed by Sarper Arıkan using agentic engineering."
+msgstr "TouchWiz Access 由 Sarper Arıkan 采用智能体工程技术开发。"
+
+msgid "Email Sarper Arıkan (sarperarikan@gmail.com)"
+msgstr "给 Sarper Arıkan 发邮件 (sarperarikan@gmail.com)"
+
+msgid "Personal website (sarperarikan.net)"
+msgstr "个人网站 (sarperarikan.net)"
+
+msgid "Sarper Arıkan on GitHub (sarperarikan)"
+msgstr "Sarper Arıkan 的 GitHub 主页 (sarperarikan)"
+
+msgid "Global defaults"
+msgstr "全局默认设置"
+
+msgid "Disabled"
+msgstr "已禁用"
+
+msgid "(inherited)"
+msgstr "（继承）"
+
+msgid "Unassigned"
+msgstr "未分配"
+
+msgid "Built-in behavior"
+msgstr "内置行为"
+
+msgid "Executable name, for example notepad.exe"
+msgstr "可执行文件名，例如 notepad.exe"
+
+msgid "Enter an executable name ending in .exe."
+msgstr "请输入以 .exe 结尾的可执行文件名。"
+
+msgid "Delete this application profile and its assignments?"
+msgstr "删除此应用程序配置及其手势分配吗？"
+
+msgid "NVDA action"
+msgstr "NVDA 操作"
+
+msgid "Keyboard shortcut"
+msgstr "键盘快捷键"
+
+msgid "Windows shortcut"
+msgstr "Windows 快捷键"
+
+msgid "Launch an application"
+msgstr "启动应用程序"
+
+msgid "Choose an action type"
+msgstr "选择操作类型"
+
+msgid "Choose an NVDA action"
+msgstr "选择 NVDA 操作"
+
+msgid "Choose an application"
+msgstr "选择应用程序"
+
+msgid "Windows applications"
+msgstr "Windows 应用程序"
+
+msgid "Enter a shortcut, for example control+f or windows+e."
+msgstr "请输入快捷键，例如 control+f 或 windows+e。"
+
+msgid "Invalid shortcut."
+msgstr "快捷键无效。"
+
+msgid "Delete this custom gesture from all profiles?"
+msgstr "从所有配置中删除此自定义手势吗？"
+
+msgid "The touchpad could not be opened for recording."
+msgstr "无法打开触摸板录制手势。"
+
+msgid "Perform the confirmation sample now."
+msgstr "请现在执行确认手势。"
+
+msgid "Perform the first sample now."
+msgstr "请现在执行第一个手势。"
+
+msgid "First sample recorded. Start the confirmation sample."
+msgstr "已录制第一个样本。请开始录制确认样本。"
+
+msgid "Samples match. The gesture can be saved."
+msgstr "样本匹配，可以保存手势。"
+
+msgid "The two samples did not match. Record both again."
+msgstr "两个样本不匹配。请重新录制两个样本。"
+
+msgid "Enter a gesture name."
+msgstr "请输入手势名称。"
+
+msgid "This gesture matches a saved gesture. Assign the saved gesture to the profile."
+msgstr "此手势与已保存的手势相同。请将已保存的手势分配给此配置。"
+
+msgid "Gesture added. Press OK to save changes."
+msgstr "手势已添加。按“确定”保存更改。"
+
+msgid "Settings could not be saved."
+msgstr "无法保存设置。"
+
+msgid "The settings and layouts file could not be imported."
+msgstr "无法导入设置和布局文件。"
+
+msgid "Settings and layouts imported. Press OK to save changes."
+msgstr "设置和布局已导入。按“确定”保存更改。"
+
+msgid "The settings and layouts file could not be exported."
+msgstr "无法导出设置和布局文件。"
+
+msgid "Settings and layouts exported."
+msgstr "设置和布局已导出。"
+
+msgid "Swipe right"
+msgstr "向右滑动"
+
+msgid "Swipe left"
+msgstr "向左滑动"
+
+msgid "Swipe up"
+msgstr "向上滑动"
+
+msgid "Swipe down"
+msgstr "向下滑动"
+
+msgid "Turn rotor clockwise"
+msgstr "顺时针转动转子"
+
+msgid "Turn rotor counterclockwise"
+msgstr "逆时针转动转子"
+
+msgid "Single-finger double tap"
+msgstr "单指双击"
+
+msgid "Three-finger swipe right"
+msgstr "三指向右滑动"
+
+msgid "Three-finger swipe left"
+msgstr "三指向左滑动"
+
+msgid "Switch to the next open window"
+msgstr "切换到下一个打开的窗口"
+
+msgid "Switch to the previous open window"
+msgstr "切换到上一个打开的窗口"
+
+msgid "Interface and guide language"
+msgstr "界面和指南语言"
+
+msgid "Open user guide…"
+msgstr "打开用户指南…"
+
+msgid "The user guide could not be opened."
+msgstr "无法打开用户指南。"
+
+msgid "This NVDA action is unavailable in the current application."
+msgstr "当前应用程序中无法使用此 NVDA 操作。"
+
+msgid "The assigned action could not be run."
+msgstr "无法执行分配的操作。"
+
+msgid "Start gesture wizard…"
+msgstr "启动手势向导…"
+
+msgid "Record the first sample"
+msgstr "录制第一个样本"
+
+msgid "Confirm the gesture"
+msgstr "确认手势"
+
+msgid "Name the gesture and assign an action"
+msgstr "命名手势并分配操作"
+
+msgid "Test the gesture"
+msgstr "测试手势"
+
+msgid "Draw one continuous gesture with one finger, then lift it."
+msgstr "用一根手指连续画出手势，然后抬起手指。"
+
+msgid "Waiting for a touchpad gesture."
+msgstr "正在等待触摸板手势。"
+
+msgid "Record again"
+msgstr "重新录制"
+
+msgid "Test again"
+msgstr "重新测试"
+
+msgid "Test the assigned action in the target application after saving settings"
+msgstr "保存设置后在目标应用程序中测试分配的操作"
+
+msgid "Choose action…"
+msgstr "选择操作…"
+
+msgid "No action selected."
+msgstr "未选择操作。"
+
+msgid "Record the first sample before continuing."
+msgstr "请先录制第一个样本再继续。"
+
+msgid "Record a matching confirmation sample before continuing."
+msgstr "请先录制匹配的确认样本再继续。"
+
+msgid "Use this gesture in the selected profile?"
+msgstr "在所选配置中使用此手势吗？"
+
+msgid "Enter a gesture name and choose an action before continuing."
+msgstr "请输入手势名称并选择操作，然后继续。"
+
+msgid "This gesture overlaps a built-in gesture: {gestures}."
+msgstr "此手势与内置手势冲突：{gestures}。"
+
+msgid "Draw the gesture again to test recognition. The action runs in the application after saving."
+msgstr "再画一次手势以测试识别效果。保存后，该操作将在应用程序中执行。"
+
+msgid "First sample recorded. Select Next to confirm."
+msgstr "已录制第一个样本。选择“下一步”进行确认。"
+
+msgid "Samples did not match. Record the confirmation again or go back."
+msgstr "样本不匹配。请重新录制确认样本或返回上一步。"
+
+msgid "This gesture matches the saved gesture {name}. Go back to record a different gesture."
+msgstr "此手势与已保存的手势 {name} 相同。请返回录制其他手势。"
+
+msgid "Samples match. Select Next to assign an action."
+msgstr "样本匹配。选择“下一步”分配操作。"
+
+msgid "Test passed. The gesture was recognized."
+msgstr "测试通过。手势已识别。"
+
+msgid "Gesture not recognized. Select Test again to retry."
+msgstr "手势未识别。选择“重新测试”再试一次。"
+
+msgid "Switch to the target application and draw the gesture within 30 seconds."
+msgstr "请切换到目标应用程序并在 30 秒内画出手势。"
+
+msgid "The action test timed out."
+msgstr "操作测试超时。"
+
+msgid "Test gesture recognized. The assigned action was sent."
+msgstr "已识别测试手势。已发送分配的操作。"
+
+msgid "Tap or swipe with one to five fingers, or draw with one finger. Lift all fingers when finished."
+msgstr "用一到五根手指轻点或滑动，或用单指绘制。完成后抬起所有手指。"
+
+msgid "Windows could not suspend every built-in touchpad gesture on this device."
+msgstr "Windows 未能暂停此设备上的全部内置触摸板手势。"
+
+msgid "No gesture was recognized. Lift all fingers and try again."
+msgstr "未识别到手势。请抬起所有手指后重试。"
+
+msgid "One-finger drawing."
+msgstr "单指绘制。"
+
+msgid "Single tap"
+msgstr "轻点一次"
+
+msgid "Double tap"
+msgstr "双击"
+
+msgid "Triple tap"
+msgstr "三击"
+
+msgid "Fingers: {count}. {gesture}."
+msgstr "手指数：{count}。{gesture}。"
+
+msgid "Open File Explorer"
+msgstr "打开文件资源管理器"
+
+msgid "Open Windows Settings"
+msgstr "打开 Windows 设置"
+
+msgid "Open Accessibility settings"
+msgstr "打开辅助功能设置"
+
+msgid "Open Quick Settings"
+msgstr "打开快速设置"
+
+msgid "Open Windows Search"
+msgstr "打开 Windows 搜索"
+
+msgid "Open Run"
+msgstr "打开“运行”"
+
+msgid "Show or hide the desktop"
+msgstr "显示或隐藏桌面"
+
+msgid "Open Task View"
+msgstr "打开任务视图"
+
+msgid "Switch to the next open application"
+msgstr "切换到下一个打开的应用程序"
+
+msgid "Switch to the previous open application"
+msgstr "切换到上一个打开的应用程序"
+
+msgid "Open Task Manager"
+msgstr "打开任务管理器"
+
+msgid "Open clipboard history"
+msgstr "打开剪贴板历史记录"
+
+msgid "Open the emoji panel"
+msgstr "打开表情符号面板"
+
+msgid "Create a virtual desktop"
+msgstr "创建虚拟桌面"
+
+msgid "Switch to the next virtual desktop"
+msgstr "切换到下一个虚拟桌面"
+
+msgid "Switch to the previous virtual desktop"
+msgstr "切换到上一个虚拟桌面"
+
+msgid "Snap the window to the left"
+msgstr "将窗口贴靠到左侧"
+
+msgid "Snap the window to the right"
+msgstr "将窗口贴靠到右侧"
+
+msgid "Maximize the active window"
+msgstr "最大化当前窗口"
+
+msgid "Restore or minimize the active window"
+msgstr "还原或最小化当前窗口"
+
+msgid "Close the active window"
+msgstr "关闭当前窗口"
+
+msgid "Move to the next tab"
+msgstr "移至下一个选项卡"
+
+msgid "Move to the previous tab"
+msgstr "移至上一个选项卡"
+
+msgid "Focus the address bar in File Explorer"
+msgstr "将焦点移至文件资源管理器地址栏"
+
+msgid "Open the parent folder in File Explorer"
+msgstr "在文件资源管理器中打开上级文件夹"
+
+msgid "Space"
+msgstr "空格键"
+
+msgid "Escape"
+msgstr "退出键"
+
+msgid "Backspace"
+msgstr "退格键"
+
+msgid "Delete"
+msgstr "删除键"
+
+msgid "Insert"
+msgstr "插入键"
+
+msgid "Home"
+msgstr "行首键"
+
+msgid "End"
+msgstr "行尾键"
+
+msgid "Page Up"
+msgstr "向上翻页键"
+
+msgid "Page Down"
+msgstr "向下翻页键"
+
+msgid "Left Arrow"
+msgstr "左方向键"
+
+msgid "Right Arrow"
+msgstr "右方向键"
+
+msgid "Up Arrow"
+msgstr "上方向键"
+
+msgid "Down Arrow"
+msgstr "下方向键"
+
+msgid "Select modifiers if needed."
+msgstr "根据需要选择修饰键。"
+
+msgid "Main key. Choose a key or type one letter or digit."
+msgstr "主键。请选择一个键或输入一个字母或数字。"
+
+msgid "Choose one main key or type one letter or digit."
+msgstr "请选择一个主键或输入一个字母或数字。"
+
+msgid "Choose a Windows shortcut"
+msgstr "选择 Windows 快捷键"
+
+msgid "Available actions"
+msgstr "可用操作"
+
+msgid "Set keyboard shortcut…"
+msgstr "设置键盘快捷键…"
+
+msgid "Choose application…"
+msgstr "选择应用程序…"
+
+msgid "Test and save the gesture"
+msgstr "测试并保存手势"
+
+msgid "Assigned action: {action}"
+msgstr "已分配的操作：{action}"
+
+msgid "Save gesture"
+msgstr "保存手势"
+
+msgid "Three-finger double tap"
+msgstr "三指双击"
+
+msgid "Two-finger double tap at the top"
+msgstr "在顶部双指双击"
+
+msgid "Two-finger double tap at the bottom"
+msgstr "在底部双指双击"
+
+msgid "Go to the beginning (Ctrl+Home)"
+msgstr "转到开头 (Ctrl+Home)"
+
+msgid "Go to the end (Ctrl+End)"
+msgstr "转到末尾 (Ctrl+End)"
+
+msgid "Focused at the beginning"
+msgstr "焦点已移至开头"
+
+msgid "Focused at the end"
+msgstr "焦点已移至末尾"
+
+msgid "Three-finger triple tap"
+msgstr "三指三击"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Paste"
+msgstr "粘贴"
+
+msgid "Content copied"
+msgstr "内容已复制"
+
+msgid "Content pasted"
+msgstr "内容已粘贴"
+
+msgid "Describe with Windows AI"
+msgstr "使用 Windows AI 描述"
+
+msgid "Double-tap with one finger to describe a screenshot of the focused area."
+msgstr "单指双击可描述焦点区域的屏幕截图。"
+
+msgid "You can assign a shortcut for this command in NVDA Input Gestures."
+msgstr "可在 NVDA 的“输入手势”中为此命令分配快捷键。"
+
+msgid "Describe a screenshot of the focused area with Windows AI"
+msgstr "使用 Windows AI 描述焦点区域的屏幕截图"
+
+msgid "Prepare Windows AI image description"
+msgstr "准备 Windows AI 图像描述"
+
+msgid "Windows may download the image description model. Prepare it now?"
+msgstr "Windows 可能需要下载图像描述模型。现在准备吗？"
+
+msgid "Describing the focused area."
+msgstr "正在描述焦点区域。"
+
+msgid "Preparing the Windows AI model."
+msgstr "正在准备 Windows AI 模型。"
+
+msgid "A Windows AI request is already in progress."
+msgstr "已有 Windows AI 请求正在处理。"
+
+msgid "Install the TouchWiz Windows AI helper to use image description."
+msgstr "请安装 TouchWiz Windows AI 辅助程序以使用图像描述功能。"
+
+msgid "Windows AI is ready to describe images."
+msgstr "Windows AI 已准备好描述图像。"
+
+msgid "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures."
+msgstr "Windows AI 模型尚未就绪。请从 NVDA 的“输入手势”运行“准备 Windows AI 图像描述”。"
+
+msgid "Windows AI image description is not available on this PC."
+msgstr "此电脑上无法使用 Windows AI 图像描述功能。"
+
+msgid "This PC does not support Windows AI image description."
+msgstr "此电脑不支持 Windows AI 图像描述功能。"
+
+msgid "Update Windows to use AI image description."
+msgstr "请更新 Windows 以使用 AI 图像描述功能。"
+
+msgid "The Windows AI helper does not have permission to use the system model."
+msgstr "Windows AI 辅助程序没有使用系统模型的权限。"
+
+msgid "Windows AI image description is disabled in Windows."
+msgstr "Windows 已禁用 Windows AI 图像描述功能。"
+
+msgid "Windows AI image description is temporarily unavailable."
+msgstr "Windows AI 图像描述功能暂时不可用。"
+
+msgid "Windows AI could not read the captured image."
+msgstr "Windows AI 无法读取截取的图像。"
+
+msgid "The Windows AI request timed out."
+msgstr "Windows AI 请求超时。"
+
+msgid "Windows AI could not complete the request."
+msgstr "Windows AI 无法完成请求。"
+
+msgid "Image description is unavailable on this screen."
+msgstr "此屏幕上无法使用图像描述功能。"
+
+msgid "Image description is unavailable in protected fields."
+msgstr "受保护的字段中无法使用图像描述功能。"
+
+msgid "The focused area could not be captured. Bring it into view and try again."
+msgstr "无法截取焦点区域。请确保该区域可见后重试。"
+
+msgid "AI features"
+msgstr "AI 功能"
+
+msgid "Open TouchWiz AI prompt"
+msgstr "打开 TouchWiz AI 提示词输入框"
+
+msgid "Four-finger single tap"
+msgstr "四指轻点一次"
+
+msgid "What would you like to do?"
+msgstr "您想做什么？"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Progress and response"
+msgstr "进度和回复"
+
+msgid "Task timed out."
+msgstr "任务超时。"
+
+msgid "Enter your OpenAI API key in TouchWiz Access, AI features."
+msgstr "请在 TouchWiz Access 的“AI 功能”中输入 OpenAI API 密钥。"
+
+msgid "OpenAI API limit reached. Check credits and rate limits."
+msgstr "已达到 OpenAI API 限额。请检查余额和速率限制。"
+
+msgid "OpenAI API key (leave blank to keep the saved key)"
+msgstr "OpenAI API 密钥（留空可保留已保存的密钥）"
+
+msgid "Delete the saved API key when I press OK"
+msgstr "按“确定”时删除已保存的 API 密钥"
+
+msgid "API key status"
+msgstr "API 密钥状态"
+
+msgid "Saved in Windows Credential Manager."
+msgstr "已保存到 Windows 凭据管理器。"
+
+msgid "No API key saved."
+msgstr "未保存 API 密钥。"
+
+msgid "Cannot access Windows Credential Manager."
+msgstr "无法访问 Windows 凭据管理器。"
+
+msgid "Open OpenAI API keys"
+msgstr "打开 OpenAI API 密钥页面"
+
+msgid "Cannot save or delete the API key. Check Windows Credential Manager."
+msgstr "无法保存或删除 API 密钥。请检查 Windows 凭据管理器。"
+
+msgid "Check your OpenAI API key and access to GPT Live 1.2 and GPT-6.3 Astra."
+msgstr "请检查 OpenAI API 密钥以及 GPT Live 1.2 和 GPT-6.3 Astra 的访问权限。"
+
+msgid "The GPT Live session was interrupted. Check your connection and API access."
+msgstr "GPT Live 会话已中断。请检查网络连接和 API 访问权限。"
+
+msgid "Microsoft Edge is required for live sharing."
+msgstr "实时共享需要 Microsoft Edge。"
+
+msgid "The task ended without a verified result. Check the screen before retrying."
+msgstr "任务结束，未能验证结果。请检查屏幕后再试。"
+
+msgid "Sharing all screens with GPT Live. Tap with four fingers to stop."
+msgstr "正在与 GPT Live 共享所有屏幕。四指轻点可停止共享。"
+
+msgid "Screen sharing stopped."
+msgstr "屏幕共享已停止。"
+
+msgid "Both models are available. No screenshot was sent."
+msgstr "两个模型均可用。未发送屏幕截图。"
+
+msgid "All monitors will be shared live with OpenAI. Hide private information. GPT Live and GPT-6.3 Astra can operate your computer. No audio is captured. API charges apply. Tap again with four fingers to stop."
+msgstr "所有显示器的画面都将实时共享给 OpenAI。请隐藏隐私信息。GPT Live 和 GPT-6.3 Astra 可以操作您的电脑。不会采集音频。使用 API 会产生费用。再次四指轻点可停止。"
+
+msgid "Share screen and send command"
+msgstr "共享屏幕并发送命令"
+
+msgid "Stop screen sharing"
+msgstr "停止屏幕共享"
+
+msgid "Connecting to GPT Live…"
+msgstr "正在连接 GPT Live…"
+
+msgid "Sharing stopped on a protected screen."
+msgstr "进入受保护的屏幕，已停止共享。"
+
+msgid "GPT Live 1.2 shares all monitors. GPT-6.3 Astra selects desktop actions. OpenAI API charges apply. Tap with four fingers or press NVDA+Alt+Shift+C to start. NVDA+Alt+Shift+X stops the task."
+msgstr "GPT Live 1.2 共享所有显示器画面。GPT-6.3 Astra 选择桌面操作。使用 OpenAI API 会产生费用。四指轻点或按 NVDA+Alt+Shift+C 开始。按 NVDA+Alt+Shift+X 停止任务。"
+
+msgid "Check GPT Live and Astra access"
+msgstr "检查 GPT Live 和 Astra 访问权限"
+
+msgid "Action skipped. Checking other options."
+msgstr "已跳过操作。正在检查其他选项。"
+
+msgid "Enter a request."
+msgstr "请输入请求。"
+
+msgid "Close requested."
+msgstr "已请求关闭。"
+
+msgid "Computer Use cancelled."
+msgstr "已取消计算机操作。"
+
+msgid "Close window"
+msgstr "关闭窗口"
+
+msgid "Detected control"
+msgstr "检测到的控件"
+
+msgid "Application launch requested."
+msgstr "已请求启动应用程序。"
+
+msgid "Searching installed applications…"
+msgstr "正在搜索已安装的应用程序…"
+
+msgid "Read status bar"
+msgstr "朗读状态栏"
+
+msgid "Text typed."
+msgstr "文本已输入。"
+
+msgid "The action could not be verified. Computer Use stopped."
+msgstr "无法验证操作。计算机操作已停止。"
+
+msgid "Click"
+msgstr "单击"
+
+msgid "Open application"
+msgstr "打开应用程序"
+
+msgid "Press key"
+msgstr "按键"
+
+msgid "Type into"
+msgstr "输入到"
+
+msgid "Reading open windows…"
+msgstr "正在读取打开的窗口…"
+
+msgid "Unnamed control"
+msgstr "未命名控件"
+
+msgid "Window selected."
+msgstr "已选择窗口。"
+
+msgid "Window closed."
+msgstr "窗口已关闭。"
+
+msgid "Report focus"
+msgstr "报告焦点"
+
+msgid "Focus changed. Checking the screen again."
+msgstr "焦点已更改。正在重新检查屏幕。"
+
+msgid "Maximizing the window…"
+msgstr "正在最大化窗口…"
+
+msgid "Checking the window…"
+msgstr "正在检查窗口…"
+
+msgid "Click sent."
+msgstr "已发送单击操作。"
+
+msgid "Typing…"
+msgstr "正在输入…"
+
+msgid "Windows could not open this application."
+msgstr "Windows 无法打开此应用程序。"
+
+msgid "Switching to"
+msgstr "正在切换到"
+
+msgid "Image unavailable. Using NVDA focus and keyboard."
+msgstr "图像不可用。正在使用 NVDA 焦点和键盘。"
+
+msgid "Read window title"
+msgstr "朗读窗口标题"
+
+msgid "Four-finger swipe down"
+msgstr "四指向下滑动"
+
+msgid "Standing instructions for every AI task (optional)"
+msgstr "每项 AI 任务的常驻指令（可选）"
+
+msgid "Saved locally and sent to OpenAI with each task. Do not enter secrets."
+msgstr "指令保存在本机，每次执行任务时都会发送至 OpenAI。请勿输入机密信息。"
+
+msgid "Tab"
+msgstr "制表键"
+
+msgid "Enter"
+msgstr "回车键"
+
+msgid "Ctrl"
+msgstr "Ctrl"
+
+msgid "Shift"
+msgstr "Shift"
+
+msgid "Alt"
+msgstr "Alt"

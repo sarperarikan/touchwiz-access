@@ -9,7 +9,12 @@ from pathlib import Path
 import languageHandler
 
 ADDON_ROOT = Path(__file__).resolve().parents[2]
-LANGUAGES = ("auto", "tr", "en")
+LANGUAGE_NAMES = {
+	"tr": "Türkçe", "en": "English", "de": "Deutsch", "fr": "Français",
+	"es": "Español", "it": "Italiano", "pt": "Português", "ar": "العربية",
+	"ru": "Русский", "uk": "Українська", "pl": "Polski", "zh_CN": "简体中文",
+}
+LANGUAGES = ("auto", *LANGUAGE_NAMES)
 
 # A few NVDA catalogs omit the standard spoken Top or Bottom message.
 _DOCUMENT_EDGE_FALLBACKS = {
@@ -32,14 +37,32 @@ def localeCodes(language):
 	if language == "auto":
 		language = languageHandler.getLanguage()
 	language = language.replace("-", "_")
-	return tuple(dict.fromkeys((language, language.split("_", 1)[0])))
+	base = language.split("_", 1)[0]
+	if language.lower() in ("zh", "zh_sg", "zh_cn") or language.lower().startswith("zh_hans"):
+		return ("zh_CN", "zh")
+	return tuple(dict.fromkeys((language, base)))
+
+
+def taskPrompt(request, settings):
+	"""Keep preferences and the current request together at user priority."""
+	instructions = settings.get("aiInstructions", "").strip()
+	code = localeCodes(settings["language"])[0]
+	parts = []
+	if code in LANGUAGE_NAMES or code.split("_")[0] in LANGUAGE_NAMES:
+		parts.append(f"Use {code} for progress and results unless the user specifies otherwise.")
+	if instructions:
+		parts.append(f"Standing user preferences (apply only within this task):\n{instructions}")
+	if not parts:
+		return request
+	parts.append(f"Current user request (takes precedence):\n{request}")
+	return "\n\n".join(parts)
 
 
 def documentEdgeAnnouncement(language, atEnd, translate):
 	"""Return the announcement and the language to pass to the synthesizer."""
 	codes = localeCodes(language)
 	base = codes[-1]
-	if base in ("tr", "en"):
+	if codes[0] in LANGUAGE_NAMES or base in LANGUAGE_NAMES:
 		message = "Focused at the end" if atEnd else "Focused at the beginning"
 		return translate(message), codes[0]
 	message = "Bottom" if atEnd else "Top"

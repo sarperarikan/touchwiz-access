@@ -16,16 +16,18 @@ from keyboardHandler import KeyboardInputGesture
 
 from .actions import commandChoices
 from .gestureWizard import GestureWizard
-from .localization import LANGUAGES, guidePath
-from .preferences import ACTION_KINDS, DEFAULT_KEY, GESTURES, appKey, readSettings, writeSettings
+from .localization import LANGUAGES, LANGUAGE_NAMES, guidePath, localeCodes
+from .preferences import ACTION_KINDS, DEFAULT_KEY, GESTURES, MAX_INSTRUCTIONS, appKey, readSettings, reservedShortcut, writeSettings
 from .shortcutChoices import WINDOWS_SHORTCUTS, KeyboardShortcutDialog, shortcutLabel
 
 _DEFAULT_LABELS = {
+	"fourFingerSwipeDown": "Open Run",
 	"twoFingerTopDoubleTap": "Go to the beginning (Ctrl+Home)",
 	"twoFingerBottomDoubleTap": "Go to the end (Ctrl+End)",
 	"threeFingerSwipeRight": "Switch to the next open window",
 	"threeFingerSwipeLeft": "Switch to the previous open window",
 	"threeFingerDoubleTap": "Copy",
+	"fourFingerTap": "Open TouchWiz AI prompt",
 	"threeFingerTripleTap": "Paste",
 }
 
@@ -36,6 +38,8 @@ class TouchWizSettingsDialog(wx.Dialog):
 		self.plugin = plugin
 		self.data = deepcopy(plugin.settings.data)
 		self.t = plugin.translator()
+		if localeCodes(self.data["language"])[-1] == "ar":
+			self.SetLayoutDirection(wx.Layout_RightToLeft)
 		self._commands = commandChoices()
 		self.testAfterSave = None
 		self.tabs = wx.Notebook(self)
@@ -43,6 +47,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 			("General", self._general),
 			("Gesture customization", self._customization),
 			("Create a gesture", self._create),
+			("AI features", self._ai),
 			("About", self._about),
 		):
 			panel = wx.Panel(self.tabs)
@@ -76,7 +81,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 		self.language = helper.addLabeledControl(
 			self.t("Interface and guide language"),
 			wx.Choice,
-			choices=[self.t("Follow NVDA"), "Türkçe", "English"],
+			choices=[self.t("Follow NVDA"), *LANGUAGE_NAMES.values()],
 		)
 		self.shortcut = helper.addLabeledControl(self.t("Touchpad navigation shortcut"), wx.TextCtrl)
 		self._button(
@@ -128,6 +133,54 @@ class TouchWizSettingsDialog(wx.Dialog):
 		self.gestures.SetFocus()
 		self._notice("Gesture added. Press OK to save changes.")
 
+
+	def _ai(self, panel, helper):
+		from . import apiKeyStore
+
+		info = wx.StaticText(panel, label=self.t("GPT Live 1.2 shares all monitors. GPT-6.3 Astra selects desktop actions. OpenAI API charges apply. Tap with four fingers or press NVDA+Alt+Shift+C to start. NVDA+Alt+Shift+X stops the task."))
+		info.Wrap(480)
+		helper.addItem(info)
+		self.instructions = helper.addLabeledControl(
+			self.t("Standing instructions for every AI task (optional)"),
+			wx.TextCtrl, style=wx.TE_MULTILINE, size=(420, 74),
+		)
+		self.instructions.SetMaxLength(MAX_INSTRUCTIONS)
+		hint = wx.StaticText(panel, label=self.t("Saved locally and sent to OpenAI with each task. Do not enter secrets."))
+		hint.Wrap(470)
+		helper.addItem(hint)
+		self.apiKey = helper.addLabeledControl(self.t("OpenAI API key (leave blank to keep the saved key)"),
+			wx.TextCtrl, style=wx.TE_PASSWORD, size=(420, -1))
+		self.removeKey = wx.CheckBox(panel, label=self.t("Delete the saved API key when I press OK"))
+		helper.addItem(self.removeKey)
+		self.keyStatus = helper.addLabeledControl(self.t("API key status"), wx.TextCtrl, style=wx.TE_READONLY, size=(420, -1))
+		try:
+			state = "Saved in Windows Credential Manager." if apiKeyStore.load() else "No API key saved."
+		except OSError:
+			state = "Cannot access Windows Credential Manager."
+		self.keyStatus.ChangeValue(self.t(state))
+		self.check = self._button(panel, helper, "Check GPT Live and Astra access", self._checkKey)
+		helper.addItem(wx.adv.HyperlinkCtrl(panel, label=self.t("Open OpenAI API keys"), url="https://platform.openai.com/api-keys"))
+
+	def _checkKey(self, event):
+		import threading
+		from . import apiKeyStore, liveSession
+
+		def done(message):
+			if self and not self.IsBeingDeleted():
+				self.check.Enable()
+				self.keyStatus.ChangeValue(self.t(message))
+				self._notice(message)
+
+		def worker(value):
+			try:
+				status = liveSession.checkKey(value or apiKeyStore.load())
+			except Exception:
+				status = liveSession.FAILED
+			wx.CallAfter(done, status)
+
+		self.check.Disable()
+		threading.Thread(target=worker, args=(self.apiKey.GetValue().strip(),), daemon=True).start()
+
 	def _about(self, panel, helper):
 		helper.addItem(
 			wx.StaticText(
@@ -147,6 +200,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 	def _loadControls(self):
 		self.language.SetSelection(LANGUAGES.index(self.data["language"]))
 		self.shortcut.SetValue(self.data["toggleKey"])
+		self.instructions.ChangeValue(self.data.get("aiInstructions", ""))
 		self._refreshProfiles()
 
 	def _refreshProfiles(self, selected=""):
@@ -308,12 +362,15 @@ class TouchWizSettingsDialog(wx.Dialog):
 
 	def _updateGeneral(self):
 		key = self.shortcut.GetValue().strip()
-		if not self._validKey(key):
+		if reservedShortcut(key) or not self._validKey(key):
 			self._notice("Invalid shortcut.")
 			self.tabs.SetSelection(0)
 			self.shortcut.SetFocus()
 			return False
 		self.data["language"] = LANGUAGES[self.language.GetSelection()]
+		self.data.pop("aiLive", None)
+		self.data.pop("aiWindow", None)
+		self.data.pop("aiReview", None)
 		self.data["toggleKey"] = key
 		return True
 
@@ -321,9 +378,22 @@ class TouchWizSettingsDialog(wx.Dialog):
 		if not self._updateGeneral():
 			return
 		try:
+			self.data["aiInstructions"] = self.instructions.GetValue().strip()
 			self.plugin.saveSettings(self.data)
 		except (OSError, ValueError):
 			self._notice("Settings could not be saved.")
+			return
+		from . import apiKeyStore
+		try:
+			value = self.apiKey.GetValue().strip()
+			if self.removeKey.IsChecked():
+				apiKeyStore.remove()
+			elif value:
+				apiKeyStore.save(value)
+			self.apiKey.ChangeValue("")
+		except (OSError, ValueError):
+			self._notice("Cannot save or delete the API key. Check Windows Credential Manager.")
+			self.apiKey.SetFocus()
 			return
 		if self.testAfterSave:
 			gesture, profile = self.testAfterSave
@@ -348,6 +418,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 			return
 		try:
 			data = readSettings(path)
+			data["aiInstructions"] = self.instructions.GetValue()
 			if not self._validKey(data["toggleKey"]):
 				raise ValueError
 			for bindings in data["profiles"].values():
@@ -368,7 +439,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 		if not self._updateGeneral() or (path := self._layoutPath(True)) is None:
 			return
 		try:
-			writeSettings(path, self.data)
+			writeSettings(path, {k: v for k, v in self.data.items() if k != "aiInstructions"})
 		except (OSError, ValueError):
 			self._notice("The settings and layouts file could not be exported.")
 			return
