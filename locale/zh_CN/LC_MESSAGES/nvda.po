@@ -655,8 +655,8 @@ msgstr "内容已复制"
 msgid "Content pasted"
 msgstr "内容已粘贴"
 
-msgid "Describe with Windows AI"
-msgstr "使用 Windows AI 描述"
+msgid "Describe with Gemma 4"
+msgstr "使用 Gemma 4 描述"
 
 msgid "Double-tap with one finger to describe a screenshot of the focused area."
 msgstr "单指双击可描述焦点区域的屏幕截图。"
@@ -664,59 +664,29 @@ msgstr "单指双击可描述焦点区域的屏幕截图。"
 msgid "You can assign a shortcut for this command in NVDA Input Gestures."
 msgstr "可在 NVDA 的“输入手势”中为此命令分配快捷键。"
 
-msgid "Describe a screenshot of the focused area with Windows AI"
-msgstr "使用 Windows AI 描述焦点区域的屏幕截图"
+msgid "Describe a screenshot of the focused area with Gemma 4"
+msgstr "使用 Gemma 4 描述焦点区域的屏幕截图"
 
-msgid "Prepare Windows AI image description"
-msgstr "准备 Windows AI 图像描述"
-
-msgid "Windows may download the image description model. Prepare it now?"
-msgstr "Windows 可能需要下载图像描述模型。现在准备吗？"
+msgid "Prepare Gemma 4 image description"
+msgstr "准备 Gemma 4 图像描述"
 
 msgid "Describing the focused area."
 msgstr "正在描述焦点区域。"
 
-msgid "Preparing the Windows AI model."
-msgstr "正在准备 Windows AI 模型。"
+msgid "A Gemma 4 request is already in progress."
+msgstr "已有 Gemma 4 请求正在处理。"
 
-msgid "A Windows AI request is already in progress."
-msgstr "已有 Windows AI 请求正在处理。"
+msgid "Gemma 4 is ready to describe images."
+msgstr "Gemma 4 已准备好描述图像。"
 
-msgid "Install the TouchWiz Windows AI helper to use image description."
-msgstr "请安装 TouchWiz Windows AI 辅助程序以使用图像描述功能。"
+msgid "Gemma 4 could not read the captured image."
+msgstr "Gemma 4 无法读取截取的图像。"
 
-msgid "Windows AI is ready to describe images."
-msgstr "Windows AI 已准备好描述图像。"
+msgid "The Gemma 4 request timed out."
+msgstr "Gemma 4 请求超时。"
 
-msgid "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures."
-msgstr "Windows AI 模型尚未就绪。请从 NVDA 的“输入手势”运行“准备 Windows AI 图像描述”。"
-
-msgid "Windows AI image description is not available on this PC."
-msgstr "此电脑上无法使用 Windows AI 图像描述功能。"
-
-msgid "This PC does not support Windows AI image description."
-msgstr "此电脑不支持 Windows AI 图像描述功能。"
-
-msgid "Update Windows to use AI image description."
-msgstr "请更新 Windows 以使用 AI 图像描述功能。"
-
-msgid "The Windows AI helper does not have permission to use the system model."
-msgstr "Windows AI 辅助程序没有使用系统模型的权限。"
-
-msgid "Windows AI image description is disabled in Windows."
-msgstr "Windows 已禁用 Windows AI 图像描述功能。"
-
-msgid "Windows AI image description is temporarily unavailable."
-msgstr "Windows AI 图像描述功能暂时不可用。"
-
-msgid "Windows AI could not read the captured image."
-msgstr "Windows AI 无法读取截取的图像。"
-
-msgid "The Windows AI request timed out."
-msgstr "Windows AI 请求超时。"
-
-msgid "Windows AI could not complete the request."
-msgstr "Windows AI 无法完成请求。"
+msgid "Gemma 4 could not complete the request."
+msgstr "Gemma 4 无法完成请求。"
 
 msgid "Image description is unavailable on this screen."
 msgstr "此屏幕上无法使用图像描述功能。"
@@ -945,3 +915,27 @@ msgstr "所有类别"
 
 msgid "No matching actions"
 msgstr "没有匹配的操作"
+
+msgid "Preparing Gemma 4."
+msgstr "正在准备 Gemma 4。"
+
+msgid "Downloading Gemma 4."
+msgstr "正在下载 Gemma 4。"
+
+msgid "Gemma 4 download: {percent}%"
+msgstr "Gemma 4 下载进度：{percent}%"
+
+msgid "Estimated description progress: {percent}%"
+msgstr "描述预计进度：{percent}%"
+
+msgid "Install and start Ollama to use Gemma 4."
+msgstr "请安装并启动 Ollama 以使用 Gemma 4。"
+
+msgid "The local Gemma 4 model is unavailable."
+msgstr "本地 Gemma 4 模型不可用。"
+
+msgid "Could not download Gemma 4. Check your connection and free disk space."
+msgstr "无法下载 Gemma 4。请检查网络连接和可用磁盘空间。"
+
+msgid "Description complete: 100%."
+msgstr "描述已完成 100%。"

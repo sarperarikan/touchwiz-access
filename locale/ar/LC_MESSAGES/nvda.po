@@ -655,8 +655,8 @@ msgstr "تم نسخ المحتوى"
 msgid "Content pasted"
 msgstr "تم لصق المحتوى"
 
-msgid "Describe with Windows AI"
-msgstr "الوصف باستخدام Windows AI"
+msgid "Describe with Gemma 4"
+msgstr "الوصف باستخدام Gemma 4"
 
 msgid "Double-tap with one finger to describe a screenshot of the focused area."
 msgstr "انقر مرتين بإصبع واحد لوصف لقطة شاشة للمنطقة التي عليها التركيز."
@@ -664,59 +664,29 @@ msgstr "انقر مرتين بإصبع واحد لوصف لقطة شاشة لل�
 msgid "You can assign a shortcut for this command in NVDA Input Gestures."
 msgstr "يمكنك تعيين اختصار لهذا الأمر من إيماءات الإدخال في NVDA."
 
-msgid "Describe a screenshot of the focused area with Windows AI"
-msgstr "وصف لقطة شاشة للمنطقة التي عليها التركيز باستخدام Windows AI"
+msgid "Describe a screenshot of the focused area with Gemma 4"
+msgstr "وصف لقطة شاشة للمنطقة التي عليها التركيز باستخدام Gemma 4"
 
-msgid "Prepare Windows AI image description"
-msgstr "إعداد وصف الصور باستخدام Windows AI"
-
-msgid "Windows may download the image description model. Prepare it now?"
-msgstr "قد ينزّل Windows نموذج وصف الصور. هل تريد إعداده الآن؟"
+msgid "Prepare Gemma 4 image description"
+msgstr "إعداد وصف الصور باستخدام Gemma 4"
 
 msgid "Describing the focused area."
 msgstr "جارٍ وصف المنطقة التي عليها التركيز."
 
-msgid "Preparing the Windows AI model."
-msgstr "جارٍ إعداد نموذج Windows AI."
+msgid "A Gemma 4 request is already in progress."
+msgstr "هناك طلب Gemma 4 قيد التنفيذ."
 
-msgid "A Windows AI request is already in progress."
-msgstr "هناك طلب Windows AI قيد التنفيذ."
+msgid "Gemma 4 is ready to describe images."
+msgstr "Gemma 4 جاهز لوصف الصور."
 
-msgid "Install the TouchWiz Windows AI helper to use image description."
-msgstr "ثبّت مساعد TouchWiz Windows AI لاستخدام وصف الصور."
+msgid "Gemma 4 could not read the captured image."
+msgstr "تعذر على Gemma 4 قراءة الصورة الملتقطة."
 
-msgid "Windows AI is ready to describe images."
-msgstr "Windows AI جاهز لوصف الصور."
+msgid "The Gemma 4 request timed out."
+msgstr "انتهت مهلة طلب Gemma 4."
 
-msgid "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures."
-msgstr "نموذج Windows AI غير جاهز. شغّل إعداد وصف الصور باستخدام Windows AI من إيماءات الإدخال في NVDA."
-
-msgid "Windows AI image description is not available on this PC."
-msgstr "وصف الصور باستخدام Windows AI غير متاح على هذا الكمبيوتر."
-
-msgid "This PC does not support Windows AI image description."
-msgstr "هذا الكمبيوتر لا يدعم وصف الصور باستخدام Windows AI."
-
-msgid "Update Windows to use AI image description."
-msgstr "حدّث Windows لاستخدام وصف الصور بالذكاء الاصطناعي."
-
-msgid "The Windows AI helper does not have permission to use the system model."
-msgstr "لا يملك مساعد Windows AI إذنًا لاستخدام نموذج النظام."
-
-msgid "Windows AI image description is disabled in Windows."
-msgstr "وصف الصور باستخدام Windows AI معطّل في Windows."
-
-msgid "Windows AI image description is temporarily unavailable."
-msgstr "وصف الصور باستخدام Windows AI غير متاح مؤقتًا."
-
-msgid "Windows AI could not read the captured image."
-msgstr "تعذر على Windows AI قراءة الصورة الملتقطة."
-
-msgid "The Windows AI request timed out."
-msgstr "انتهت مهلة طلب Windows AI."
-
-msgid "Windows AI could not complete the request."
-msgstr "تعذر على Windows AI إكمال الطلب."
+msgid "Gemma 4 could not complete the request."
+msgstr "تعذر على Gemma 4 إكمال الطلب."
 
 msgid "Image description is unavailable on this screen."
 msgstr "وصف الصور غير متاح على هذه الشاشة."
@@ -945,3 +915,27 @@ msgstr "جميع الفئات"
 
 msgid "No matching actions"
 msgstr "لا توجد إجراءات مطابقة"
+
+msgid "Preparing Gemma 4."
+msgstr "جارٍ تجهيز Gemma 4."
+
+msgid "Downloading Gemma 4."
+msgstr "جارٍ تنزيل Gemma 4."
+
+msgid "Gemma 4 download: {percent}%"
+msgstr "تنزيل Gemma 4 بنسبة {percent}٪"
+
+msgid "Estimated description progress: {percent}%"
+msgstr "التقدم التقديري للوصف {percent}٪"
+
+msgid "Install and start Ollama to use Gemma 4."
+msgstr "ثبّت Ollama وشغّله لاستخدام Gemma 4."
+
+msgid "The local Gemma 4 model is unavailable."
+msgstr "نموذج Gemma 4 المحلي غير متاح."
+
+msgid "Could not download Gemma 4. Check your connection and free disk space."
+msgstr "تعذر تنزيل Gemma 4. تحقق من الاتصال والمساحة المتاحة على القرص."
+
+msgid "Description complete: 100%."
+msgstr "اكتمل الوصف بنسبة 100٪."

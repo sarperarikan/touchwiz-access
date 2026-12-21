@@ -655,8 +655,8 @@ msgstr "Вміст скопійовано"
 msgid "Content pasted"
 msgstr "Вміст вставлено"
 
-msgid "Describe with Windows AI"
-msgstr "Описати за допомогою Windows AI"
+msgid "Describe with Gemma 4"
+msgstr "Описати за допомогою Gemma 4"
 
 msgid "Double-tap with one finger to describe a screenshot of the focused area."
 msgstr "Двічі торкніться панелі одним пальцем, щоб отримати опис знімка області у фокусі."
@@ -664,59 +664,29 @@ msgstr "Двічі торкніться панелі одним пальцем, 
 msgid "You can assign a shortcut for this command in NVDA Input Gestures."
 msgstr "Для цієї команди можна призначити сполучення клавіш у діалозі NVDA «Жести вводу»."
 
-msgid "Describe a screenshot of the focused area with Windows AI"
-msgstr "Описати знімок області у фокусі за допомогою Windows AI"
+msgid "Describe a screenshot of the focused area with Gemma 4"
+msgstr "Описати знімок області у фокусі за допомогою Gemma 4"
 
-msgid "Prepare Windows AI image description"
-msgstr "Підготувати опис зображень за допомогою Windows AI"
-
-msgid "Windows may download the image description model. Prepare it now?"
-msgstr "Windows може завантажити модель опису зображень. Підготувати її зараз?"
+msgid "Prepare Gemma 4 image description"
+msgstr "Підготувати опис зображень за допомогою Gemma 4"
 
 msgid "Describing the focused area."
 msgstr "Опис області у фокусі."
 
-msgid "Preparing the Windows AI model."
-msgstr "Підготовка моделі Windows AI."
+msgid "A Gemma 4 request is already in progress."
+msgstr "Запит Gemma 4 вже обробляється."
 
-msgid "A Windows AI request is already in progress."
-msgstr "Запит Windows AI вже обробляється."
+msgid "Gemma 4 is ready to describe images."
+msgstr "Gemma 4 готовий описувати зображення."
 
-msgid "Install the TouchWiz Windows AI helper to use image description."
-msgstr "Щоб отримувати описи зображень, установіть допоміжний модуль TouchWiz Windows AI."
+msgid "Gemma 4 could not read the captured image."
+msgstr "Gemma 4 не вдалося прочитати знімок."
 
-msgid "Windows AI is ready to describe images."
-msgstr "Windows AI готовий описувати зображення."
+msgid "The Gemma 4 request timed out."
+msgstr "Час очікування відповіді Gemma 4 минув."
 
-msgid "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures."
-msgstr "Модель Windows AI не готова. У діалозі NVDA «Жести вводу» виберіть команду «Підготувати опис зображень за допомогою Windows AI»."
-
-msgid "Windows AI image description is not available on this PC."
-msgstr "На цьому комп’ютері опис зображень за допомогою Windows AI недоступний."
-
-msgid "This PC does not support Windows AI image description."
-msgstr "Цей комп’ютер не підтримує опис зображень за допомогою Windows AI."
-
-msgid "Update Windows to use AI image description."
-msgstr "Щоб отримувати описи зображень за допомогою ШІ, оновіть Windows."
-
-msgid "The Windows AI helper does not have permission to use the system model."
-msgstr "Допоміжний модуль Windows AI не має дозволу використовувати системну модель."
-
-msgid "Windows AI image description is disabled in Windows."
-msgstr "У Windows вимкнено опис зображень за допомогою Windows AI."
-
-msgid "Windows AI image description is temporarily unavailable."
-msgstr "Опис зображень за допомогою Windows AI тимчасово недоступний."
-
-msgid "Windows AI could not read the captured image."
-msgstr "Windows AI не вдалося прочитати знімок."
-
-msgid "The Windows AI request timed out."
-msgstr "Час очікування відповіді Windows AI минув."
-
-msgid "Windows AI could not complete the request."
-msgstr "Windows AI не вдалося виконати запит."
+msgid "Gemma 4 could not complete the request."
+msgstr "Gemma 4 не вдалося виконати запит."
 
 msgid "Image description is unavailable on this screen."
 msgstr "На цьому екрані опис зображень недоступний."
@@ -945,3 +915,27 @@ msgstr "Усі категорії"
 
 msgid "No matching actions"
 msgstr "Немає відповідних дій"
+
+msgid "Preparing Gemma 4."
+msgstr "Підготовка Gemma 4."
+
+msgid "Downloading Gemma 4."
+msgstr "Завантаження Gemma 4."
+
+msgid "Gemma 4 download: {percent}%"
+msgstr "Завантаження Gemma 4: {percent}%"
+
+msgid "Estimated description progress: {percent}%"
+msgstr "Опис готовий приблизно на {percent}%"
+
+msgid "Install and start Ollama to use Gemma 4."
+msgstr "Установіть і запустіть Ollama для роботи з Gemma 4."
+
+msgid "The local Gemma 4 model is unavailable."
+msgstr "Локальна модель Gemma 4 недоступна."
+
+msgid "Could not download Gemma 4. Check your connection and free disk space."
+msgstr "Не вдалося завантажити Gemma 4. Перевірте з’єднання й вільне місце на диску."
+
+msgid "Description complete: 100%."
+msgstr "Опис готовий на 100%."

@@ -167,6 +167,32 @@ def _visibleCrop(hwnd, target, crop):
 	return None
 
 
+def _sameAccessibleHit(hit, target):
+	# Focus and hit testing can return distinct NVDA wrappers for one MSAA
+	# child. Never infer identity from the rectangle or role alone.
+	if hit == target:
+		return True
+	pid = getattr(target, "processID", None)
+	child = getattr(target, "IAccessibleChildID", None)
+	if (
+		not pid or getattr(hit, "processID", None) != pid
+		or child is None or getattr(hit, "IAccessibleChildID", None) != child
+		or hit.windowHandle != target.windowHandle or hit.role != target.role
+		or hit.location != target.location or not target.location
+		or hit.states.intersection({State.PROTECTED, State.INVISIBLE, State.OFFSCREEN})
+		or getattr(hit, "isProtected", False)
+	):
+		return False
+	unique = getattr(target, "IA2UniqueID", None)
+	if unique:
+		return unique == getattr(hit, "IA2UniqueID", None)
+	identity = getattr(target, "IAccessibleIdentity", None)
+	return bool(
+		target.role == Role.LISTITEM and child > 0 and identity
+		and identity == getattr(hit, "IAccessibleIdentity", None)
+	)
+
+
 def _seenAtPoints(target, crop):
 	# A screen-reader provider may expose text but hit-test to its structural ancestor.
 	ancestors = []
@@ -180,6 +206,16 @@ def _seenAtPoints(target, crop):
 
 	left, top, right, bottom = crop
 	desktop = api.getDesktopObject()
+	# Explorer hit-tests the blank corners around the icon and its caption
+	# to the containing list. Require a positive hit on the item as well.
+	iconList = None
+	if (
+		target.role == Role.LISTITEM and getattr(target, "parent", None) is not None
+		and target.parent.role == Role.LIST and target.parent.windowHandle == target.windowHandle
+		and winUser.getClassName(target.windowHandle) == "SysListView32"
+	):
+		iconList = target.parent
+	foundItem = False
 	points = {
 		(left, top),
 		(right - 1, top),
@@ -187,19 +223,30 @@ def _seenAtPoints(target, crop):
 		(right - 1, bottom - 1),
 		((left + right - 1) // 2, (top + bottom - 1) // 2),
 	}
+	if iconList is not None:
+		points.add(((left + right - 1) // 2, top + (bottom - top) // 4))
 	for x, y in points:
 		hit = desktop.objectFromPoint(x, y)
+		if iconList is not None and hit is not None and hit.role == Role.LIST and (
+			hit.windowHandle == iconList.windowHandle and not getattr(hit, "isProtected", False)
+			and State.PROTECTED not in hit.states and (hit == iconList or (
+				getattr(hit, "IAccessibleIdentity", None)
+				and hit.IAccessibleIdentity == getattr(iconList, "IAccessibleIdentity", None)
+			))
+		):
+			continue
 		if any(hit == ancestor for ancestor in ancestors):
 			continue
 		for _ in range(8):
 			if hit is None:
 				return False
-			if hit == target:
+			if _sameAccessibleHit(hit, target):
+				foundItem = True
 				break
 			hit = getattr(hit, "parent", None)
 		else:
 			return False
-	return True
+	return iconList is None or foundItem
 
 
 def _screenCurtainActive():
@@ -354,7 +401,7 @@ def _png(crop, maxEdge=_MAX_EDGE, compressLevel=6):
 
 
 
-def getFocusedAnalysisImage():
+def getFocusedAnalysisImage(*, context=None):
 	"""Return a current focus screenshot, or a reason when the crop is unavailable."""
 	if isRunningOnSecureDesktop() or isLockScreenModeActive():
 		return None, "blocked"
@@ -367,8 +414,21 @@ def getFocusedAnalysisImage():
 		if reason is not None:
 			return None, reason
 		png = _png(crop)
-		_, _, reason = _captureState(focus, hwnd, target, crop)
-		return (None, reason) if reason is not None else (png, None)
+		verified, _, reason = _captureState(focus, hwnd, target, crop)
+		if reason is not None:
+			return None, reason
+		if context is not None and verified.role in (Role.LISTITEM, Role.BUTTON, Role.GRAPHIC, Role.LINK):
+			# Only expose the verified object's label, never edit values or surrounding text.
+			try:
+				name = getattr(verified, "name", None)
+				if isinstance(name, str) and name.strip():
+					kind = "desktop icon" if verified.role == Role.LISTITEM and winUser.getClassName(hwnd) in (
+						"Progman", "WorkerW"
+					) else verified.role.name.lower()
+					context.update(kind=kind, label=name.strip()[:180])
+			except _ERRORS:
+				pass
+		return png, None
 	except _ERRORS:
 		return None, "imageUnavailable"
 

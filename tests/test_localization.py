@@ -1,5 +1,6 @@
 """Exercise saved AI preferences and locale resolution without NVDA or a network."""
 import importlib
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -76,6 +77,36 @@ class LanguageTests(unittest.TestCase):
 		for code in loc.LANGUAGE_NAMES:
 			prefs.validateSettings(dict(prefs.defaultSettings(), language=code))
 			self.assertEqual(loc.guidePath(code), root / "doc" / code / "readme.html")
+
+	def testDescriptionFollowsInterface(self):
+		self.assertEqual(loc.interfaceLanguage("auto"), "pt")
+		for language in loc.LANGUAGE_NAMES:
+			self.assertEqual(loc.interfaceLanguage(language), language)
+		for nvda, expected in (("tr_TR", "tr"), ("zh-Hans-CN", "zh_CN"), ("ja", "en")):
+			with patch.object(loc.languageHandler, "getLanguage", return_value=nvda):
+				self.assertEqual(loc.interfaceLanguage("auto"), expected)
+				self.assertEqual(loc.interfaceLanguage("de"), "de")
+
+	def testReloadReadsUpdatedCatalogAtSamePath(self):
+		def catalog(key, value):
+			# Minimal GNU MO with a single ASCII message and no external build dependency.
+			key, value = key.encode(), value.encode()
+			header = struct.pack("<11I", 0x950412DE, 0, 1, 28, 36, 0, 0,
+				len(key), 44, len(value), 45 + len(key))
+			return header + key + b"\0" + value + b"\0"
+
+		with TemporaryDirectory() as tmp, patch.object(loc, "ADDON_ROOT", Path(tmp)), patch.object(
+			loc.languageHandler, "getLanguage", return_value="tr_TR"
+		):
+			path = Path(tmp) / "locale/tr/LC_MESSAGES/nvda.mo"
+			path.parent.mkdir(parents=True)
+			message = "Estimated description progress: {percent}%"
+			path.write_bytes(catalog("Ready", "Hazir"))
+			self.assertEqual(loc.interfaceTranslator("auto")(message), message)
+			path.write_bytes(catalog(message, "Tahmini ilerleme: {percent}%"))
+			for language in ("tr", "auto"):
+				self.assertEqual(loc.interfaceTranslator(language)(message).format(percent=60), "Tahmini ilerleme: 60%")
+			self.assertEqual(loc.interfaceTranslator("en")(message), message)
 
 	def testRegions(self):
 		for code, expected in (("auto", "pt"), ("zh-Hans-CN", "zh_CN"), ("zh-SG", "zh_CN"),

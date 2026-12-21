@@ -4,6 +4,7 @@
 """Shared locale choices for TouchWiz Access and its offline guide."""
 
 import builtins
+from gettext import GNUTranslations, NullTranslations
 from pathlib import Path
 
 import languageHandler
@@ -41,6 +42,23 @@ def localeCodes(language):
 	if language.lower() in ("zh", "zh_sg", "zh_cn") or language.lower().startswith("zh_hans"):
 		return ("zh_CN", "zh")
 	return tuple(dict.fromkeys((language, base)))
+
+
+def interfaceLanguage(language):
+	return next((code for code in localeCodes(language) if code in LANGUAGE_NAMES), "en")
+
+
+def interfaceTranslator(language):
+	"""Read the current catalog on load, even when NVDA reloads an updated add-on."""
+	# gettext.translation caches by filename for the lifetime of the NVDA process.
+	# Loading our own MO avoids stale strings without changing other add-ons' caches.
+	code = interfaceLanguage(language)
+	path = ADDON_ROOT / "locale" / code / "LC_MESSAGES" / "nvda.mo"
+	try:
+		with path.open("rb") as source:
+			return GNUTranslations(source).gettext
+	except (OSError, EOFError, ValueError):
+		return NullTranslations().gettext
 
 
 def taskPrompt(request, settings):

@@ -655,8 +655,8 @@ msgstr "İçerik kopyalandı"
 msgid "Content pasted"
 msgstr "İçerik yapıştırıldı"
 
-msgid "Describe with Windows AI"
-msgstr "Windows AI ile betimle"
+msgid "Describe with Gemma 4"
+msgstr "Gemma 4 ile betimle"
 
 msgid "Double-tap with one finger to describe a screenshot of the focused area."
 msgstr "Odaktaki alanı betimlemek için tek parmakla çift dokunun."
@@ -664,59 +664,29 @@ msgstr "Odaktaki alanı betimlemek için tek parmakla çift dokunun."
 msgid "You can assign a shortcut for this command in NVDA Input Gestures."
 msgstr "Bu komuta NVDA Girdi Hareketleri penceresinden kısayol atayabilirsiniz."
 
-msgid "Describe a screenshot of the focused area with Windows AI"
-msgstr "Odaktaki alanın ekran görüntüsünü Windows AI ile betimle"
+msgid "Describe a screenshot of the focused area with Gemma 4"
+msgstr "Odaktaki alanın ekran görüntüsünü Gemma 4 ile betimle"
 
-msgid "Prepare Windows AI image description"
-msgstr "Windows AI görsel betimlemesini hazırla"
-
-msgid "Windows may download the image description model. Prepare it now?"
-msgstr "Windows görsel betimleme modelini indirebilir. Şimdi hazırlansın mı?"
+msgid "Prepare Gemma 4 image description"
+msgstr "Gemma 4 görsel betimlemesini hazırla"
 
 msgid "Describing the focused area."
 msgstr "Odaktaki alan betimleniyor."
 
-msgid "Preparing the Windows AI model."
-msgstr "Windows AI modeli hazırlanıyor."
+msgid "A Gemma 4 request is already in progress."
+msgstr "Bir Gemma 4 isteği zaten işleniyor."
 
-msgid "A Windows AI request is already in progress."
-msgstr "Bir Windows AI isteği zaten işleniyor."
+msgid "Gemma 4 is ready to describe images."
+msgstr "Gemma 4 görselleri betimlemeye hazır."
 
-msgid "Install the TouchWiz Windows AI helper to use image description."
-msgstr "Görsel betimleme için TouchWiz Windows AI yardımcı paketini kurun."
+msgid "Gemma 4 could not read the captured image."
+msgstr "Gemma 4 yakalanan görseli okuyamadı."
 
-msgid "Windows AI is ready to describe images."
-msgstr "Windows AI görselleri betimlemeye hazır."
+msgid "The Gemma 4 request timed out."
+msgstr "Gemma 4 isteği zaman aşımına uğradı."
 
-msgid "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures."
-msgstr "Windows AI modeli hazır değil. NVDA Girdi Hareketleri bölümünde Windows AI görsel betimlemesini hazırla komutuna kısayol atayıp çalıştırın."
-
-msgid "Windows AI image description is not available on this PC."
-msgstr "Windows AI görsel betimlemesi bu bilgisayarda kullanılamıyor."
-
-msgid "This PC does not support Windows AI image description."
-msgstr "Bu bilgisayar Windows AI görsel betimlemesini desteklemiyor."
-
-msgid "Update Windows to use AI image description."
-msgstr "Görsel betimlemeyi kullanmak için Windows’u güncelleyin."
-
-msgid "The Windows AI helper does not have permission to use the system model."
-msgstr "Windows AI yardımcı paketi sistem modelini kullanma iznine sahip değil."
-
-msgid "Windows AI image description is disabled in Windows."
-msgstr "Windows AI görsel betimlemesi sistemde devre dışı."
-
-msgid "Windows AI image description is temporarily unavailable."
-msgstr "Windows AI görsel betimlemesi geçici olarak kullanılamıyor."
-
-msgid "Windows AI could not read the captured image."
-msgstr "Windows AI yakalanan görseli okuyamadı."
-
-msgid "The Windows AI request timed out."
-msgstr "Windows AI isteği zaman aşımına uğradı."
-
-msgid "Windows AI could not complete the request."
-msgstr "Windows AI isteği tamamlayamadı."
+msgid "Gemma 4 could not complete the request."
+msgstr "Gemma 4 isteği tamamlayamadı."
 
 msgid "Image description is unavailable on this screen."
 msgstr "Bu ekranda görsel betimleme kullanılamıyor."
@@ -945,3 +915,27 @@ msgstr "Tüm kategoriler"
 
 msgid "No matching actions"
 msgstr "Eşleşen eylem yok"
+
+msgid "Preparing Gemma 4."
+msgstr "Gemma 4 hazırlanıyor."
+
+msgid "Downloading Gemma 4."
+msgstr "Gemma 4 indiriliyor."
+
+msgid "Gemma 4 download: {percent}%"
+msgstr "Gemma 4 indiriliyor, yüzde {percent}."
+
+msgid "Estimated description progress: {percent}%"
+msgstr "Betimleme tahminen yüzde {percent}."
+
+msgid "Install and start Ollama to use Gemma 4."
+msgstr "Gemma 4 için Ollama’yı kurup çalıştırın."
+
+msgid "The local Gemma 4 model is unavailable."
+msgstr "Yerel Gemma 4 modeli kullanılamıyor."
+
+msgid "Could not download Gemma 4. Check your connection and free disk space."
+msgstr "Gemma 4 indirilemedi. İnternet bağlantısını ve boş disk alanını kontrol edin."
+
+msgid "Description complete: 100%."
+msgstr "Betimleme yüzde 100 tamamlandı."

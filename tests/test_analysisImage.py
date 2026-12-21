@@ -18,7 +18,7 @@ SPEC = importlib.util.spec_from_file_location("fakeTouchWiz.analysisImage", SOUR
 assert SPEC is not None and SPEC.loader is not None
 mod = importlib.util.module_from_spec(SPEC)
 SECURITY = SimpleNamespace(isLockScreenModeActive=lambda: False, isRunningOnSecureDesktop=lambda: False)
-ROLE = SimpleNamespace(GRAPHIC=1, LINK=2, BUTTON=3, DOCUMENT=4, PARAGRAPH=5, EDITABLETEXT=6, WINDOW=7, PANE=8, APPLICATION=9, FRAME=10, SCROLLPANE=11, GROUPING=12, SECTION=13, DESKTOP=14)
+ROLE = SimpleNamespace(GRAPHIC=1, LINK=2, BUTTON=3, DOCUMENT=4, PARAGRAPH=5, EDITABLETEXT=6, WINDOW=7, PANE=8, APPLICATION=9, FRAME=10, SCROLLPANE=11, GROUPING=12, SECTION=13, DESKTOP=14, LISTITEM=15, LIST=16)
 STATE = SimpleNamespace(EDITABLE=1, PROTECTED=2, INVISIBLE=3, OFFSCREEN=4)
 FAKES = {
 	"api": SimpleNamespace(),
@@ -201,6 +201,65 @@ class FocusedImageTests(unittest.TestCase):
 		self.windows = [30, 10]
 		self.bounds[30] = (-500, 20, -400, 320)
 		self.assertEqual(mod.getFocusedAnalysisImage(), (b"verified PNG", None))
+
+	def testDesktopIconWithDifferentNvdaWrappers(self):
+		self.image.role = ROLE.LISTITEM
+		self.image.processID = 42
+		self.image.IAccessibleChildID = 7
+		self.image.IAccessibleIdentity = {"windowHandle": 12, "objectID": -4, "childID": 7}
+		self.hit = SimpleNamespace(**vars(self.image), wrapper="hit")
+		self.assertNotEqual(self.hit, self.image)
+		self.assertEqual(mod.getFocusedAnalysisImage(), (b"verified PNG", None))
+		self.capture.assert_called_once_with((-1000, 20, -500, 300))
+		for change in (
+			{"IAccessibleChildID": 8}, {"IAccessibleIdentity": {"childID": 8}},
+			{"IAccessibleIdentity": None}, {"windowHandle": 10}, {"processID": 43},
+			{"location": rectangle(-999, 20, -500, 300)}, {"states": {STATE.PROTECTED}},
+		):
+			with self.subTest(change=change):
+				self.capture.reset_mock()
+				self.hit = SimpleNamespace(**(vars(self.image) | change), wrapper="hit")
+				self.assertEqual(mod.getFocusedAnalysisImage(), (None, "imageUnavailable"))
+				self.capture.assert_not_called()
+
+	def testListBackgroundOnlyAtIconMargins(self):
+		self.image.role = ROLE.LISTITEM
+		parent = self.image.parent = SimpleNamespace(role=ROLE.LIST, windowHandle=12, states=set())
+		with patch.object(mod.winUser, "getClassName", return_value="SysListView32", create=True):
+			self.hit = parent
+			self.assertEqual(mod.getFocusedAnalysisImage(), (None, "imageUnavailable"))
+			self.capture.assert_not_called()
+			desktop = SimpleNamespace(objectFromPoint=lambda x, y: self.image if y == 90 else self.hit)
+			with patch.object(mod.api, "getDesktopObject", return_value=desktop):
+				self.assertEqual(mod.getFocusedAnalysisImage(), (b"verified PNG", None))
+				self.hit = graphic()
+				self.assertEqual(mod.getFocusedAnalysisImage(), (None, "imageUnavailable"))
+
+	def testOnlyVerifiedNonEditableLabelGoesToGemma(self):
+		context = {}
+		self.image.role = ROLE.LISTITEM
+		self.image.name = "Test application"
+		with patch.object(mod.winUser, "getClassName", return_value="Progman", create=True):
+			self.assertIsNone(mod.getFocusedAnalysisImage(context=context)[1])
+		self.assertEqual(context, {"kind": "desktop icon", "label": "Test application"})
+		context.clear()
+		self.image.role = ROLE.EDITABLETEXT
+		self.assertIsNone(mod.getFocusedAnalysisImage(context=context)[1])
+		self.assertFalse(context)
+		self.image.role = ROLE.BUTTON
+		self.image.states.add(STATE.PROTECTED)
+		self.assertEqual(mod.getFocusedAnalysisImage(context=context), (None, "protected"))
+		self.assertFalse(context)
+
+	def testBrowserControlWithDifferentNvdaWrappers(self):
+		self.image.role = ROLE.EDITABLETEXT
+		self.image.processID = 35
+		self.image.IAccessibleChildID = 0
+		self.image.IA2UniqueID = -123
+		self.hit = SimpleNamespace(**vars(self.image), wrapper="hit")
+		self.assertEqual(mod.getFocusedAnalysisImage(), (b"verified PNG", None))
+		self.hit.IA2UniqueID = -124
+		self.assertEqual(mod.getFocusedAnalysisImage(), (None, "imageUnavailable"))
 
 	def testOwnWindowObscuredHitIsNotCaptured(self):
 		self.hit = SimpleNamespace(parent=None)

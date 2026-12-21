@@ -2,10 +2,8 @@
 # This file is covered by the GNU General Public License version 2 or later.
 
 import os
-from gettext import translation
 from pathlib import Path
 
-import addonHandler
 import api
 import eventHandler
 import globalPluginHandler
@@ -27,7 +25,7 @@ from utils.security import isLockScreenModeActive, isRunningOnSecureDesktop, pos
 
 from .actions import runAction
 from .analysisImage import getFocusedAnalysisImage
-from .localization import ADDON_ROOT, documentEdgeAnnouncement, localeCodes
+from .localization import documentEdgeAnnouncement, interfaceLanguage, interfaceTranslator
 from .preferences import DEFAULT_KEY, GESTURES, Settings, appKey, effectiveBindings
 from .rotor import WINDOWS_AI_MODE, Rotor, getDocument, windowModes
 from .shellGestures import ShellGestureOverride
@@ -36,7 +34,8 @@ from .touchpad import TouchpadInput
 from .windowsAI import WindowsAIAnalysis
 from .windowFocus import FOCUS_ROLES, moveFocus
 
-addonHandler.initTranslation()
+# Script descriptions in NVDA Input Gestures follow NVDA’s language.
+_ = interfaceTranslator("auto")
 
 _SWIPE_KEYS = {"swiperight": "downArrow", "swipeleft": "upArrow", "swipeup": "shift+tab", "swipedown": "tab"}
 _WINDOW_KEYS = {
@@ -58,7 +57,7 @@ _TAP_MESSAGES = {
 _ROTOR_ANNOUNCEMENT_DELAY_MS = 35
 _MODE_LABELS = {
 	"default": "Default navigation",
-	WINDOWS_AI_MODE: "Describe with Windows AI",
+	WINDOWS_AI_MODE: "Describe with Gemma 4",
 	"keyboardFocus": "Keyboard focus",
 	"arrowKeys": "Arrow keys",
 	"explorerTabs": "File Explorer tabs",
@@ -169,19 +168,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		super().terminate()
 
 	def translator(self, language=None):
-		selected = language or self.settings.data["language"]
-		codes = localeCodes(selected)
-		localeDir = ADDON_ROOT / "locale"
-		if selected == "auto" and not any(
-			(localeDir / code / "LC_MESSAGES" / "nvda.mo").is_file() for code in codes
-		):
-			return _
-		return translation(
-			"nvda",
-			localedir=localeDir,
-			languages=codes,
-			fallback=True,
-		).gettext
+		return interfaceTranslator(language or self.settings.data["language"])
 
 	def _settingsChanged(self):
 		self._t = self.translator()
@@ -514,34 +501,41 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		if isRunningOnSecureDesktop() or isLockScreenModeActive():
 			return
 		if status == "ok" and description:
-			self._speakRotorMessage(description)
+			# A second immediate message would interrupt the completion percentage.
+			self._speakRotorMessage(self._t("Description complete: 100%.") + " " + description)
+			return
+		if status in ("downloadProgress", "describeProgress"):
+			downloading = status == "downloadProgress"
+			if description is None:
+				label = "Downloading Gemma 4." if downloading else "Describing the focused area."
+				self._speakRotorMessage(self._t(label))
+			elif type(description) is int and 0 <= description <= (100 if downloading else 99):
+				label = "Gemma 4 download: {percent}%" if downloading else "Estimated description progress: {percent}%"
+				self._speakRotorMessage(self._t(label).format(percent=description))
 			return
 		messages = {
 			"describing": "Describing the focused area.",
-			"preparing": "Preparing the Windows AI model.",
-			"busy": "A Windows AI request is already in progress.",
-			"missing": "Install the TouchWiz Windows AI helper to use image description.",
-			"ready": "Windows AI is ready to describe images.",
-			"notReady": "The Windows AI model is not ready. Run Prepare Windows AI image description from NVDA Input Gestures.",
-			"unsupported": "Windows AI image description is not available on this PC.",
-			"hardwareUnsupported": "This PC does not support Windows AI image description.",
-			"osUpdateNeeded": "Update Windows to use AI image description.",
-			"capabilityMissing": "The Windows AI helper does not have permission to use the system model.",
-			"disabled": "Windows AI image description is disabled in Windows.",
-			"unavailable": "Windows AI image description is temporarily unavailable.",
-			"invalidImage": "Windows AI could not read the captured image.",
-			"timeout": "The Windows AI request timed out.",
-			"error": "Windows AI could not complete the request.",
+			"preparing": "Preparing Gemma 4.",
+			"busy": "A Gemma 4 request is already in progress.",
+			"ollamaMissing": "Install and start Ollama to use Gemma 4.",
+			"ready": "Gemma 4 is ready to describe images.",
+			"modelError": "The local Gemma 4 model is unavailable.",
+			"downloadError": "Could not download Gemma 4. Check your connection and free disk space.",
+			"invalidImage": "Gemma 4 could not read the captured image.",
+			"timeout": "The Gemma 4 request timed out.",
+			"error": "Gemma 4 could not complete the request.",
 		}
 		self._speakRotorMessage(self._t(messages.get(status, messages["error"])))
 
-	@script(description=_("Describe a screenshot of the focused area with Windows AI"), speakOnDemand=True)
+	# The script IDs are persisted in existing NVDA gestures and custom layouts.
+	@script(description=_("Describe a screenshot of the focused area with Gemma 4"), speakOnDemand=True)
 	def script_describeWithWindowsAI(self, gesture):
 		if self._settingsDialog or isRunningOnSecureDesktop() or isLockScreenModeActive():
 			return
 		self._cancelAnnouncement()
 		originHwnd = winUser.getForegroundWindow()
-		image, reason = getFocusedAnalysisImage()
+		context = {}
+		image, reason = getFocusedAnalysisImage(context=context)
 		if not reason and (not image or not originHwnd or winUser.getForegroundWindow() != originHwnd):
 			reason = "imageUnavailable"
 		if reason:
@@ -552,23 +546,19 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			}
 			self._speakRotorMessage(self._t(messages.get(reason, messages["imageUnavailable"])))
 		elif not isRunningOnSecureDesktop() and not isLockScreenModeActive():
-			self._windowsAIStatus(self._windowsAI.start("describe", image))
+			language = interfaceLanguage(self.settings.data["language"])
+			self._windowsAIStatus(self._windowsAI.start("describe", image, language=language, context=context))
 
 	# Keep previously assigned NVDA input gestures working after the command is renamed.
 	def script_analyzeWithCopilot(self, gesture):
 		self.script_describeWithWindowsAI(gesture)
 
-	@script(description=_("Prepare Windows AI image description"), speakOnDemand=True)
+	@script(description=_("Prepare Gemma 4 image description"), speakOnDemand=True)
 	def script_prepareWindowsAI(self, gesture):
 		if self._settingsDialog or isRunningOnSecureDesktop() or isLockScreenModeActive():
 			return
-		result = gui.messageBox(
-			self._t("Windows may download the image description model. Prepare it now?"),
-			self._t("Prepare Windows AI image description"),
-			wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
-		)
-		if result == wx.YES and not isRunningOnSecureDesktop() and not isLockScreenModeActive():
-			self._windowsAIStatus(self._windowsAI.start("prepare"))
+		self._cancelAnnouncement()
+		self._windowsAIStatus(self._windowsAI.start("prepare"))
 
 	def _emulateTap(self, gesture):
 		self._cancelAnnouncement()

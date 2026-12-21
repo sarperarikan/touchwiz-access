@@ -25,7 +25,7 @@
 				<li><a href="#start">Installation and startup</a></li>
 				<li><a href="#gestures">Basic gestures</a></li>
 				<li><a href="#rotor">Rotor and element types</a></li>
-				<li><a href="#windows-ai">Describe with Windows AI</a></li>
+				<li><a href="#gemma-4">Describe with Gemma 4</a></li>
 				<li><a href="#settings">Settings and profiles</a></li>
 				<li><a href="#wizard">Gesture wizard</a></li>
 				<li><a href="#help">Troubleshooting</a></li>
@@ -86,15 +86,17 @@
 				<p>You can also select text fields, buttons, links, form fields, checkboxes, combo boxes, lists, list items, tree views, tree items, tables, table rows, table cells and toolbars. Keyboard focus moves among matching controls in the active window. When a container cannot take focus, its first eligible child is used. Matches depend on the app’s accessibility support.</p>
 				<p>To return to the general gestures, use the rotor to select <strong>Default navigation</strong>.</p>
 			</section>
-			<section id="windows-ai">
-				<h2>Describe with Windows AI</h2>
-				<p>This optional rotor mode requires a separate TouchWiz Windows AI MSIX. The store package does not include it. GPT Live works independently.</p>
+			<section id="gemma-4">
+				<h2>Describe with Gemma 4</h2>
+				<p>When available, the local model also receives the focused icon, button, link or graphic’s accessible name. The model may misinterpret visual details.</p>
+				<p>Install Ollama for Windows with the default settings and keep it running. On first use, Ollama automatically downloads <code>gemma4:e2b</code> if missing. Allow about 7.2 GB of free space and an internet connection for the download.</p>
 				<ol>
 					<li>Move focus or the NVDA browse cursor to the content in the active window.</li>
-					<li>Turn the rotor to <strong>Describe with Windows AI</strong> and double-tap with one finger. You can also assign <strong>Describe a screenshot of the focused area with Windows AI</strong> under <strong>TouchWiz Access</strong> in NVDA’s <strong>Input Gestures</strong> dialog.</li>
-					<li>TouchWiz crops the visible area and passes the image to the Windows AI helper on this PC. NVDA announces the resulting description and shows it on the braille display.</li>
+					<li>Turn the rotor to <strong>Describe with Gemma 4</strong> and double-tap with one finger. You can also assign <strong>Describe a screenshot of the focused area with Gemma 4</strong> under <strong>TouchWiz Access</strong> in NVDA’s <strong>Input Gestures</strong> dialog.</li>
+					<li>TouchWiz sends the visible crop of the focused area to Gemma 4 running on this computer. NVDA speaks the description and displays it in braille.</li>
 				</ol>
-				<p>Requires a compatible Windows 11 Copilot+ PC, the TouchWiz Windows AI helper MSIX package, and the Windows image description model. If NVDA says the model is not ready, assign a shortcut to <strong>Prepare Windows AI image description</strong> in <strong>Input Gestures</strong> and confirm the model preparation. Windows may download model files during that step.</p>
+				<p>When the total size is known, NVDA reports the percentage of data downloaded. The percentage during description generation is an estimate. Descriptions follow the interface language under <strong>General</strong>.</p>
+				<p>To download the model in advance, assign a shortcut to <strong>Prepare Gemma 4 image description</strong> in <strong>Input Gestures</strong> and run it. Descriptions are unavailable in protected fields.</p>
 			</section>
 			<section id="settings">
 				<h2>Settings and profiles</h2>

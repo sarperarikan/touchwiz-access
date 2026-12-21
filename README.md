@@ -2,11 +2,11 @@
 
 TouchWiz Access is an NVDA add-on for navigating Windows with a laptop's Precision Touchpad. It requires NVDA 2026.1 or later and a compatible touchpad. Gesture detection and the supported finger count can vary by device.
 
-[Download the v0.3.37](https://github.com/sarperarikan/touchwiz-access/releases/tag/v0.3.37) · [English guide](doc/en/readme.html) · [Türkçe kılavuz](doc/tr/readme.html)
+[Download the v0.3.38](https://github.com/sarperarikan/touchwiz-access/releases/tag/v0.3.38) · [English guide](doc/en/readme.html) · [Türkçe kılavuz](doc/tr/readme.html)
 
 ## GPT Live 1.2 desktop control
 
-TouchWiz 0.3.37 uses [GPT Live WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live) with [Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation) to GPT-6.3 Astra. Microsoft Edge and a paid OpenAI API account with access to both models are required. Enter your key in NVDA Preferences → TouchWiz Access → AI features. The key stays in Windows Credential Manager and is excluded from exported settings.
+TouchWiz 0.3.38 uses [GPT Live WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live) with [Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation) to GPT-6.3 Astra. Microsoft Edge and a paid OpenAI API account with access to both models are required. Enter your key in NVDA Preferences → TouchWiz Access → AI features. The key stays in Windows Credential Manager and is excluded from exported settings.
 
 Set optional standing instructions under AI features. These stay out of exported layouts and accompany every task. Swipe down with four fingers to open Windows Run.
 
@@ -28,17 +28,17 @@ Open **NVDA → Preferences → TouchWiz Access** and select **General** to enab
 
 Under **Gesture customization**, assign actions, manage application profiles, or choose **Start gesture wizard…**. In the wizard, select **NVDA action → Choose action…**. Search by name or filter by category, select a command, and choose **OK**.
 
-The optional Windows AI helper is separate and is not included in the store package. GPT Live works without it. The **Describe with Windows AI** rotor mode describes a cropped screenshot of the focused area using the on-device Windows AI model. See the [Windows AI instructions](doc/en/readme.html#windows-ai).
+## Local image descriptions with Gemma 4
+
+Install Ollama for Windows with the default settings and keep it running. On first use, Ollama downloads `gemma4:e2b` automatically if missing (about 7.2 GB). Choose **Describe with Gemma 4** on the rotor and double-tap with one finger. Gemma 4 describes a cropped screenshot of the focused area on this computer in the interface language. NVDA reports actual download progress when the total is known and estimates progress while generating the description. See the [Gemma 4 instructions](doc/en/readme.html#gemma-4).
 
 ## Türkçe
-
-Cihazda görsel betimleme için ayrı Windows AI yardımcısı gerekir. Mağaza paketi bu bileşeni içermez. GPT Live bu bileşen olmadan çalışır.
 
 Yapay zekâ özelliklerinde kalıcı talimat yazabilirsiniz. Talimat her görevle birlikte gönderilir ve dışa aktarılan dosyaya eklenmez. Dört parmakla tek dokunuş görev ekranını, dört parmakla aşağı kaydırma Çalıştır penceresini açar.
 
 TouchWiz Access, Windows dizüstü bilgisayarlarda dokunmatik yüzeyle gezinmek için geliştirilmiş bir NVDA eklentisidir. NVDA 2026.1 veya üzeri ve uyumlu bir Windows Precision Touchpad gerektirir. Hareket algılama ve desteklenen parmak sayısı cihaza göre değişebilir.
 
-1. [Sürüm sayfasından](https://github.com/sarperarikan/touchwiz-access/releases/tag/v0.3.37) `touchwiz-access.nvda-addon` dosyasını indirip açın. Kurulumu onaylayıp NVDA’yı yeniden başlatın.
+1. [Sürüm sayfasından](https://github.com/sarperarikan/touchwiz-access/releases/tag/v0.3.38) `touchwiz-access.nvda-addon` dosyasını indirip açın. Kurulumu onaylayıp NVDA’yı yeniden başlatın.
 2. `NVDA+Alt+Shift+T` ile dokunmatik yüzeyle gezinmeyi açın veya kapatın.
 3. Baş ve işaret parmağınızı şişe kapağı çevirir gibi döndürerek bir öğe türü seçin. Tek parmakla sağa ya da sola kaydırarak bu türdeki sonraki veya önceki öğeye gidin.
 
@@ -48,7 +48,7 @@ Dokunmatik yüzeyin üst veya alt üçte birlik bölümünde iki parmakla çift 
 
 **NVDA → Tercihler → TouchWiz Access** yolundan hareketleri özelleştirebilir, uygulama profilleri oluşturabilir ve hareket sihirbazını açabilirsiniz. Çevrimdışı kılavuza **Genel → Kullanım kılavuzunu aç** düğmesinden ulaşabilirsiniz.
 
-**Windows AI ile betimle** rotor seçeneği odaktaki alanın kırpılmış ekran görüntüsünü cihazdaki Windows AI modeliyle betimler. [Windows AI kullanım adımları](doc/tr/readme.html#windows-ai).
+Windows için Ollama’yı varsayılan ayarlarla kurup çalışır durumda bırakın. İlk kullanımda `gemma4:e2b` modeli yoksa Ollama yaklaşık 7,2 GB veri indirir. Rotordan **Gemma 4 ile betimle** seçeneğini seçip tek parmakla çift dokunun. Gemma 4 odaktaki alanın kırpılmış ekran görüntüsünü bu bilgisayarda arayüz dilinde betimler. NVDA toplam boyutu biliyorsa indirilen verinin yüzdesini bildirir. Betimleme sırasındaki yüzde tahminidir. [Gemma 4 kullanım adımları](doc/tr/readme.html#gemma-4).
 
 ## Building from source
 
@@ -58,15 +58,6 @@ Run these commands from the repository root with Python 3.
 python -m pip install Babel
 python build.py
 ```
-
-A build without a bundled helper can use a separately installed TouchWiz Windows AI MSIX. To build a single NVDA archive that includes the x64 helper for local testing, run the following from the project directory.
-
-```powershell
-.\windows-ai\build.ps1 -UnsignedDevelopment
-python build.py --output-dir ../dist --windows-ai-helper dist/windows-ai/TouchWizAccess.WindowsAI.unsigned-dev.msix
-```
-
-An unsigned development helper requires a Windows administrator at installation. For distribution, build with a trusted code-signing certificate and pass the resulting signed MSIX to `--windows-ai-helper`. See the [Windows AI helper build and setup instructions](windows-ai/README.md).
 
 The build writes `dist/touchwiz-access.nvda-addon`. To use the adjacent workspace distribution directory, run `python build.py --output-dir ../dist`. Each successful build replaces the previous package in its output directory, then removes superseded versioned TouchWiz Access packages there.
 

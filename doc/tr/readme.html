@@ -25,7 +25,7 @@
 				<li><a href="#start">Kurulum ve başlatma</a></li>
 				<li><a href="#gestures">Temel hareketler</a></li>
 				<li><a href="#rotor">Rotor ve öğe türleri</a></li>
-				<li><a href="#windows-ai">Windows AI ile betimle</a></li>
+				<li><a href="#gemma-4">Gemma 4 ile betimle</a></li>
 				<li><a href="#settings">Ayarlar ve profiller</a></li>
 				<li><a href="#wizard">Hareket sihirbazı</a></li>
 				<li><a href="#help">Sorun giderme</a></li>
@@ -86,15 +86,16 @@
 				<p>Metin alanları, düğmeler, bağlantılar, form alanları, onay kutuları, açılır kutular, listeler, liste öğeleri, ağaç görünümleri, ağaç öğeleri, tablolar, tablo satırları, tablo hücreleri ve araç çubukları arasından seçim yapabilirsiniz. Klavye odağı etkin penceredeki uygun denetimlere gider. Kapsayıcı odak alamıyorsa ilk uygun alt öğesi kullanılır. Eşleşmeler uygulamanın erişilebilirlik desteğine bağlıdır.</p>
 				<p>Genel hareketlere dönmek için rotorla <strong>Varsayılan dolaşım</strong> seçeneğini bulun.</p>
 			</section>
-			<section id="windows-ai">
-				<h2>Windows AI ile betimle</h2>
-				<p>Bu isteğe bağlı rotor modu için ayrı TouchWiz Windows AI MSIX paketi gerekir. Mağaza paketi bu bileşeni içermez. GPT Live bağımsız çalışır.</p>
+			<section id="gemma-4">
+				<h2>Gemma 4 ile betimle</h2>
+				<p>Windows için Ollama’yı varsayılan ayarlarla kurun ve çalışır durumda bırakın. İlk kullanımda <code>gemma4:e2b</code> modeli yoksa Ollama modeli otomatik indirir. Yaklaşık 7,2 GB’lık bu indirme için internet bağlantısı ve yeterli boş alan gerekir.</p>
 				<ol>
 					<li>Odağı veya NVDA tarama imlecini etkin penceredeki içeriğe taşıyın.</li>
-					<li>Rotoru <strong>Windows AI ile betimle</strong> seçeneğine döndürüp tek parmakla çift dokunun. NVDA’nın <strong>Girdi Hareketleri</strong> penceresinde <strong>TouchWiz Access</strong> altındaki <strong>Odaktaki alanın ekran görüntüsünü Windows AI ile betimle</strong> komutuna da kısayol atayabilirsiniz.</li>
-					<li>TouchWiz görünür alanı kırpar ve görseli bu bilgisayardaki Windows AI yardımcısına aktarır. NVDA yerelde üretilen betimlemeyi seslendirir ve braille ekranında gösterir.</li>
+					<li>Rotoru <strong>Gemma 4 ile betimle</strong> seçeneğine döndürüp tek parmakla çift dokunun. NVDA’nın <strong>Girdi Hareketleri</strong> penceresinde <strong>TouchWiz Access</strong> altındaki <strong>Odaktaki alanın ekran görüntüsünü Gemma 4 ile betimle</strong> komutuna da kısayol atayabilirsiniz.</li>
+					<li>TouchWiz odaktaki alanın görünür kısmını kırpıp bu bilgisayarda çalışan Gemma 4’e gönderir. Simge, düğme, bağlantı veya görselin erişilebilir adı varsa betimlemeye yardımcı olması için bu ad da yerel modele iletilir. Model ayrıntıları yanlış yorumlayabilir. NVDA betimlemeyi seslendirir ve braille ekranında gösterir.</li>
 				</ol>
-				<p>Uyumlu bir Windows 11 Copilot+ PC, TouchWiz Windows AI yardımcı MSIX paketi ve Windows görsel betimleme modeli gerekir. NVDA modelin hazır olmadığını söylüyorsa <strong>Girdi Hareketleri</strong> penceresinde <strong>Windows AI görsel betimlemesini hazırla</strong> komutuna kısayol atayıp model hazırlama işlemini onaylayın. Windows bu adımda model dosyalarını indirebilir.</p>
+				<p>Toplam boyut biliniyorsa NVDA indirilen verinin yüzdesini bildirir. Betimleme oluşturulurken duyduğunuz yüzde tahminidir. Betimleme dili <strong>Genel</strong> sekmesindeki arayüz dilini izler.</p>
+				<p>Modeli önceden indirmek için <strong>Girdi Hareketleri</strong> penceresinde <strong>Gemma 4 görsel betimlemesini hazırla</strong> komutuna kısayol atayıp çalıştırın. Korumalı alanlarda betimleme kullanılamaz.</p>
 			</section>
 			<section id="settings">
 				<h2>Ayarlar ve profiller</h2>
