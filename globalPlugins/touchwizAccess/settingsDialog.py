@@ -18,7 +18,7 @@ from .actions import commandChoices
 from .gestureWizard import GestureWizard
 from .localization import LANGUAGES, LANGUAGE_NAMES, guidePath, localeCodes
 from .preferences import ACTION_KINDS, DEFAULT_KEY, GESTURES, MAX_INSTRUCTIONS, appKey, readSettings, reservedShortcut, writeSettings
-from .shortcutChoices import WINDOWS_SHORTCUTS, KeyboardShortcutDialog, shortcutLabel
+from .shortcutChoices import WINDOWS_SHORTCUTS, KeyboardShortcutDialog, NvdaActionDialog, shortcutLabel
 
 _DEFAULT_LABELS = {
 	"fourFingerSwipeDown": "Open Run",
@@ -40,13 +40,12 @@ class TouchWizSettingsDialog(wx.Dialog):
 		self.t = plugin.translator()
 		if localeCodes(self.data["language"])[-1] == "ar":
 			self.SetLayoutDirection(wx.Layout_RightToLeft)
-		self._commands = commandChoices()
+		self._commands, self._categories = commandChoices()
 		self.testAfterSave = None
 		self.tabs = wx.Notebook(self)
 		for title, build in (
 			("General", self._general),
 			("Gesture customization", self._customization),
-			("Create a gesture", self._create),
 			("AI features", self._ai),
 			("About", self._about),
 		):
@@ -83,6 +82,8 @@ class TouchWizSettingsDialog(wx.Dialog):
 			wx.Choice,
 			choices=[self.t("Follow NVDA"), *LANGUAGE_NAMES.values()],
 		)
+		self.startEnabled = wx.CheckBox(panel, label=self.t("Enable touchpad navigation when NVDA starts"))
+		helper.addItem(self.startEnabled)
 		self.shortcut = helper.addLabeledControl(self.t("Touchpad navigation shortcut"), wx.TextCtrl)
 		self._button(
 			panel, helper, "Restore default shortcut", lambda event: self.shortcut.SetValue(DEFAULT_KEY)
@@ -113,8 +114,6 @@ class TouchWizSettingsDialog(wx.Dialog):
 		self._button(panel, helper, "Assign action…", self._assign)
 		self._button(panel, helper, "Restore inherited assignment", self._clearAssignment)
 		self._button(panel, helper, "Delete custom gesture…", self._deleteGesture)
-
-	def _create(self, panel, helper):
 		self._button(panel, helper, "Start gesture wizard…", self._startWizard)
 
 	def _startWizard(self, event):
@@ -199,6 +198,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 
 	def _loadControls(self):
 		self.language.SetSelection(LANGUAGES.index(self.data["language"]))
+		self.startEnabled.SetValue(self.data.get("startEnabled", False))
 		self.shortcut.SetValue(self.data["toggleKey"])
 		self.instructions.ChangeValue(self.data.get("aiInstructions", ""))
 		self._refreshProfiles()
@@ -273,8 +273,6 @@ class TouchWizSettingsDialog(wx.Dialog):
 			self.profile.SetFocus()
 
 	def actionChoices(self, kind):
-		if kind == "nvda":
-			return dict(sorted(self._commands.items(), key=lambda item: item[1]))
 		if kind == "windows":
 			return {
 				key: f"{self.t(label)} ({shortcutLabel(key, self.t)})"
@@ -304,10 +302,13 @@ class TouchWizSettingsDialog(wx.Dialog):
 				if choice.ShowModal() != wx.ID_OK:
 					return None
 				kind = ACTION_KINDS[choice.GetSelection()]
-		if kind in ("nvda", "windows"):
+		if kind == "nvda":
+			with NvdaActionDialog(parent, self.t, self._commands, self._categories) as dialog:
+				value = dialog.value if dialog.ShowModal() == wx.ID_OK else None
+		elif kind == "windows":
 			choices = self.actionChoices(kind)
 			items = list(choices)
-			title = "Choose an NVDA action" if kind == "nvda" else "Choose a Windows shortcut"
+			title = "Choose a Windows shortcut"
 			with wx.SingleChoiceDialog(
 				parent,
 				self.t(title),
@@ -371,6 +372,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 		self.data.pop("aiLive", None)
 		self.data.pop("aiWindow", None)
 		self.data.pop("aiReview", None)
+		self.data["startEnabled"] = self.startEnabled.IsChecked()
 		self.data["toggleKey"] = key
 		return True
 
@@ -419,6 +421,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 		try:
 			data = readSettings(path)
 			data["aiInstructions"] = self.instructions.GetValue()
+			data["startEnabled"] = self.startEnabled.IsChecked()
 			if not self._validKey(data["toggleKey"]):
 				raise ValueError
 			for bindings in data["profiles"].values():
@@ -439,7 +442,7 @@ class TouchWizSettingsDialog(wx.Dialog):
 		if not self._updateGeneral() or (path := self._layoutPath(True)) is None:
 			return
 		try:
-			writeSettings(path, {k: v for k, v in self.data.items() if k != "aiInstructions"})
+			writeSettings(path, {k: v for k, v in self.data.items() if k not in ("aiInstructions", "startEnabled")})
 		except (OSError, ValueError):
 			self._notice("The settings and layouts file could not be exported.")
 			return

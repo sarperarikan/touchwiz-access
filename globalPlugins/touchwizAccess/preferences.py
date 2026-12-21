@@ -44,7 +44,7 @@ def reservedShortcut(key):
 
 
 def defaultSettings():
-	return {"version": 1, "fourFingerRunMoved": True, "language": "auto", "toggleKey": DEFAULT_KEY, "profiles": {"": {}}, "gestures": {}}
+	return {"version": 1, "fourFingerRunMoved": True, "language": "auto", "startEnabled": False, "toggleKey": DEFAULT_KEY, "profiles": {"": {}}, "gestures": {}}
 
 
 def appKey(name):
@@ -59,6 +59,8 @@ def effectiveBindings(settings, application):
 def validateSettings(settings):
 	if not isinstance(settings, dict) or settings.get("version") != 1:
 		raise ValueError("Unsupported settings format")
+	if type(settings.get("startEnabled", False)) is not bool:
+		raise ValueError("Invalid startup setting")
 	if type(settings.get("aiReview", False)) is not bool:
 		raise ValueError("Invalid AI mode")
 	instructions = settings.get("aiInstructions", "")

@@ -2,11 +2,11 @@
 
 TouchWiz Access is an NVDA add-on for navigating Windows with a laptop's Precision Touchpad. It requires NVDA 2026.1 or later and a compatible touchpad. Gesture detection and the supported finger count can vary by device.
 
-[Download the v0.3.36](https://github.com/sarperarikan/touchwiz-access/releases/tag/v0.3.36) · [English guide](doc/en/readme.html) · [Türkçe kılavuz](doc/tr/readme.html)
+[Download the v0.3.37](https://github.com/sarperarikan/touchwiz-access/releases/tag/v0.3.37) · [English guide](doc/en/readme.html) · [Türkçe kılavuz](doc/tr/readme.html)
 
 ## GPT Live 1.2 desktop control
 
-TouchWiz 0.3.36 uses [GPT Live WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live) with [Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation) to GPT-6.3 Astra. Microsoft Edge and a paid OpenAI API account with access to both models are required. Enter your key in NVDA Preferences → TouchWiz Access → AI features. The key stays in Windows Credential Manager and is excluded from exported settings.
+TouchWiz 0.3.37 uses [GPT Live WebRTC](https://developers.openai.com/api/docs/guides/voice-webrtc?api=live) with [Responses delegation](https://developers.openai.com/api/docs/guides/live-delegation) to GPT-6.3 Astra. Microsoft Edge and a paid OpenAI API account with access to both models are required. Enter your key in NVDA Preferences → TouchWiz Access → AI features. The key stays in Windows Credential Manager and is excluded from exported settings.
 
 Set optional standing instructions under AI features. These stay out of exported layouts and accompany every task. Swipe down with four fingers to open Windows Run.
 
@@ -24,7 +24,9 @@ Three-finger horizontal swipes cycle through open windows, a three-finger double
 
 Double-tap with two fingers in the top or bottom third of the touchpad to send Ctrl+Home or Ctrl+End. On supported Windows 11 24H2 and later systems, NVDA announces when the browse cursor reaches the beginning or end of the document.
 
-Open **NVDA → Preferences → TouchWiz Access** to configure gestures, create per-application profiles, or launch the gesture wizard. **General → Open user guide** opens the offline guide included with the add-on.
+Open **NVDA → Preferences → TouchWiz Access** and select **General** to enable touchpad navigation when NVDA starts. This option is off by default. **General → Open user guide** opens the offline guide included with the add-on.
+
+Under **Gesture customization**, assign actions, manage application profiles, or choose **Start gesture wizard…**. In the wizard, select **NVDA action → Choose action…**. Search by name or filter by category, select a command, and choose **OK**.
 
 The optional Windows AI helper is separate and is not included in the store package. GPT Live works without it. The **Describe with Windows AI** rotor mode describes a cropped screenshot of the focused area using the on-device Windows AI model. See the [Windows AI instructions](doc/en/readme.html#windows-ai).
 
@@ -36,7 +38,7 @@ Yapay zekâ özelliklerinde kalıcı talimat yazabilirsiniz. Talimat her görevl
 
 TouchWiz Access, Windows dizüstü bilgisayarlarda dokunmatik yüzeyle gezinmek için geliştirilmiş bir NVDA eklentisidir. NVDA 2026.1 veya üzeri ve uyumlu bir Windows Precision Touchpad gerektirir. Hareket algılama ve desteklenen parmak sayısı cihaza göre değişebilir.
 
-1. [Sürüm sayfasından](https://github.com/sarperarikan/touchwiz-access/releases/tag/v0.3.36) `touchwiz-access.nvda-addon` dosyasını indirip açın. Kurulumu onaylayıp NVDA’yı yeniden başlatın.
+1. [Sürüm sayfasından](https://github.com/sarperarikan/touchwiz-access/releases/tag/v0.3.37) `touchwiz-access.nvda-addon` dosyasını indirip açın. Kurulumu onaylayıp NVDA’yı yeniden başlatın.
 2. `NVDA+Alt+Shift+T` ile dokunmatik yüzeyle gezinmeyi açın veya kapatın.
 3. Baş ve işaret parmağınızı şişe kapağı çevirir gibi döndürerek bir öğe türü seçin. Tek parmakla sağa ya da sola kaydırarak bu türdeki sonraki veya önceki öğeye gidin.
 

@@ -930,3 +930,18 @@ msgstr "Umschalt"
 
 msgid "Alt"
 msgstr "Alt"
+
+msgid "Enable touchpad navigation when NVDA starts"
+msgstr "Touchpad-Navigation beim Start von NVDA aktivieren"
+
+msgid "Search NVDA actions"
+msgstr "NVDA-Aktionen durchsuchen"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+msgid "No matching actions"
+msgstr "Keine passenden Aktionen"

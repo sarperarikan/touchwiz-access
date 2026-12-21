@@ -143,10 +143,16 @@ class Rotor:
 		direction = "next" if forward else "previous"
 		suffix = mode[0].upper() + mode[1:]
 		command = getattr(document, f"script_{direction}{suffix}")
-		try:
-			gesture = _QuickNavGesture.fromName(key if forward else f"shift+{key}")
-		except ValueError:
-			return
+		if mode == "listItem":
+			# Turkish Q maps the character "i" to Ctrl+Alt+I. NVDA binds
+			# list items to virtual key I, with only Shift for backwards.
+			modifiers = [] if forward else [(winUser.VK_SHIFT, False)]
+			gesture = _QuickNavGesture(modifiers, ord("I"), 0, False)
+		else:
+			try:
+				gesture = _QuickNavGesture.fromName(key if forward else f"shift+{key}")
+			except ValueError:
+				return
 		gesture.foreground = winUser.getForegroundWindow()
 		# Use the same script resolution as a physical key. A gesture assigned
 		# to a different command must not move outside the selected category.

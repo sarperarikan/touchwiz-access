@@ -125,13 +125,12 @@ class GestureWizard(wx.adv.Wizard):
 		self._catalogKeys = tuple(choices)
 		self.catalogControl.SetItems(list(choices.values()))
 		self.catalogControl.SetSelection(wx.NOT_FOUND)
-		useCatalog = kind in ("nvda", "windows")
+		useCatalog = kind == "windows"
 		self.catalogPanel.Show(useCatalog)
 		self.chooseButton.Show(not useCatalog)
 		if not useCatalog:
-			self.chooseButton.SetLabel(
-				self.t("Set keyboard shortcut…" if kind == "shortcut" else "Choose application…")
-			)
+			labels = {"nvda": "Choose action…", "shortcut": "Set keyboard shortcut…", "app": "Choose application…"}
+			self.chooseButton.SetLabel(self.t(labels[kind]))
 		self.actionStatus.GetParent().Layout()
 
 	def _selectCatalogAction(self, event):

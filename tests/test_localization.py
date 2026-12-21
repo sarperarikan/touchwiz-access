@@ -35,16 +35,33 @@ class LanguageTests(unittest.TestCase):
 			obj._notice = obj._refreshProfiles = Mock()
 			obj.language = Mock()
 			obj.language.GetSelection.return_value = 1
+			obj.startEnabled = Mock()
+			obj.startEnabled.IsChecked.return_value = True
 			obj.shortcut = Mock()
 			obj.shortcut.GetValue.return_value = prefs.DEFAULT_KEY
 			obj.instructions = Mock()
 			obj.instructions.GetValue.return_value = "local"
 			obj._export(None)
 			self.assertNotIn("aiInstructions", prefs.readSettings(path))
-			prefs.writeSettings(path, dict(obj.data, aiInstructions="external"))
+			self.assertNotIn("startEnabled", prefs.readSettings(path))
+			prefs.writeSettings(path, dict(obj.data, aiInstructions="external", startEnabled=False))
 			obj._import(None)
 			obj.instructions.ChangeValue.assert_called_once_with("local")
 			self.assertEqual(obj.data["aiInstructions"], "local")
+			self.assertTrue(obj.data["startEnabled"])
+
+	def testStartupPreference(self):
+		with TemporaryDirectory() as tmp:
+			path = Path(tmp) / "settings.json"
+			settings = prefs.Settings(path)
+			self.assertFalse(settings.data["startEnabled"])
+			del settings.data["startEnabled"]
+			settings.save(settings.data)
+			self.assertFalse(prefs.Settings(path).data.get("startEnabled", False))
+			settings.save(dict(settings.data, startEnabled=True))
+			self.assertTrue(prefs.Settings(path).data["startEnabled"])
+			with self.assertRaises(ValueError):
+				settings.save(dict(settings.data, startEnabled="false"))
 
 	def testReservedKeys(self):
 		with TemporaryDirectory() as tmp:

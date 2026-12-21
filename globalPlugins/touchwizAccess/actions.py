@@ -24,13 +24,15 @@ class TouchWizGesture(inputCore.InputGesture):
 
 def commandChoices():
 	commands = {}
+	categories = {}
 	for category, entries in inputCore.manager.getAllGestureMappings().items():
 		for label, item in entries.items():
 			if item.scriptName.startswith("kb:"):
 				continue
 			identifier = f"{item.moduleName}:{item.className}:{item.scriptName}"
 			commands[identifier] = f"{category} — {label}"
-	return commands
+			categories[identifier] = category
+	return commands, categories
 
 
 def _resolveCommand(gesture, identifier):

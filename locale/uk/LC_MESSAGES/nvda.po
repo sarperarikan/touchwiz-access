@@ -930,3 +930,18 @@ msgstr "Shift"
 
 msgid "Alt"
 msgstr "Alt"
+
+msgid "Enable touchpad navigation when NVDA starts"
+msgstr "Увімкнути навігацію за допомогою тачпада під час запуску NVDA"
+
+msgid "Search NVDA actions"
+msgstr "Пошук дій NVDA"
+
+msgid "Category"
+msgstr "Категорія"
+
+msgid "All categories"
+msgstr "Усі категорії"
+
+msgid "No matching actions"
+msgstr "Немає відповідних дій"

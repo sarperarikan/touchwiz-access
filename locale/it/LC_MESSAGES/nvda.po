@@ -930,3 +930,18 @@ msgstr "Maiusc"
 
 msgid "Alt"
 msgstr "Alt"
+
+msgid "Enable touchpad navigation when NVDA starts"
+msgstr "Attiva la navigazione con il touchpad all’avvio di NVDA"
+
+msgid "Search NVDA actions"
+msgstr "Cerca azioni di NVDA"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "All categories"
+msgstr "Tutte le categorie"
+
+msgid "No matching actions"
+msgstr "Nessuna azione corrispondente"

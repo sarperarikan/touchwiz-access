@@ -152,6 +152,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 			self._tray.Bind(wx.EVT_MENU, self._openSettings, self._menuItem)
 		post_sessionLockStateChanged.register(self._onSessionLock)
 		speech.filter_speechSequence.register(self._filterRotorSpeech)
+		if self.settings.data.get("startEnabled", False):
+			self._startNavigation()
 
 	def terminate(self):
 		self._cancelAI()

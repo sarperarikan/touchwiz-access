@@ -1,7 +1,7 @@
 # Copyright (C) 2026 AccessiMind Contributors
 # This file is covered by the GNU General Public License version 2 or later.
 
-"""Named Windows shortcuts and a keyboard shortcut editor."""
+"""NVDA command picker, named Windows shortcuts and keyboard shortcut editor."""
 
 import ui
 import wx
@@ -115,3 +115,59 @@ class KeyboardShortcutDialog(wx.Dialog):
 			return
 		self.value = value
 		self.EndModal(wx.ID_OK)
+
+
+def _searchText(text):
+	# Match both Turkish dotted and dotless I when searching translated labels.
+	return text.casefold().replace("i\u0307", "i").replace("ı", "i")
+
+
+class NvdaActionDialog(wx.Dialog):
+	def __init__(self, parent, translate, commands, categories):
+		super().__init__(parent, title=translate("Choose an NVDA action"))
+		self.value = None
+		self._empty = translate("No matching actions")
+		self._categories = [None, *sorted(set(categories.values()), key=_searchText)]
+		self._entries = [
+			(key, categories[key], label, _searchText(label))
+			for key, label in sorted(commands.items(), key=lambda item: _searchText(item[1]))
+		]
+		helper = BoxSizerHelper(self, orientation=wx.VERTICAL)
+		self.search = helper.addLabeledControl(translate("Search NVDA actions"), wx.TextCtrl)
+		self.category = helper.addLabeledControl(
+			translate("Category"), wx.Choice, choices=[translate("All categories"), *self._categories[1:]]
+		)
+		self.category.SetSelection(0)
+		self.actions = helper.addLabeledControl(
+			translate("Available actions"), wx.ListBox, size=(540, 230), style=wx.LB_HSCROLL
+		)
+		helper.addDialogDismissButtons(self.CreateStdDialogButtonSizer(wx.OK | wx.CANCEL))
+		self.ok = self.FindWindowById(wx.ID_OK, self)
+		self.SetSizerAndFit(helper.sizer)
+		self.search.Bind(wx.EVT_TEXT, self._refresh)
+		self.category.Bind(wx.EVT_CHOICE, self._refresh)
+		self.actions.Bind(wx.EVT_LISTBOX_DCLICK, self._save)
+		self.Bind(wx.EVT_BUTTON, self._save, id=wx.ID_OK)
+		self._keys = []
+		self._refresh(None)
+		self.search.SetFocus()
+
+	def _refresh(self, event):
+		category = self._categories[self.category.GetSelection()]
+		terms = _searchText(self.search.GetValue()).split()
+		matches = {
+			key: label for key, group, label, text in self._entries
+			if (category is None or category == group) and all(term in text for term in terms)
+		}
+		if not matches and (self._keys or event is None):
+			ui.message(self._empty)
+		self._keys = list(matches)
+		self.actions.SetItems(list(matches.values()) or [self._empty])
+		self.actions.SetSelection(0)
+		self.ok.Enable(bool(matches))
+
+	def _save(self, event):
+		index = self.actions.GetSelection()
+		if 0 <= index < len(self._keys):
+			self.value = self._keys[index]
+			self.EndModal(wx.ID_OK)

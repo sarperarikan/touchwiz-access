@@ -930,3 +930,18 @@ msgstr "Maj"
 
 msgid "Alt"
 msgstr "Alt"
+
+msgid "Enable touchpad navigation when NVDA starts"
+msgstr "Activer la navigation au pavé tactile au démarrage de NVDA"
+
+msgid "Search NVDA actions"
+msgstr "Rechercher des actions NVDA"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "All categories"
+msgstr "Toutes les catégories"
+
+msgid "No matching actions"
+msgstr "Aucune action correspondante"
